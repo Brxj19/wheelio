@@ -35,7 +35,7 @@ export default function EditVehiclePage() {
   }
 
   if (!car) {
-    return <main className="grid min-h-screen place-items-center bg-zinc-50"><Loader2 className="animate-spin text-sigfleet" /></main>
+    return <main className="grid min-h-screen place-items-center bg-white"><Loader2 className="animate-spin text-primary" /></main>
   }
 
   const initialData = {
@@ -48,11 +48,11 @@ export default function EditVehiclePage() {
   return (
     <>
       <AddVehiclePage editMode carId={carId} initialData={initialData} />
-      <main className="bg-zinc-50 px-4 pb-10">
+      <main className="bg-white px-4 pb-10">
         <section className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-2">
           <BlockDatesPanel vehicleId={carId} initialBlocks={blocks} onBlocksChange={setBlocks} />
-          <div className="rounded-lg border border-zinc-200 bg-white p-6 shadow-sm">
-            <h2 className="text-xl font-black text-zinc-950">Pricing Rules</h2>
+          <div className="rounded-lg border border-hairline bg-white p-6">
+            <h2 className="text-xl font-black text-primary">Pricing Rules</h2>
             <form onSubmit={addRule} className="mt-4 grid gap-3">
               <select value={ruleForm.rule_type} onChange={(e) => setRuleForm({ ...ruleForm, rule_type: e.target.value })} className="input">
                 <option value="weekend_discount">Weekend discount</option>
@@ -62,7 +62,7 @@ export default function EditVehiclePage() {
               <input type="number" placeholder="Discount %" value={ruleForm.discount_percent} onChange={(e) => setRuleForm({ ...ruleForm, discount_percent: Number(e.target.value) })} className="input" />
               <input type="number" placeholder="Surcharge %" value={ruleForm.surcharge_percent} onChange={(e) => setRuleForm({ ...ruleForm, surcharge_percent: Number(e.target.value) })} className="input" />
               <input type="number" placeholder="Minimum days" value={ruleForm.min_days} onChange={(e) => setRuleForm({ ...ruleForm, min_days: Number(e.target.value) })} className="input" />
-              <button className="inline-flex items-center justify-center gap-2 rounded-md bg-sigfleet px-4 py-3 font-bold text-white"><Plus size={18} /> Add rule</button>
+              <button className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-4 py-3 font-bold text-white"><Plus size={18} /> Add rule</button>
             </form>
             <div className="mt-5 space-y-2">{rules.map((rule) => <Row key={rule.id} label={rule.rule_type} detail={`${rule.discount_percent || 0}% discount | ${rule.surcharge_percent || 0}% surcharge`} onDelete={() => removeRule(rule.id)} />)}</div>
           </div>
@@ -74,9 +74,9 @@ export default function EditVehiclePage() {
 
 function Row({ label, detail, onDelete }) {
   return (
-    <div className="flex items-center justify-between gap-3 rounded-md border border-zinc-200 p-3">
-      <div><p className="font-bold text-zinc-900">{label}</p><p className="text-sm text-zinc-500">{detail}</p></div>
-      <button onClick={onDelete} className="grid h-9 w-9 place-items-center rounded-md bg-red-50 text-red-700"><Trash2 size={18} /></button>
+    <div className="flex items-center justify-between gap-3 rounded-md border border-hairline p-3">
+      <div><p className="font-bold text-primary">{label}</p><p className="text-sm text-body-muted">{detail}</p></div>
+      <button onClick={onDelete} className="grid h-9 w-9 place-items-center rounded-md border border-hairline bg-white text-error"><Trash2 size={18} /></button>
     </div>
   )
 }

@@ -99,7 +99,7 @@ function PageLoader() {
   return (
     <main className="grid min-h-screen place-items-center bg-[#F9FAFB]">
       <div className="text-center">
-        <div className="mx-auto h-12 w-12 animate-spin rounded-full border-4 border-zinc-200 border-t-[#E31837]" />
+        <div className="mx-auto h-12 w-12 animate-spin rounded-full border-4 border-zinc-200 border-t-[#17171c]" />
         <p className="mt-4 text-sm font-black text-zinc-400 animate-pulse">Loading...</p>
       </div>
     </main>

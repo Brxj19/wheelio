@@ -9,7 +9,7 @@ import { useAuth } from '../../context/AuthContext'
 export function LoadingScreen() {
   return (
     <main className="grid min-h-screen place-items-center bg-zinc-50">
-      <div className="h-10 w-10 animate-spin rounded-full border-4 border-zinc-200 border-t-[#E31837]" />
+      <div className="h-10 w-10 animate-spin rounded-full border-4 border-zinc-200 border-t-[#17171c]" />
     </main>
   )
 }

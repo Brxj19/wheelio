@@ -153,48 +153,48 @@ export default function ForgotPasswordPage() {
   // ── Render ────────────────────────────────────────────────────────────────
   return (
     <AuthLayout compact>
-      <div className="w-full max-w-md rounded-lg border border-zinc-200 bg-white p-8 shadow-sm">
+      <div className="contact-form-card w-full max-w-md p-8">
 
         {/* Success state */}
         {done && (
           <div className="text-center">
-            <CheckCircle2 className="mx-auto text-emerald-600" size={56} />
-            <h1 className="mt-5 text-2xl font-black text-zinc-950">Password reset!</h1>
-            <p className="mt-3 text-zinc-600">Redirecting to login in {countdown}s...</p>
+            <CheckCircle2 className="mx-auto text-deep-green" size={56} />
+            <h1 className="mt-5 text-2xl font-black text-ink">Password reset!</h1>
+            <p className="mt-3 text-body-muted">Redirecting to login in {countdown}s...</p>
           </div>
         )}
 
         {/* Step 1 — Email */}
         {!done && step === 1 && (
           <form onSubmit={sendOtp}>
-            <h1 className="text-2xl font-black text-zinc-950">Forgot password</h1>
-            <p className="mt-2 text-sm text-zinc-500">
+            <h1 className="font-display text-2xl font-black text-ink">Forgot password</h1>
+            <p className="mt-2 text-sm text-muted">
               Enter your email and we'll send a 6-digit OTP to reset your password.
             </p>
-            {error && <div className="mt-4 rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-700">{error}</div>}
-            <label className="mt-6 block text-sm font-bold text-zinc-800">
+            {error && <div className="mt-4 rounded-md border border-error bg-white p-3 text-sm text-error">{error}</div>}
+            <label className="mt-6 block text-sm font-bold text-ink">
               Email
               <input
                 type="email"
                 value={email}
                 onChange={(e) => { setEmail(e.target.value); setEmailError('') }}
                 onBlur={() => { if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) setEmailError('Enter a valid email address') }}
-                className={`mt-2 w-full rounded-md border-zinc-300 ${emailError ? 'border-red-500 bg-red-50' : ''}`}
+                className={`input mt-2 w-full ${emailError ? 'border-error bg-white' : ''}`}
                 placeholder="you@example.com"
                 autoFocus
               />
-              {emailError && <span className="mt-1 block text-xs font-bold text-red-600">{emailError}</span>}
+              {emailError && <span className="mt-1 block text-xs font-bold text-error">{emailError}</span>}
             </label>
             <button
               type="submit"
               disabled={isLoading}
-              className="mt-6 inline-flex min-h-11 w-full items-center justify-center rounded-md bg-sigfleet px-4 font-bold text-white disabled:opacity-70"
+              className="mt-6 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-primary px-4 font-bold text-white disabled:opacity-70"
             >
               {isLoading ? <Loader2 className="animate-spin" size={20} /> : 'Send OTP'}
             </button>
-            <p className="mt-5 text-center text-sm text-zinc-500">
+            <p className="mt-5 text-center text-sm text-muted">
               Remember it?{' '}
-              <Link to="/auth/login" className="font-bold text-sigfleet">Back to login</Link>
+              <Link to="/auth/login" className="font-bold text-primary">Back to login</Link>
             </p>
           </form>
         )}
@@ -203,14 +203,14 @@ export default function ForgotPasswordPage() {
         {!done && step === 2 && (
           <div>
             <div className="text-center">
-              <MailCheck className="mx-auto text-sigfleet" size={48} />
-              <h1 className="mt-4 text-2xl font-black text-zinc-950">Check your email</h1>
-              <p className="mt-2 text-sm text-zinc-500">
+              <MailCheck className="mx-auto text-primary" size={48} />
+              <h1 className="mt-4 text-2xl font-black text-ink">Check your email</h1>
+              <p className="mt-2 text-sm text-muted">
                 We sent a 6-digit code to <strong>{email}</strong>
               </p>
             </div>
 
-            {error && <div className="mt-4 rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-700">{error}</div>}
+            {error && <div className="mt-4 rounded-md border border-error bg-white p-3 text-sm text-error">{error}</div>}
 
             {/* OTP boxes */}
             <div className="mt-6 flex justify-center gap-2" onPaste={handleOtpPaste}>
@@ -225,32 +225,32 @@ export default function ForgotPasswordPage() {
                   onChange={(e) => handleOtpInput(i, e.target.value)}
                   onKeyDown={(e) => handleOtpKeyDown(i, e)}
                   className={`h-14 w-12 rounded-lg border-2 text-center text-2xl font-black outline-none transition
-                    ${otpError ? 'border-red-400 bg-red-50 text-red-700' : digit ? 'border-sigfleet bg-red-50 text-sigfleet' : 'border-zinc-300 focus:border-sigfleet'}`}
+                    ${otpError ? 'border-error bg-white text-error' : digit ? 'border-primary bg-soft-stone text-primary' : 'border-hairline focus:border-primary'}`}
                 />
               ))}
             </div>
-            {otpError && <p className="mt-3 text-center text-sm font-bold text-red-600">{otpError}</p>}
+            {otpError && <p className="mt-3 text-center text-sm font-bold text-error">{otpError}</p>}
 
             <button
               onClick={() => verifyOtp()}
               disabled={isLoading || otp.some((d) => !d)}
-              className="mt-6 inline-flex min-h-11 w-full items-center justify-center rounded-md bg-sigfleet px-4 font-bold text-white disabled:opacity-70"
+              className="mt-6 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-primary px-4 font-bold text-white disabled:opacity-70"
             >
               {isLoading ? <Loader2 className="animate-spin" size={20} /> : 'Verify OTP'}
             </button>
 
             {/* Resend */}
-            <div className="mt-4 text-center text-sm text-zinc-500">
+            <div className="mt-4 text-center text-sm text-muted">
               Didn't receive it?{' '}
               {cooldown > 0 ? (
-                <span className="font-bold text-zinc-400">Resend in {cooldown}s</span>
+                <span className="font-bold text-muted">Resend in {cooldown}s</span>
               ) : (
-                <button onClick={sendOtp} className="font-bold text-sigfleet hover:underline">
+                <button onClick={sendOtp} className="font-bold text-primary hover:underline">
                   Resend OTP
                 </button>
               )}
             </div>
-            <button onClick={() => setStep(1)} className="mt-3 w-full text-center text-sm font-bold text-zinc-400 hover:text-zinc-600">
+            <button onClick={() => setStep(1)} className="mt-3 w-full text-center text-sm font-bold text-muted hover:text-ink">
               ← Change email
             </button>
           </div>
@@ -259,51 +259,51 @@ export default function ForgotPasswordPage() {
         {/* Step 3 — New password */}
         {!done && step === 3 && (
           <form onSubmit={resetPassword}>
-            <h1 className="text-2xl font-black text-zinc-950">Set new password</h1>
-            <p className="mt-2 text-sm text-zinc-500">Choose a strong password for your account.</p>
+            <h1 className="font-display text-2xl font-black text-ink">Set new password</h1>
+            <p className="mt-2 text-sm text-muted">Choose a strong password for your account.</p>
 
-            {error && <div className="mt-4 rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-700">{error}</div>}
+            {error && <div className="mt-4 rounded-md border border-error bg-white p-3 text-sm text-error">{error}</div>}
 
             {/* New password */}
-            <label className="mt-6 block text-sm font-bold text-zinc-800">
-              New password <span className="text-red-500">*</span>
+            <label className="mt-6 block text-sm font-bold text-ink">
+              New password <span className="text-error">*</span>
               <div className="relative mt-2">
                 <input
                   type={showNew ? 'text' : 'password'}
                   value={passwords.new_password}
                   onChange={(e) => { setPasswords((c) => ({ ...c, new_password: e.target.value })); setPasswordErrors((c) => ({ ...c, new_password: undefined })) }}
-                  className={`w-full rounded-md border-zinc-300 pr-12 ${passwordErrors.new_password ? 'border-red-500 bg-red-50' : ''}`}
+                  className={`input w-full pr-12 ${passwordErrors.new_password ? 'border-error bg-white' : ''}`}
                   autoFocus
                 />
-                <button type="button" onClick={() => setShowNew((v) => !v)} className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-500">
+                <button type="button" onClick={() => setShowNew((v) => !v)} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted">
                   {showNew ? <EyeOff size={20} /> : <Eye size={20} />}
                 </button>
               </div>
-              {passwordErrors.new_password && <span className="mt-1 block text-xs font-bold text-red-600">{passwordErrors.new_password}</span>}
+              {passwordErrors.new_password && <span className="mt-1 block text-xs font-bold text-error">{passwordErrors.new_password}</span>}
             </label>
             <PasswordStrengthMeter password={passwords.new_password} />
 
             {/* Confirm password */}
-            <label className="mt-4 block text-sm font-bold text-zinc-800">
-              Confirm password <span className="text-red-500">*</span>
+            <label className="mt-4 block text-sm font-bold text-ink">
+              Confirm password <span className="text-error">*</span>
               <div className="relative mt-2">
                 <input
                   type={showConfirm ? 'text' : 'password'}
                   value={passwords.confirm_password}
                   onChange={(e) => { setPasswords((c) => ({ ...c, confirm_password: e.target.value })); setPasswordErrors((c) => ({ ...c, confirm_password: undefined })) }}
-                  className={`w-full rounded-md border-zinc-300 pr-12 ${passwordErrors.confirm_password ? 'border-red-500 bg-red-50' : ''}`}
+                  className={`input w-full pr-12 ${passwordErrors.confirm_password ? 'border-error bg-white' : ''}`}
                 />
-                <button type="button" onClick={() => setShowConfirm((v) => !v)} className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-500">
+                <button type="button" onClick={() => setShowConfirm((v) => !v)} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted">
                   {showConfirm ? <EyeOff size={20} /> : <Eye size={20} />}
                 </button>
               </div>
-              {passwordErrors.confirm_password && <span className="mt-1 block text-xs font-bold text-red-600">{passwordErrors.confirm_password}</span>}
+              {passwordErrors.confirm_password && <span className="mt-1 block text-xs font-bold text-error">{passwordErrors.confirm_password}</span>}
             </label>
 
             <button
               type="submit"
               disabled={isLoading}
-              className="mt-6 inline-flex min-h-11 w-full items-center justify-center rounded-md bg-sigfleet px-4 font-bold text-white disabled:opacity-70"
+              className="mt-6 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-primary px-4 font-bold text-white disabled:opacity-70"
             >
               {isLoading ? <Loader2 className="animate-spin" size={20} /> : 'Reset Password'}
             </button>
@@ -314,7 +314,7 @@ export default function ForgotPasswordPage() {
         {!done && (
           <div className="mt-6 flex justify-center gap-2">
             {[1, 2, 3].map((s) => (
-              <div key={s} className={`h-1.5 w-8 rounded-full transition-all ${s <= step ? 'bg-sigfleet' : 'bg-zinc-200'}`} />
+              <div key={s} className={`h-1.5 w-8 rounded-full transition-all ${s <= step ? 'bg-primary' : 'bg-hairline'}`} />
             ))}
           </div>
         )}

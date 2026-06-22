@@ -5,13 +5,13 @@ import toast from 'react-hot-toast'
 import api from '../../services/api'
 
 const ICONS = {
-  booking: [Bell, 'text-blue-700 bg-blue-50'],
-  payment: [CreditCard, 'text-emerald-700 bg-emerald-50'],
-  kyc: [FileCheck2, 'text-amber-700 bg-amber-50'],
-  review: [MessageSquare, 'text-violet-700 bg-violet-50'],
-  promotion: [Tag, 'text-sigfleet bg-red-50'],
-  manager: [Info, 'text-cyan-700 bg-cyan-50'],
-  system: [Settings, 'text-zinc-700 bg-zinc-100'],
+  booking: [Bell, 'text-[#17171c] bg-[#f2f2ef]'],
+  payment: [CreditCard, 'text-[#003c33] bg-[#edfce9]'],
+  kyc: [FileCheck2, 'text-[#17171c] bg-[#f1f5ff]'],
+  review: [MessageSquare, 'text-[#17171c] bg-[#eeece7]'],
+  promotion: [Tag, 'text-error bg-[#ffad9b]/20'],
+  manager: [Info, 'text-[#003c33] bg-[#edfce9]'],
+  system: [Settings, 'text-[#616161] bg-[#f2f2ef]'],
 }
 
 // How often to poll the unread count (ms)
@@ -122,25 +122,25 @@ export default function NotificationBell() {
     <div className="relative">
       <button
         onClick={() => setOpen((v) => !v)}
-        className="relative grid h-11 w-11 place-items-center rounded-md border border-zinc-200 bg-white text-zinc-700"
+        className="relative grid h-11 w-11 place-items-center rounded-full border border-[#d9d9dd] bg-white text-[#17171c]"
         aria-label="Notifications"
       >
         <Bell size={20} />
         {count > 0 && (
-          <span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-sigfleet px-1 text-[10px] font-black text-white">
+          <span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-[#17171c] px-1 text-[10px] font-semibold text-white">
             {count > 9 ? '9+' : count}
           </span>
         )}
       </button>
 
       {open && (
-        <div className="absolute right-0 top-12 z-50 w-[min(360px,calc(100vw-2rem))] overflow-hidden rounded-lg border border-zinc-200 bg-white shadow-xl">
-          <div className="flex items-center justify-between border-b border-zinc-100 p-3">
-            <p className="font-black">Notifications</p>
+        <div className="absolute right-0 top-12 z-50 w-[min(360px,calc(100vw-2rem))] overflow-hidden rounded-[16px] border border-[#d9d9dd] bg-white shadow-none">
+          <div className="flex items-center justify-between border-b border-[#d9d9dd] p-3">
+            <p className="font-semibold text-[#17171c]">Notifications</p>
             <button
               onClick={markAll}
               disabled={count === 0}
-              className={`inline-flex items-center gap-1 text-xs font-black ${count > 0 ? 'text-sigfleet' : 'text-zinc-300 cursor-not-allowed'}`}
+              className={`inline-flex items-center gap-1 text-xs font-semibold ${count > 0 ? 'text-[#17171c]' : 'cursor-not-allowed text-[#bdbdc1]'}`}
             >
               <CheckCheck size={15} /> Mark all read
             </button>
@@ -148,22 +148,22 @@ export default function NotificationBell() {
           <div className="max-h-96 overflow-y-auto">
             {items.length
               ? items.map((item) => <NotificationRow key={item._id} item={item} onClick={() => openItem(item)} />)
-              : <div className="p-6 text-center font-bold text-zinc-500">No notifications</div>
+              : <div className="p-6 text-center font-medium text-[#6b6b70]">No notifications</div>
             }
           </div>
-          <div className="grid grid-cols-2 border-t border-zinc-100 text-center text-sm font-black">
+          <div className="grid grid-cols-2 border-t border-[#d9d9dd] text-center text-sm font-semibold">
             <button
               onClick={deleteAll}
               disabled={items.length === 0}
               className={`p-3 transition ${
                 items.length > 0
-                  ? 'text-red-600 hover:bg-red-50'
-                  : 'text-zinc-300 cursor-not-allowed'
+                  ? 'text-error hover:bg-[#fff5f5]'
+                  : 'cursor-not-allowed text-[#bdbdc1]'
               }`}
             >
               Delete all
             </button>
-            <Link onClick={() => setOpen(false)} to="/dashboard/notifications" className="p-3 text-sigfleet">
+            <Link onClick={() => setOpen(false)} to="/dashboard/notifications" className="p-3 text-[#17171c]">
               View all
             </Link>
           </div>
@@ -178,12 +178,12 @@ function NotificationRow({ item, onClick }) {
   return (
     <button
       onClick={onClick}
-      className={`grid w-full grid-cols-[36px_1fr] gap-3 p-3 text-left hover:bg-zinc-50 ${!item.is_read ? 'border-l-4 border-l-blue-500 bg-blue-50/50' : ''}`}
+      className={`grid w-full grid-cols-[36px_1fr] gap-3 p-3 text-left hover:bg-[#f7f7f4] ${!item.is_read ? 'border-l-4 border-l-[#17171c] bg-[#f7f7f4]' : ''}`}
     >
       <span className={`grid h-9 w-9 place-items-center rounded-md ${tone}`}><Icon size={18} /></span>
       <span className="min-w-0">
-        <span className="block truncate font-black text-zinc-950">{item.title}</span>
-        <span className="mt-1 block text-xs font-bold text-zinc-500">
+        <span className="block truncate font-semibold text-[#17171c]">{item.title}</span>
+        <span className="mt-1 block text-xs font-medium text-[#6b6b70]">
           {formatNotificationTime(item.created_at)}
         </span>
       </span>

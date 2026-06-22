@@ -124,7 +124,7 @@ export const useCarWizardStore = create(persist((set) => ({
   setStep: (step) => set({ step }),
   updateForm: (patch) => set((state) => ({ form: { ...state.form, ...patch } })),
   reset: () => set({ step: 0, form: initialForm }),
-}), { name: 'sigfleet_vehicle_wizard' }))
+}), { name: 'cohere_vehicle_wizard' }))
 
 function cityCenter(cityName) {
   const found = CITIES.find(([city]) => city === cityName)
@@ -147,7 +147,7 @@ function LocationPicker({ form, updateForm }) {
         <TileLayer url={import.meta.env.VITE_MAPS_TILE_URL || 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png'} />
         <MapEvents />
         <Marker position={position} draggable eventHandlers={{ dragend: (event) => updateForm({ location_lat: event.target.getLatLng().lat, location_lng: event.target.getLatLng().lng }) }} />
-        <Circle center={position} radius={200} pathOptions={{ color: '#E31837', fillOpacity: 0.08 }} />
+        <Circle center={position} radius={200} pathOptions={{ color: '#17171c', fillOpacity: 0.08 }} />
       </MapContainer>
     </div>
   )
@@ -227,20 +227,20 @@ export default function AddVehiclePage({ editMode = false, carId = null, initial
   }
 
   return (
-    <main className="min-h-screen bg-zinc-50 px-4 py-8">
+    <main className="min-h-screen bg-white px-4 py-8">
       <section className="mx-auto max-w-6xl">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="text-sm font-black uppercase text-sigfleet">Manager garage</p>
-            <h1 className="text-3xl font-black text-zinc-950">{editMode ? 'Edit car listing' : 'Add Vehicle'}</h1>
+            <p className="font-mono-label text-deep-green">Manager garage</p>
+            <h1 className="font-display text-3xl font-black text-primary">{editMode ? 'Edit car listing' : 'Add Vehicle'}</h1>
           </div>
-          <div className="rounded-md bg-white px-4 py-3 text-sm font-bold text-zinc-600 shadow-sm">Step {step + 1} of {stepNames.length}</div>
+          <div className="rounded-md border border-hairline bg-white px-4 py-3 text-sm font-bold text-body-muted">Step {step + 1} of {stepNames.length}</div>
         </div>
-        <div className="mb-6 h-2 overflow-hidden rounded-full bg-zinc-200">
-          <div className="h-full bg-sigfleet transition-all" style={{ width: `${((step + 1) / stepNames.length) * 100}%` }} />
+        <div className="mb-6 h-2 overflow-hidden rounded-full bg-soft-stone">
+          <div className="h-full bg-primary transition-all" style={{ width: `${((step + 1) / stepNames.length) * 100}%` }} />
         </div>
         <div className="grid gap-6 lg:grid-cols-[220px_1fr]">
-          <aside className="rounded-lg border border-zinc-200 bg-white p-3 shadow-sm">
+          <aside className="rounded-lg border border-hairline bg-white p-3">
             {stepNames.map((name, index) => {
               // Only allow going back to previous steps or staying on current
               // Cannot skip ahead without completing current step
@@ -252,16 +252,16 @@ export default function AddVehiclePage({ editMode = false, carId = null, initial
                     if (canNavigate) setStep(index)
                     else toast.error('Please complete the current step first')
                   }}
-                  className={`flex w-full items-center gap-3 rounded-md px-3 py-3 text-left text-sm font-bold ${index === step ? 'bg-sigfleet text-white' : canNavigate ? 'text-zinc-600 hover:bg-zinc-50' : 'text-zinc-300 cursor-not-allowed'}`}
+                  className={`flex w-full items-center gap-3 rounded-md px-3 py-3 text-left text-sm font-bold ${index === step ? 'bg-primary text-white' : canNavigate ? 'text-primary hover:bg-soft-stone' : 'cursor-not-allowed text-muted'}`}
                 >
-                  <span className={`grid h-6 w-6 place-items-center rounded-full text-xs ${index < step ? 'bg-emerald-600 text-white' : index === step ? 'bg-white/20 text-white' : 'bg-zinc-100 text-zinc-400'}`}>{index < step ? <Check size={14} /> : index + 1}</span>
+                  <span className={`grid h-6 w-6 place-items-center rounded-full text-xs ${index < step ? 'bg-deep-green text-white' : index === step ? 'bg-white/20 text-white' : 'bg-soft-stone text-muted'}`}>{index < step ? <Check size={14} /> : index + 1}</span>
                   {name}
                 </button>
               )
             })}
           </aside>
-          <section className="rounded-lg border border-zinc-200 bg-white p-6 shadow-sm">
-            {error && <div className="mb-5 rounded-md border border-red-200 bg-red-50 p-3 text-sm font-semibold text-red-700">{error}</div>}
+          <section className="rounded-lg border border-hairline bg-white p-6">
+            {error && <div className="mb-5 rounded-md border border-hairline bg-soft-stone p-3 text-sm font-semibold text-error">{error}</div>}
             {submitted ? <SubmittedState /> : (
               <>
                 {step === 0 && <BasicStep form={activeForm} updateForm={updateForm} categories={categories} vehicleTypes={vehicleTypes} fieldErrors={fieldErrors} clearError={(k) => setFieldErrors((e) => ({ ...e, [k]: undefined }))} />}
@@ -271,12 +271,12 @@ export default function AddVehiclePage({ editMode = false, carId = null, initial
                 {step === 4 && <PhotosStep form={activeForm} updateForm={updateForm} editMode={editMode} />}
                 {step === 5 && <DocumentsStep form={activeForm} updateForm={updateForm} />}
                 {step === 6 && <ReviewStep form={activeForm} setStep={setStep} />}
-                <div className="mt-8 flex justify-between border-t border-zinc-200 pt-5">
-                  <button disabled={step === 0} onClick={() => setStep(Math.max(step - 1, 0))} className="rounded-md border border-zinc-300 px-4 py-3 font-bold text-zinc-700 disabled:opacity-40">Back</button>
+                <div className="mt-8 flex justify-between border-t border-hairline pt-5">
+                  <button disabled={step === 0} onClick={() => setStep(Math.max(step - 1, 0))} className="rounded-full border border-hairline px-4 py-3 font-bold text-primary disabled:opacity-40">Back</button>
                   {step < 6 ? (
-                    <button onClick={next} className="rounded-md bg-sigfleet px-5 py-3 font-bold text-white">Next</button>
+                    <button onClick={next} className="rounded-full bg-primary px-5 py-3 font-bold text-white">Next</button>
                   ) : (
-                    <button onClick={submit} disabled={isSubmitting} className="inline-flex min-w-36 items-center justify-center rounded-md bg-sigfleet px-5 py-3 font-bold text-white disabled:opacity-70">
+                    <button onClick={submit} disabled={isSubmitting} className="inline-flex min-w-36 items-center justify-center rounded-full bg-primary px-5 py-3 font-bold text-white disabled:opacity-70">
                       {isSubmitting ? <Loader2 className="animate-spin" size={20} /> : editMode ? 'Save changes' : 'Submit listing'}
                     </button>
                   )}
@@ -369,20 +369,20 @@ function BasicStep({ form, updateForm, categories, vehicleTypes, fieldErrors = {
             <select
               value={form.make}
               onChange={(e) => { updateForm({ make: e.target.value, car_model: '' }); clearError('make') }}
-              className={`input ${fieldErrors.make ? 'border-red-500 bg-red-50' : ''}`}
+              className={`input ${fieldErrors.make ? 'border-error bg-[#fff4f4]' : ''}`}
             >
               <option value="">— Select brand —</option>
               {BRANDS.map((brand) => <option key={brand} value={brand}>{brand}</option>)}
             </select>
           </Field>
-          {fieldErrors.make && <p className="mt-1 text-xs font-bold text-red-600">{fieldErrors.make}</p>}
+          {fieldErrors.make && <p className="mt-1 text-xs font-bold text-error">{fieldErrors.make}</p>}
         </div>
         <div>
           <Field label="Vehicle Model">
             <select
               value={form.car_model}
               onChange={(e) => { updateForm({ car_model: e.target.value }); clearError('car_model') }}
-              className={`input ${fieldErrors.car_model ? 'border-red-500 bg-red-50' : ''}`}
+              className={`input ${fieldErrors.car_model ? 'border-error bg-[#fff4f4]' : ''}`}
             >
               <option value="">— Select or type model —</option>
               {suggestions.map((model) => <option key={model} value={model}>{model}</option>)}
@@ -391,33 +391,33 @@ function BasicStep({ form, updateForm, categories, vehicleTypes, fieldErrors = {
               <input
                 value={form.car_model}
                 onChange={(e) => { updateForm({ car_model: e.target.value }); clearError('car_model') }}
-                className={`input mt-2 ${fieldErrors.car_model ? 'border-red-500 bg-red-50' : ''}`}
+                className={`input mt-2 ${fieldErrors.car_model ? 'border-error bg-[#fff4f4]' : ''}`}
                 placeholder="Type model name"
               />
             )}
           </Field>
-          {fieldErrors.car_model && <p className="mt-1 text-xs font-bold text-red-600">{fieldErrors.car_model}</p>}
+          {fieldErrors.car_model && <p className="mt-1 text-xs font-bold text-error">{fieldErrors.car_model}</p>}
         </div>
         <div>
           <Field label="Year">
-            <select value={form.year} onChange={(e) => { updateForm({ year: Number(e.target.value) }); clearError('year') }} className={`input ${fieldErrors.year ? 'border-red-500' : ''}`}>
+            <select value={form.year} onChange={(e) => { updateForm({ year: Number(e.target.value) }); clearError('year') }} className={`input ${fieldErrors.year ? 'border-error' : ''}`}>
               {Array.from({ length: 27 }, (_, i) => 2026 - i).map((year) => <option key={year}>{year}</option>)}
             </select>
           </Field>
-          {fieldErrors.year && <p className="mt-1 text-xs font-bold text-red-600">{fieldErrors.year}</p>}
+          {fieldErrors.year && <p className="mt-1 text-xs font-bold text-error">{fieldErrors.year}</p>}
         </div>
         <div>
           <Field label="Registration Number">
             <input
               value={form.registration_number}
               onChange={(e) => { updateForm({ registration_number: e.target.value.toUpperCase().replace(/[^A-Z0-9-]/g, '') }); clearError('registration_number') }}
-              className={`input ${fieldErrors.registration_number ? 'border-red-500 bg-red-50' : ''}`}
+              className={`input ${fieldErrors.registration_number ? 'border-error bg-[#fff4f4]' : ''}`}
               placeholder="KA01AB1234"
               maxLength={15}
             />
           </Field>
           {fieldErrors.registration_number
-            ? <p className="mt-1 text-xs font-bold text-red-600">{fieldErrors.registration_number}</p>
+            ? <p className="mt-1 text-xs font-bold text-error">{fieldErrors.registration_number}</p>
             : <p className="mt-1 text-xs text-zinc-400">Format: State code + district + series + number (e.g. KA01AB1234)</p>
           }
         </div>
@@ -426,7 +426,7 @@ function BasicStep({ form, updateForm, categories, vehicleTypes, fieldErrors = {
       <div className="mt-5">
         <p className="label">Color</p>
         <div className="mt-2 grid grid-cols-4 gap-2 sm:grid-cols-8">
-          {COLOR_PRESETS.map((color) => <button key={color} onClick={() => updateForm({ color })} className={`rounded-md border px-3 py-2 text-sm font-bold ${form.color === color ? 'border-sigfleet text-sigfleet' : 'border-zinc-200 text-zinc-600'}`}>{color}</button>)}
+          {COLOR_PRESETS.map((color) => <button key={color} onClick={() => updateForm({ color })} className={`rounded-md border px-3 py-2 text-sm font-bold ${form.color === color ? 'border-primary text-primary' : 'border-zinc-200 text-zinc-600'}`}>{color}</button>)}
         </div>
       </div>
 
@@ -436,7 +436,7 @@ function BasicStep({ form, updateForm, categories, vehicleTypes, fieldErrors = {
           {vehicleTypes.map((t) => {
             const emoji = t.slug === 'bike' ? '🏍️' : t.slug === 'traveller' ? '🚌' : '🚗'
             return (
-              <button key={t.id} onClick={() => handleTypeChange(t.id)} className={`rounded-md border px-4 py-2 text-sm font-black transition ${form.vehicle_type_id === t.id ? 'border-sigfleet bg-red-50 text-sigfleet' : 'border-zinc-200 text-zinc-600 hover:border-zinc-400'}`}>
+              <button key={t.id} onClick={() => handleTypeChange(t.id)} className={`rounded-md border px-4 py-2 text-sm font-black transition ${form.vehicle_type_id === t.id ? 'border-primary bg-[#fff4f4] text-primary' : 'border-zinc-200 text-zinc-600 hover:border-zinc-400'}`}>
                 {emoji} {t.name}
               </button>
             )
@@ -446,7 +446,7 @@ function BasicStep({ form, updateForm, categories, vehicleTypes, fieldErrors = {
 
       <div className="mt-5">
         <SelectorGrid label="Category" options={filteredCategories.map((item) => ({ value: item.id, label: item.name }))} value={form.category_id} onChange={(category_id) => { updateForm({ category_id }); clearError('category_id') }} />
-        {fieldErrors.category_id && <p className="mt-1 text-xs font-bold text-red-600">{fieldErrors.category_id}</p>}
+        {fieldErrors.category_id && <p className="mt-1 text-xs font-bold text-error">{fieldErrors.category_id}</p>}
       </div>
 
       {!isBike && <CardOptions label="Transmission" options={['manual', 'automatic']} value={form.transmission} onChange={(transmission) => updateForm({ transmission })} />}
@@ -469,22 +469,22 @@ function FeatureStep({ form, updateForm, fieldErrors = {} }) {
       <StepTitle icon={Gauge} title="Features & Description" />
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {features.map(([key, label, Icon]) => (
-          <button key={key} onClick={() => updateForm({ [key]: !form[key] })} className={`flex items-center gap-3 rounded-md border p-4 text-left font-bold ${form[key] ? 'border-sigfleet bg-red-50 text-sigfleet' : 'border-zinc-200 text-zinc-700'}`}>
+          <button key={key} onClick={() => updateForm({ [key]: !form[key] })} className={`flex items-center gap-3 rounded-md border p-4 text-left font-bold ${form[key] ? 'border-primary bg-[#fff4f4] text-primary' : 'border-zinc-200 text-zinc-700'}`}>
             <Icon size={22} /> {label}
           </button>
         ))}
       </div>
       <div className="mt-6">
         <Field label="Description *">
-          <textarea value={form.description} onChange={(e) => updateForm({ description: e.target.value })} maxLength={1000} rows={6} className={`input ${fieldErrors.description ? 'border-red-500 bg-red-50' : ''}`} placeholder="Describe your vehicle — cleanliness, parking, recent service, comfort, luggage space, pickup instructions..." />
+          <textarea value={form.description} onChange={(e) => updateForm({ description: e.target.value })} maxLength={1000} rows={6} className={`input ${fieldErrors.description ? 'border-error bg-[#fff4f4]' : ''}`} placeholder="Describe your vehicle — cleanliness, parking, recent service, comfort, luggage space, pickup instructions..." />
         </Field>
         <div className="mt-1 flex items-center justify-between text-xs font-semibold">
-          <span className={descOk ? 'text-emerald-600' : 'text-red-600'}>
+          <span className={descOk ? 'text-emerald-600' : 'text-error'}>
             {descOk ? '✓ Minimum met' : `${50 - descLen} more characters needed`}
           </span>
           <span className="text-zinc-400">{descLen}/1000</span>
         </div>
-        {fieldErrors.description && <p className="mt-1 text-xs font-bold text-red-600">{fieldErrors.description}</p>}
+        {fieldErrors.description && <p className="mt-1 text-xs font-bold text-error">{fieldErrors.description}</p>}
       </div>
       <details className="mt-4 rounded-md border border-zinc-200 p-4 text-sm text-zinc-600">
         <summary className="cursor-pointer font-bold text-zinc-900">Good description tips</summary>
@@ -508,16 +508,16 @@ function LocationStep({ form, updateForm, fieldErrors = {}, clearError = () => {
         </div>
         <div>
           <Field label="Area/Locality">
-            <input value={form.location_area} onChange={(e) => { updateForm({ location_area: e.target.value }); clearError('location_area') }} className={`input ${fieldErrors.location_area ? 'border-red-500 bg-red-50' : ''}`} placeholder="e.g. Koramangala, Indiranagar" />
+            <input value={form.location_area} onChange={(e) => { updateForm({ location_area: e.target.value }); clearError('location_area') }} className={`input ${fieldErrors.location_area ? 'border-error bg-[#fff4f4]' : ''}`} placeholder="e.g. Koramangala, Indiranagar" />
           </Field>
-          {fieldErrors.location_area && <p className="mt-1 text-xs font-bold text-red-600">{fieldErrors.location_area}</p>}
+          {fieldErrors.location_area && <p className="mt-1 text-xs font-bold text-error">{fieldErrors.location_area}</p>}
         </div>
       </div>
       <div className="mt-4">
         <Field label="Full address">
-          <textarea value={form.location_address} onChange={(e) => { updateForm({ location_address: e.target.value }); clearError('location_address') }} rows={3} className={`input ${fieldErrors.location_address ? 'border-red-500 bg-red-50' : ''}`} placeholder="Building name, street, landmark, city, PIN" />
+          <textarea value={form.location_address} onChange={(e) => { updateForm({ location_address: e.target.value }); clearError('location_address') }} rows={3} className={`input ${fieldErrors.location_address ? 'border-error bg-[#fff4f4]' : ''}`} placeholder="Building name, street, landmark, city, PIN" />
         </Field>
-        {fieldErrors.location_address && <p className="mt-1 text-xs font-bold text-red-600">{fieldErrors.location_address}</p>}
+        {fieldErrors.location_address && <p className="mt-1 text-xs font-bold text-error">{fieldErrors.location_address}</p>}
       </div>
       <LocationPicker form={form} updateForm={updateForm} />
       <p className="mt-3 text-sm font-semibold text-zinc-500">Exact address only shared with confirmed customers.</p>
@@ -538,15 +538,15 @@ function PricingStep({ form, updateForm, fieldErrors = {}, clearError = () => {}
       <div className="grid gap-4 md:grid-cols-2">
         <div>
           <Field label="Price per hour (₹) *">
-            <input type="number" min="20" value={form.price_per_hour} onChange={(e) => setHourly(e.target.value)} className={`input ${fieldErrors.price_per_hour ? 'border-red-500 bg-red-50' : ''}`} />
+            <input type="number" min="20" value={form.price_per_hour} onChange={(e) => setHourly(e.target.value)} className={`input ${fieldErrors.price_per_hour ? 'border-error bg-[#fff4f4]' : ''}`} />
           </Field>
-          {fieldErrors.price_per_hour && <p className="mt-1 text-xs font-bold text-red-600">{fieldErrors.price_per_hour}</p>}
+          {fieldErrors.price_per_hour && <p className="mt-1 text-xs font-bold text-error">{fieldErrors.price_per_hour}</p>}
         </div>
         <div>
           <Field label="Price per day (₹) *">
-            <input type="number" min="100" value={form.price_per_day} onChange={(e) => { updateForm({ price_per_day: Number(e.target.value) }); clearError('price_per_day') }} className={`input ${fieldErrors.price_per_day ? 'border-red-500 bg-red-50' : ''}`} />
+            <input type="number" min="100" value={form.price_per_day} onChange={(e) => { updateForm({ price_per_day: Number(e.target.value) }); clearError('price_per_day') }} className={`input ${fieldErrors.price_per_day ? 'border-error bg-[#fff4f4]' : ''}`} />
           </Field>
-          {fieldErrors.price_per_day && <p className="mt-1 text-xs font-bold text-red-600">{fieldErrors.price_per_day}</p>}
+          {fieldErrors.price_per_day && <p className="mt-1 text-xs font-bold text-error">{fieldErrors.price_per_day}</p>}
         </div>
         <div>
           <Field label="Security deposit (₹)">
@@ -556,15 +556,15 @@ function PricingStep({ form, updateForm, fieldErrors = {}, clearError = () => {}
         </div>
         <div>
           <Field label="Included KM per day">
-            <input type="number" min="0" value={form.included_km_per_day} onChange={(e) => { updateForm({ included_km_per_day: Number(e.target.value) }); clearError('included_km_per_day') }} className={`input ${fieldErrors.included_km_per_day ? 'border-red-500 bg-red-50' : ''}`} />
+            <input type="number" min="0" value={form.included_km_per_day} onChange={(e) => { updateForm({ included_km_per_day: Number(e.target.value) }); clearError('included_km_per_day') }} className={`input ${fieldErrors.included_km_per_day ? 'border-error bg-[#fff4f4]' : ''}`} />
           </Field>
-          {fieldErrors.included_km_per_day && <p className="mt-1 text-xs font-bold text-red-600">{fieldErrors.included_km_per_day}</p>}
+          {fieldErrors.included_km_per_day && <p className="mt-1 text-xs font-bold text-error">{fieldErrors.included_km_per_day}</p>}
         </div>
         <div>
           <Field label="Extra KM charge (₹/km)">
-            <input type="number" min="0" value={form.extra_km_charge} onChange={(e) => { updateForm({ extra_km_charge: Number(e.target.value) }); clearError('extra_km_charge') }} className={`input ${fieldErrors.extra_km_charge ? 'border-red-500 bg-red-50' : ''}`} />
+            <input type="number" min="0" value={form.extra_km_charge} onChange={(e) => { updateForm({ extra_km_charge: Number(e.target.value) }); clearError('extra_km_charge') }} className={`input ${fieldErrors.extra_km_charge ? 'border-error bg-[#fff4f4]' : ''}`} />
           </Field>
-          {fieldErrors.extra_km_charge && <p className="mt-1 text-xs font-bold text-red-600">{fieldErrors.extra_km_charge}</p>}
+          {fieldErrors.extra_km_charge && <p className="mt-1 text-xs font-bold text-error">{fieldErrors.extra_km_charge}</p>}
         </div>
         <Field label="Minimum trip duration">
           <select value={form.min_trip_hours} onChange={(e) => updateForm({ min_trip_hours: Number(e.target.value) })} className="input">
@@ -575,13 +575,13 @@ function PricingStep({ form, updateForm, fieldErrors = {}, clearError = () => {}
       <div className="mt-6 rounded-md border border-zinc-200 p-4">
         <p className="label">Maximum trip duration: {form.max_trip_days} days</p>
         <Slider.Root value={[form.max_trip_days]} max={30} min={1} step={1} onValueChange={([max_trip_days]) => updateForm({ max_trip_days })} className="relative mt-4 flex h-5 items-center">
-          <Slider.Track className="relative h-2 grow rounded-full bg-zinc-200"><Slider.Range className="absolute h-full rounded-full bg-sigfleet" /></Slider.Track>
-          <Slider.Thumb className="block h-5 w-5 rounded-full border-2 border-sigfleet bg-white shadow" />
+          <Slider.Track className="relative h-2 grow rounded-full bg-zinc-200"><Slider.Range className="absolute h-full rounded-full bg-primary" /></Slider.Track>
+          <Slider.Thumb className="block h-5 w-5 rounded-full border-2 border-primary bg-white shadow" />
         </Slider.Root>
       </div>
       <label className="mt-5 flex items-center justify-between rounded-md border border-zinc-200 p-4">
         <span><strong>Auto-accept bookings</strong><span className="block text-sm text-zinc-500">Use this when your car calendar is always accurate.</span></span>
-        <input type="checkbox" checked={form.auto_accept_bookings} onChange={(e) => updateForm({ auto_accept_bookings: e.target.checked })} className="h-5 w-5 rounded text-sigfleet" />
+        <input type="checkbox" checked={form.auto_accept_bookings} onChange={(e) => updateForm({ auto_accept_bookings: e.target.checked })} className="h-5 w-5 rounded text-primary" />
       </label>
       <div className="mt-5 rounded-md bg-zinc-950 p-5 text-white">If booked 15 days/month: Estimated ~₹{earnings.toLocaleString('en-IN')} in earnings</div>
     </div>
@@ -603,9 +603,9 @@ function PhotosStep({ form, updateForm, editMode }) {
   return (
     <div>
       <StepTitle icon={Upload} title="Photos" />
-      <div {...getRootProps()} className={`grid cursor-pointer place-items-center rounded-md border-2 border-dashed p-8 text-center ${isDragActive ? 'border-sigfleet bg-red-50' : 'border-zinc-300'}`}>
+      <div {...getRootProps()} className={`grid cursor-pointer place-items-center rounded-md border-2 border-dashed p-8 text-center ${isDragActive ? 'border-primary bg-[#fff4f4]' : 'border-zinc-300'}`}>
         <input {...getInputProps()} />
-        <Upload className="text-sigfleet" size={34} />
+        <Upload className="text-primary" size={34} />
         <p className="mt-3 font-bold text-zinc-900">Drag and drop photos, or click to browse</p>
         <p className="mt-1 text-sm text-zinc-500">JPG, PNG, WEBP. Max 5MB each. Max 10 photos.</p>
       </div>
@@ -617,7 +617,7 @@ function PhotosStep({ form, updateForm, editMode }) {
               <button onClick={() => updateForm({ photos: form.photos.map((item) => ({ ...item, primary: item.id === photo.id })) })} className={`grid h-9 w-9 place-items-center rounded-full ${photo.primary ? 'bg-yellow-400 text-zinc-950' : 'bg-white text-zinc-600'}`}><Star size={18} /></button>
               <button onClick={() => updateForm({ photos: form.photos.filter((item) => item.id !== photo.id) })} className="grid h-9 w-9 place-items-center rounded-full bg-white text-zinc-700"><X size={18} /></button>
             </div>
-            <div className="h-1 bg-sigfleet" style={{ width: editMode ? '100%' : '0%' }} />
+            <div className="h-1 bg-primary" style={{ width: editMode ? '100%' : '0%' }} />
           </div>
         ))}
       </div>
@@ -631,8 +631,8 @@ function DocumentsStep({ form, updateForm }) {
     const file = form[field]
     return (
       <div>
-        <p className="label mb-1">{label}{required && <span className="ml-1 text-red-500">*</span>}</p>
-        <label className={`flex cursor-pointer items-center gap-3 rounded-md border-2 border-dashed p-4 transition ${file ? 'border-emerald-400 bg-emerald-50' : 'border-zinc-300 bg-zinc-50 hover:border-sigfleet'}`}>
+        <p className="label mb-1">{label}{required && <span className="ml-1 text-error">*</span>}</p>
+        <label className={`flex cursor-pointer items-center gap-3 rounded-md border-2 border-dashed p-4 transition ${file ? 'border-emerald-400 bg-emerald-50' : 'border-zinc-300 bg-zinc-50 hover:border-primary'}`}>
           <Upload size={20} className={file ? 'text-emerald-600' : 'text-zinc-400'} />
           <div className="min-w-0 flex-1">
             {file ? (
@@ -641,7 +641,7 @@ function DocumentsStep({ form, updateForm }) {
               <p className="text-sm font-bold text-zinc-600">Click to upload · JPG, PNG, PDF · Max 5MB</p>
             )}
           </div>
-          {file && <button type="button" onClick={(e) => { e.preventDefault(); updateForm({ [field]: null }) }} className="text-zinc-400 hover:text-red-600"><X size={16} /></button>}
+          {file && <button type="button" onClick={(e) => { e.preventDefault(); updateForm({ [field]: null }) }} className="text-zinc-400 hover:text-error"><X size={16} /></button>}
           <input type="file" hidden accept={accept} onChange={(e) => {
             const f = e.target.files?.[0]
             if (f && f.size > 5 * 1024 * 1024) { toast.error('File must be 5MB or smaller'); return }
@@ -673,7 +673,7 @@ function DocumentsStep({ form, updateForm }) {
           </div>
           <label className="relative inline-flex cursor-pointer items-center">
             <input type="checkbox" checked={form.offer_chauffeur} onChange={(e) => updateForm({ offer_chauffeur: e.target.checked })} className="sr-only peer" />
-            <div className="h-6 w-11 rounded-full bg-zinc-200 peer-checked:bg-sigfleet transition-colors after:absolute after:left-[2px] after:top-[2px] after:h-5 after:w-5 after:rounded-full after:bg-white after:transition-all peer-checked:after:translate-x-full" />
+            <div className="h-6 w-11 rounded-full bg-zinc-200 peer-checked:bg-primary transition-colors after:absolute after:left-[2px] after:top-[2px] after:h-5 after:w-5 after:rounded-full after:bg-white after:transition-all peer-checked:after:translate-x-full" />
           </label>
         </div>
 
@@ -684,12 +684,12 @@ function DocumentsStep({ form, updateForm }) {
                 <input
                   value={form.driver_name}
                   onChange={(e) => updateForm({ driver_name: e.target.value })}
-                  className={`input ${form.offer_chauffeur && form.driver_name && !/^[A-Za-z ]{2,}$/.test(form.driver_name) ? 'border-red-500 bg-red-50' : ''}`}
+                  className={`input ${form.offer_chauffeur && form.driver_name && !/^[A-Za-z ]{2,}$/.test(form.driver_name) ? 'border-error bg-[#fff4f4]' : ''}`}
                   placeholder="Full name"
                 />
               </Field>
               {form.offer_chauffeur && form.driver_name && !/^[A-Za-z ]{2,}$/.test(form.driver_name) && (
-                <p className="mt-1 text-xs font-bold text-red-600">Name must be at least 2 characters (letters only)</p>
+                <p className="mt-1 text-xs font-bold text-error">Name must be at least 2 characters (letters only)</p>
               )}
             </div>
             <div>
@@ -697,12 +697,12 @@ function DocumentsStep({ form, updateForm }) {
                 <input
                   value={form.driver_license_number}
                   onChange={(e) => updateForm({ driver_license_number: e.target.value.toUpperCase() })}
-                  className={`input ${form.offer_chauffeur && form.driver_license_number && form.driver_license_number.length < 8 ? 'border-red-500 bg-red-50' : ''}`}
+                  className={`input ${form.offer_chauffeur && form.driver_license_number && form.driver_license_number.length < 8 ? 'border-error bg-[#fff4f4]' : ''}`}
                   placeholder="DL-0420110012345"
                 />
               </Field>
               {form.offer_chauffeur && form.driver_license_number && form.driver_license_number.length < 8 && (
-                <p className="mt-1 text-xs font-bold text-red-600">License number must be at least 8 characters</p>
+                <p className="mt-1 text-xs font-bold text-error">License number must be at least 8 characters</p>
               )}
             </div>
             <div>
@@ -713,14 +713,14 @@ function DocumentsStep({ form, updateForm }) {
                     type="tel"
                     value={form.driver_phone.replace(/\D/g, '').slice(0, 10)}
                     onChange={(e) => updateForm({ driver_phone: e.target.value.replace(/\D/g, '').slice(0, 10) })}
-                    className={`input h-11 rounded-l-none ${form.offer_chauffeur && form.driver_phone && !/^[6-9]\d{9}$/.test(form.driver_phone) ? 'border-red-500 bg-red-50' : ''}`}
+                    className={`input h-11 rounded-l-none ${form.offer_chauffeur && form.driver_phone && !/^[6-9]\d{9}$/.test(form.driver_phone) ? 'border-error bg-[#fff4f4]' : ''}`}
                     placeholder="9876543210"
                     maxLength={10}
                   />
                 </div>
               </Field>
               {form.offer_chauffeur && form.driver_phone && !/^[6-9]\d{9}$/.test(form.driver_phone) && (
-                <p className="mt-1 text-xs font-bold text-red-600">Enter a valid 10-digit Indian mobile number</p>
+                <p className="mt-1 text-xs font-bold text-error">Enter a valid 10-digit Indian mobile number</p>
               )}
             </div>
             <div>
@@ -731,12 +731,12 @@ function DocumentsStep({ form, updateForm }) {
                   max="50"
                   value={form.driver_experience}
                   onChange={(e) => updateForm({ driver_experience: e.target.value })}
-                  className={`input ${form.offer_chauffeur && form.driver_experience && (Number(form.driver_experience) < 1 || Number(form.driver_experience) > 50) ? 'border-red-500 bg-red-50' : ''}`}
+                  className={`input ${form.offer_chauffeur && form.driver_experience && (Number(form.driver_experience) < 1 || Number(form.driver_experience) > 50) ? 'border-error bg-[#fff4f4]' : ''}`}
                   placeholder="e.g. 5"
                 />
               </Field>
               {form.offer_chauffeur && form.driver_experience && (Number(form.driver_experience) < 1 || Number(form.driver_experience) > 50) && (
-                <p className="mt-1 text-xs font-bold text-red-600">Experience must be between 1 and 50 years</p>
+                <p className="mt-1 text-xs font-bold text-error">Experience must be between 1 and 50 years</p>
               )}
             </div>
             <FileField label="Driver License Upload *" field="driver_license_file" />
@@ -758,7 +758,7 @@ function ReviewStep({ form, setStep }) {
         ['Pricing', `₹${Number(form.price_per_day).toLocaleString('en-IN')}/day | ₹${form.security_deposit} deposit`, 3],
       ].map(([title, detail, target]) => (
         <div key={title} className="mb-4 rounded-md border border-zinc-200 p-4">
-          <div className="flex items-center justify-between gap-4"><h3 className="font-black text-zinc-950">{title}</h3><button onClick={() => setStep(target)} className="font-bold text-sigfleet">Edit</button></div>
+          <div className="flex items-center justify-between gap-4"><h3 className="font-black text-zinc-950">{title}</h3><button onClick={() => setStep(target)} className="font-bold text-primary">Edit</button></div>
           <p className="mt-2 text-zinc-600">{detail}</p>
         </div>
       ))}
@@ -773,14 +773,14 @@ function SubmittedState() {
         <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-emerald-100 text-emerald-700"><Check size={34} /></div>
         <h2 className="mt-5 text-3xl font-black text-zinc-950">Listing Submitted for Review</h2>
         <p className="mt-3 text-zinc-600">We'll review your listing within 24 hours and notify you.</p>
-        <a href="/manager/vehicles" className="mt-6 inline-flex rounded-md bg-sigfleet px-5 py-3 font-bold text-white">Go to My Vehicles</a>
+        <a href="/manager/vehicles" className="mt-6 inline-flex rounded-md bg-primary px-5 py-3 font-bold text-white">Go to My Vehicles</a>
       </div>
     </div>
   )
 }
 
 function StepTitle({ icon: Icon, title }) {
-  return <div className="mb-6 flex items-center gap-3"><span className="grid h-10 w-10 place-items-center rounded-md bg-red-50 text-sigfleet"><Icon size={22} /></span><h2 className="text-2xl font-black text-zinc-950">{title}</h2></div>
+  return <div className="mb-6 flex items-center gap-3"><span className="grid h-10 w-10 place-items-center rounded-md bg-[#fff4f4] text-primary"><Icon size={22} /></span><h2 className="text-2xl font-black text-zinc-950">{title}</h2></div>
 }
 
 function Field({ label, children, className = '' }) {
@@ -790,12 +790,12 @@ function Field({ label, children, className = '' }) {
 function SelectorGrid({ label, options, value, onChange }) {
   return <div className="mt-5"><p className="label">{label}</p><div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">{options.map((option) => {
     const item = typeof option === 'string' ? { value: option, label: option } : option
-    return <button key={item.value} onClick={() => onChange(item.value)} className={`rounded-md border px-3 py-3 text-sm font-bold capitalize ${value === item.value ? 'border-sigfleet bg-red-50 text-sigfleet' : 'border-zinc-200 text-zinc-600'}`}>{item.label}</button>
+    return <button key={item.value} onClick={() => onChange(item.value)} className={`rounded-md border px-3 py-3 text-sm font-bold capitalize ${value === item.value ? 'border-primary bg-[#fff4f4] text-primary' : 'border-zinc-200 text-zinc-600'}`}>{item.label}</button>
   })}</div></div>
 }
 
 function CardOptions({ label, options, value, onChange }) {
-  return <div className="mt-5"><p className="label">{label}</p><div className="mt-2 flex flex-wrap gap-2">{options.map((option) => <button key={option} onClick={() => onChange(option)} className={`rounded-md border px-4 py-3 text-sm font-bold capitalize ${String(value) === String(option) ? 'border-sigfleet bg-red-50 text-sigfleet' : 'border-zinc-200 text-zinc-600'}`}>{option}{option === 8 ? '+' : ''}</button>)}</div></div>
+  return <div className="mt-5"><p className="label">{label}</p><div className="mt-2 flex flex-wrap gap-2">{options.map((option) => <button key={option} onClick={() => onChange(option)} className={`rounded-md border px-4 py-3 text-sm font-bold capitalize ${String(value) === String(option) ? 'border-primary bg-[#fff4f4] text-primary' : 'border-zinc-200 text-zinc-600'}`}>{option}{option === 8 ? '+' : ''}</button>)}</div></div>
 }
 
 function _featureCount(form) {

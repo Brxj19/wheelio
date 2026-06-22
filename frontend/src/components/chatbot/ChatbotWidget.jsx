@@ -32,7 +32,7 @@ const QUICK_REPLIES_AFTER_CANCELLATION = [
 function TypingIndicator() {
   return (
     <div className="flex items-start gap-2 mb-3">
-      <div className="w-8 h-8 bg-[#E31837] rounded-full flex items-center justify-center flex-shrink-0">
+      <div className="w-8 h-8 bg-[#17171c] rounded-full flex items-center justify-center flex-shrink-0">
         <span className="text-white text-xs font-black">SB</span>
       </div>
       <div className="bg-zinc-100 rounded-2xl rounded-tl-sm px-4 py-3">
@@ -67,10 +67,10 @@ function VehicleCard({ vehicles, onSelect }) {
             </div>
           </div>
           <div className="flex items-center justify-between mt-2">
-            <span className="font-black text-[#E31837] text-sm">₹{v.price_per_day.toLocaleString('en-IN')}/day</span>
+            <span className="font-black text-[#17171c] text-sm">₹{v.price_per_day.toLocaleString('en-IN')}/day</span>
             <button
               onClick={() => onSelect(v, i + 1)}
-              className="bg-[#E31837] text-white text-xs font-black px-3 py-1.5 rounded-full hover:bg-red-700 transition"
+              className="bg-[#17171c] text-white text-xs font-black px-3 py-1.5 rounded-full hover:bg-error transition"
             >
               Select →
             </button>
@@ -97,12 +97,12 @@ function BookingSummaryCard({ data, onConfirm, onChange }) {
         <div className="flex justify-between"><span>Insurance ({data.insurance_type})</span><span>₹{data.insurance_amount?.toLocaleString('en-IN')}</span></div>
         {data.coupon_discount > 0 && <div className="flex justify-between text-emerald-600"><span>Coupon discount</span><span>-₹{data.coupon_discount?.toLocaleString('en-IN')}</span></div>}
         <div className="flex justify-between font-black text-sm border-t border-zinc-100 pt-2 mt-2">
-          <span>Total</span><span className="text-[#E31837]">₹{data.total_amount?.toLocaleString('en-IN')}</span>
+          <span>Total</span><span className="text-[#17171c]">₹{data.total_amount?.toLocaleString('en-IN')}</span>
         </div>
         <p className="text-zinc-400">+ ₹{data.security_deposit?.toLocaleString('en-IN')} refundable deposit</p>
       </div>
       <div className="flex gap-2 mt-3">
-        <button onClick={onConfirm} className="flex-1 bg-[#E31837] text-white text-xs font-black py-2 rounded-full hover:bg-red-700 transition">
+        <button onClick={onConfirm} className="flex-1 bg-[#17171c] text-white text-xs font-black py-2 rounded-full hover:bg-error transition">
           ✅ Confirm Booking
         </button>
         <button onClick={onChange} className="flex-1 border border-zinc-300 text-zinc-700 text-xs font-black py-2 rounded-full hover:bg-zinc-50 transition">
@@ -123,7 +123,7 @@ function PayNowCard({ bookingId, bookingRef, totalAmount, status, onPay }) {
       {isPending && <p className="mt-2 text-xs font-bold text-amber-700">Pay now to submit the request. The manager will review it within 24 hours.</p>}
       <button
         onClick={onPay}
-        className="mt-3 w-full bg-[#E31837] text-white text-sm font-black py-2.5 rounded-full hover:bg-red-700 transition flex items-center justify-center gap-2"
+        className="mt-3 w-full bg-[#17171c] text-white text-sm font-black py-2.5 rounded-full hover:bg-error transition flex items-center justify-center gap-2"
       >
         💳 Pay Now →
       </button>
@@ -141,8 +141,8 @@ function BookingsListCard({ bookings, onCancel }) {
           <p className="mt-1 text-xs font-bold text-zinc-500">Ref: {booking.booking_ref} · {booking.status}</p>
           <p className="mt-1 text-xs text-zinc-600">{booking.pickup_datetime} → {booking.return_datetime}</p>
           <div className="mt-2 flex items-center justify-between">
-            <span className="text-sm font-black text-[#E31837]">₹{booking.total_amount?.toLocaleString('en-IN')}</span>
-            <button onClick={() => onCancel(booking)} className="rounded-full border border-red-200 px-3 py-1.5 text-xs font-black text-red-600 hover:bg-red-50">
+            <span className="text-sm font-black text-[#17171c]">₹{booking.total_amount?.toLocaleString('en-IN')}</span>
+            <button onClick={() => onCancel(booking)} className="rounded-full border border-[#f0d4d4] px-3 py-1.5 text-xs font-black text-error hover:bg-[#fff4f4]">
               Cancel
             </button>
           </div>
@@ -169,7 +169,7 @@ function CancellationPreviewCard({ data, onConfirm, onKeep }) {
         <p className="mt-1 text-emerald-700">Added to wallet instantly after confirmation.</p>
       </div>
       <div className="mt-3 flex gap-2">
-        <button onClick={onConfirm} className="flex-1 rounded-full bg-red-600 px-3 py-2 text-xs font-black text-white hover:bg-red-700">Yes, Cancel Booking</button>
+        <button onClick={onConfirm} className="flex-1 rounded-full bg-error px-3 py-2 text-xs font-black text-white hover:bg-error">Yes, Cancel Booking</button>
         <button onClick={onKeep} className="flex-1 rounded-full border border-zinc-300 px-3 py-2 text-xs font-black text-zinc-700 hover:bg-zinc-50">Keep Booking</button>
       </div>
     </div>
@@ -192,7 +192,7 @@ function WalletInfoCard({ data }) {
   return (
     <div className="mt-2 rounded-xl border border-zinc-200 bg-white p-4 shadow-sm">
       <p className="text-sm font-black text-zinc-950">Wallet Balance</p>
-      <p className="mt-1 text-2xl font-black text-[#E31837]">{data.formatted_balance}</p>
+      <p className="mt-1 text-2xl font-black text-[#17171c]">{data.formatted_balance}</p>
       {!!data.recent_transactions?.length && <div className="mt-3 space-y-1 text-xs text-zinc-600">{data.recent_transactions.map((txn, index) => <p key={index}>{txn.type === 'credit' ? '+' : '-'}₹{txn.amount?.toLocaleString('en-IN')} · {txn.description}</p>)}</div>}
     </div>
   )
@@ -238,7 +238,7 @@ function MessageBubble({ msg, onSelectVehicle, onConfirmBooking, onChangeBooking
   return (
     <div className={`flex ${isBot ? 'items-start' : 'justify-end'} gap-2 mb-3`}>
       {isBot && (
-        <div className="w-8 h-8 bg-[#E31837] rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+        <div className="w-8 h-8 bg-[#17171c] rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
           <span className="text-white text-xs font-black">SB</span>
         </div>
       )}
@@ -248,7 +248,7 @@ function MessageBubble({ msg, onSelectVehicle, onConfirmBooking, onChangeBooking
             {msg.text}
           </div>
         ) : (
-          <div className="bg-[#E31837] text-white rounded-2xl rounded-tr-sm px-4 py-2.5 text-sm leading-relaxed">
+          <div className="bg-[#17171c] text-white rounded-2xl rounded-tr-sm px-4 py-2.5 text-sm leading-relaxed">
             {msg.text}
           </div>
         )}
@@ -314,7 +314,7 @@ export default function ChatbotWidget() {
 
   const [messages, setMessages] = useState([{
     id: 1, role: 'assistant', type: 'text', data: null, action: null,
-    text: `Hi ${firstName}! 👋 I'm SigBot, your SigFleet booking assistant.\n\nI can help you find and book the perfect car. Just tell me where and when!\n\nTry: "Book a Creta in Bengaluru tomorrow 10am to 6pm"`,
+    text: `Hi ${firstName}! 👋 I'm Wheelio Bot, your Wheelio booking assistant.\n\nI can help you find and book the perfect car. Just tell me where and when!\n\nTry: "Book a Creta in Bengaluru tomorrow 10am to 6pm"`,
     timestamp: new Date(),
   }])
   const [conversationHistory, setConversationHistory] = useState([])
@@ -469,13 +469,13 @@ export default function ChatbotWidget() {
           style={{ height: '520px' }}>
 
           {/* Header */}
-          <div className="bg-[#E31837] px-4 py-3 flex items-center justify-between flex-shrink-0">
+          <div className="bg-[#17171c] px-4 py-3 flex items-center justify-between flex-shrink-0">
             <div className="flex items-center gap-3">
               <div className="w-9 h-9 bg-white/20 rounded-full flex items-center justify-center">
                 <span className="text-white text-sm font-black">SB</span>
               </div>
               <div>
-                <p className="text-white font-black text-sm">SigBot 🚗</p>
+                <p className="text-white font-black text-sm">Wheelio Bot 🚗</p>
                 <div className="flex items-center gap-1">
                   <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse" />
                   <span className="text-white/80 text-xs font-bold">Online · AI Booking Assistant</span>
@@ -522,7 +522,7 @@ export default function ChatbotWidget() {
                 key={chip}
                 onClick={() => sendMessage(chip)}
                 disabled={isLoading}
-                className="shrink-0 rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-xs font-black text-zinc-700 hover:border-[#E31837] hover:text-[#E31837] transition disabled:opacity-50"
+                className="shrink-0 rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-xs font-black text-zinc-700 hover:border-[#17171c] hover:text-[#17171c] transition disabled:opacity-50"
               >
                 {chip}
               </button>
@@ -540,13 +540,13 @@ export default function ChatbotWidget() {
                 placeholder="Type a message..."
                 rows={1}
                 disabled={isLoading}
-                className="flex-1 resize-none rounded-xl border border-zinc-200 px-3 py-2.5 text-sm outline-none focus:border-[#E31837] focus:ring-1 focus:ring-[#E31837] disabled:opacity-50 max-h-24"
+                className="flex-1 resize-none rounded-xl border border-zinc-200 px-3 py-2.5 text-sm outline-none focus:border-[#17171c] focus:ring-1 focus:ring-[#17171c] disabled:opacity-50 max-h-24"
                 style={{ lineHeight: '1.4' }}
               />
               <button
                 onClick={() => sendMessage()}
                 disabled={!inputText.trim() || isLoading}
-                className="w-10 h-10 bg-[#E31837] rounded-xl flex items-center justify-center text-white hover:bg-red-700 transition disabled:opacity-40 flex-shrink-0"
+                className="w-10 h-10 bg-[#17171c] rounded-xl flex items-center justify-center text-white hover:bg-error transition disabled:opacity-40 flex-shrink-0"
               >
                 <Send size={16} />
               </button>
@@ -559,10 +559,10 @@ export default function ChatbotWidget() {
       {open && minimized && (
         <button
           onClick={() => setMinimized(false)}
-          className="bg-[#E31837] text-white rounded-full px-5 py-3 shadow-xl flex items-center gap-3 hover:bg-red-700 transition"
+          className="bg-[#17171c] text-white rounded-full px-5 py-3 shadow-xl flex items-center gap-3 hover:bg-error transition"
         >
           <MessageCircle size={18} />
-          <span className="font-black text-sm">SigBot</span>
+          <span className="font-black text-sm">Wheelio Bot</span>
           <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse" />
         </button>
       )}
@@ -571,8 +571,8 @@ export default function ChatbotWidget() {
       {!open && (
         <button
           onClick={() => setOpen(true)}
-          className="relative w-14 h-14 bg-[#E31837] rounded-full shadow-xl flex items-center justify-center hover:bg-red-700 transition hover:scale-110"
-          aria-label="Open SigBot"
+          className="relative w-14 h-14 bg-[#17171c] rounded-full shadow-xl flex items-center justify-center hover:bg-error transition hover:scale-110"
+          aria-label="Open Wheelio Bot"
         >
           <MessageCircle className="text-white" size={24} />
           <span className="absolute -top-0.5 -right-0.5 w-3.5 h-3.5 bg-green-400 rounded-full border-2 border-white animate-pulse" />

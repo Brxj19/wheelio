@@ -5,6 +5,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { differenceInCalendarDays, formatDistanceToNow, parseISO } from 'date-fns'
 import api from '../../services/api'
 import DailyBriefBanner from '../../components/agent/DailyBriefBanner'
+import WheelioLogo from '../../components/layout/SigFleetLogo'
 import { useAuthStore } from '../../context/AuthContext'
 import { bookingDuration, formatDateTime, moneyLabel, statusClass } from '../../utils/bookingUtils'
 
@@ -69,15 +70,16 @@ export default function DashboardPage() {
 
   return (
     <DashboardShell title="Dashboard" eyebrow="Customer">
-      <Helmet><title>Customer Dashboard | SigFleet</title><meta name="robots" content="noindex" /></Helmet>
-      {loading ? <div className="grid h-96 place-items-center"><div className="h-10 w-10 animate-spin rounded-full border-4 border-zinc-200 border-t-[#E31837]" /></div> : (
+      <Helmet><title>Customer Dashboard | Wheelio</title><meta name="robots" content="noindex" /></Helmet>
+      {loading ? <div className="grid h-96 place-items-center"><div className="h-10 w-10 animate-spin rounded-full border-4 border-hairline border-t-primary" /></div> : (
         <div className="space-y-6">
           <DailyBriefBanner />
-          <section className="rounded-lg border border-zinc-200 bg-white p-6 shadow-sm">
+          <section className="rounded-[22px] border border-hairline bg-white p-6">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
-                <h1 className="text-3xl font-black">Hello, {firstName}! 👋</h1>
-                <p className="mt-1 font-semibold text-zinc-500">Your rentals, wallet, and verification in one place.</p>
+                <p className="font-mono-label text-deep-green">Customer workspace</p>
+                <h1 className="mt-2 font-display text-3xl font-semibold text-primary">Hello, {firstName}! 👋</h1>
+                <p className="mt-1 font-normal text-body-muted">Your rentals, wallet, and verification in one place.</p>
               </div>
               <KycStatus status={profile?.kyc_status} />
             </div>
@@ -95,7 +97,7 @@ export default function DashboardPage() {
           </DashboardSection>
 
           <DashboardSection title="Upcoming Rentals">
-            {upcoming.length ? upcoming.map((booking) => <UpcomingRental key={booking.id} booking={booking} />) : <p className="rounded-lg border border-dashed border-zinc-300 bg-zinc-50 p-8 text-center font-black text-zinc-500">No upcoming bookings.</p>}
+            {upcoming.length ? upcoming.map((booking) => <UpcomingRental key={booking.id} booking={booking} />) : <p className="rounded-[16px] border border-dashed border-hairline bg-soft-stone p-8 text-center font-semibold text-muted">No upcoming bookings.</p>}
           </DashboardSection>
         </div>
       )}
@@ -106,11 +108,11 @@ export default function DashboardPage() {
 
 export function CustomerTopNav() {
   return (
-    <header className="sticky top-0 z-30 border-b border-zinc-200 bg-white">
+    <header className="sticky top-0 z-30 border-b border-hairline bg-white">
       <div className="mx-auto hidden h-16 max-w-7xl items-center justify-between px-4 lg:flex">
-        <Link to="/" className="text-2xl font-black"><span className="text-[#E31837]">Sig</span>Fleet</Link>
+        <Link to="/" className="inline-flex items-center"><WheelioLogo textClassName="text-[#17171c]" /></Link>
         <nav className="flex items-center gap-1">
-          {nav.map(([label, to]) => <Link key={to} to={to} className="rounded-md px-4 py-2 text-sm font-black text-zinc-700 hover:bg-red-50 hover:text-[#E31837]">{label}</Link>)}
+          {nav.map(([label, to]) => <Link key={to} to={to} className="rounded-full px-4 py-2 text-sm font-semibold text-body-muted hover:bg-soft-stone hover:text-primary">{label}</Link>)}
         </nav>
       </div>
     </header>
@@ -118,32 +120,32 @@ export function CustomerTopNav() {
 }
 
 function CustomerBottomNav() {
-  return <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-zinc-200 bg-white lg:hidden">{nav.slice(0, 5).map(([label, to]) => <Link key={to} to={to} className="px-1 py-3 text-center text-xs font-black text-zinc-600">{label}</Link>)}</nav>
+  return <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-hairline bg-white lg:hidden">{nav.slice(0, 5).map(([label, to]) => <Link key={to} to={to} className="px-1 py-3 text-center text-xs font-semibold text-body-muted">{label}</Link>)}</nav>
 }
 
 function KycStatus({ status }) {
-  if (status === 'approved') return <span className="rounded-full bg-emerald-50 px-3 py-1 text-sm font-black text-emerald-700">✓ KYC Verified</span>
-  if (status === 'under_review') return <span className="rounded-full bg-blue-50 px-3 py-1 text-sm font-black text-blue-700">KYC Under Review</span>
-  return <Link to="/customer/kyc" className="rounded-md bg-amber-50 px-4 py-3 text-sm font-black text-amber-800">Complete KYC to start booking vehicles →</Link>
+  if (status === 'approved') return <span className="rounded-full bg-pale-green px-3 py-1 text-sm font-semibold text-deep-green">✓ KYC Verified</span>
+  if (status === 'under_review') return <span className="rounded-full bg-soft-stone px-3 py-1 text-sm font-semibold text-primary">KYC Under Review</span>
+  return <Link to="/customer/kyc" className="rounded-full bg-primary px-4 py-3 text-sm font-semibold text-white">Complete KYC to start booking vehicles →</Link>
 }
 
 function Stat({ icon: Icon, label, value, to, action, onAction }) {
-  const body = <article className="flex h-[190px] flex-col justify-between overflow-hidden rounded-2xl border border-gray-100 bg-white p-5 shadow-sm transition-all duration-200 hover:scale-[1.02] hover:shadow-md"><div className="flex items-center justify-between"><div className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-50"><Icon className="text-red-600" size={20} /></div><ChevronRight size={16} className="text-gray-400" /></div><div><p className="mt-2 text-2xl font-bold text-gray-900">{value}</p><p className="mt-0.5 text-sm text-gray-500">{label}</p>{action ? <button onClick={onAction} className="mt-1 h-5 text-xs font-medium text-red-600 hover:underline">{action}</button> : <span className="mt-1 block h-5 text-xs">&nbsp;</span>}</div></article>
+  const body = <article className="flex h-[190px] flex-col justify-between overflow-hidden rounded-[22px] border border-hairline bg-white p-5 transition-all duration-200 hover:scale-[1.02]"><div className="flex items-center justify-between"><div className="flex h-10 w-10 items-center justify-center rounded-xl bg-soft-stone"><Icon className="text-deep-green" size={20} /></div><ChevronRight size={16} className="text-muted" /></div><div><p className="mt-2 text-2xl font-semibold text-primary">{value}</p><p className="mt-0.5 text-sm text-body-muted">{label}</p>{action ? <button onClick={onAction} className="mt-1 h-5 text-xs font-medium text-primary hover:underline">{action}</button> : <span className="mt-1 block h-5 text-xs">&nbsp;</span>}</div></article>
   return to ? <Link to={to} className="block h-full">{body}</Link> : body
 }
 
 function DashboardSection({ title, children }) {
-  return <section className="rounded-lg border border-zinc-200 bg-white p-5 shadow-sm"><h2 className="text-xl font-black">{title}</h2><div className="mt-4 grid gap-4">{children}</div></section>
+  return <section className="rounded-[22px] border border-hairline bg-white p-5"><h2 className="font-display text-xl font-semibold text-primary">{title}</h2><div className="mt-4 grid gap-4">{children}</div></section>
 }
 
 function ActiveRental({ booking }) {
   const remaining = booking.return_datetime ? Math.max(differenceInCalendarDays(parseISO(booking.return_datetime), new Date()), 0) : 0
-  return <article className="grid gap-4 rounded-lg border border-zinc-200 p-4 lg:grid-cols-[160px_1fr_auto]"><VehicleThumb booking={booking} /><div><h3 className="text-xl font-black">{booking.car?.title || 'Vehicle rental'}</h3><p className="font-bold text-zinc-500">{booking.car?.vehicle_type_name || booking.car?.category_name || 'Vehicle'} · Manager {booking.counterparty?.name || booking.manager_name || 'assigned'}</p><p className="mt-2 font-black text-emerald-700">🟢 In Progress</p><p className="mt-2 text-sm font-bold text-zinc-500">{formatDateTime(booking.pickup_datetime)} → {formatDateTime(booking.return_datetime)}</p><span className="mt-3 inline-flex rounded-full bg-emerald-50 px-3 py-1 text-xs font-black text-emerald-700">{remaining} days remaining</span></div><div className="flex flex-wrap items-center gap-2 lg:flex-col lg:items-stretch"><Link to={`/customer/track/${booking.id}`} className="rounded-md bg-[#E31837] px-4 py-2 text-center font-black text-white">Track Status</Link><Link to="/customer/support" className="rounded-md border border-zinc-300 px-4 py-2 text-center font-black">Get Help</Link></div></article>
+  return <article className="grid gap-4 rounded-[22px] border border-hairline p-4 lg:grid-cols-[160px_1fr_auto]"><VehicleThumb booking={booking} /><div><h3 className="text-xl font-semibold text-primary">{booking.car?.title || 'Vehicle rental'}</h3><p className="font-medium text-body-muted">{booking.car?.vehicle_type_name || booking.car?.category_name || 'Vehicle'} · Manager {booking.counterparty?.name || booking.manager_name || 'assigned'}</p><p className="mt-2 font-semibold text-deep-green">🟢 In Progress</p><p className="mt-2 text-sm font-medium text-body-muted">{formatDateTime(booking.pickup_datetime)} → {formatDateTime(booking.return_datetime)}</p><span className="mt-3 inline-flex rounded-full bg-pale-green px-3 py-1 text-xs font-semibold text-deep-green">{remaining} days remaining</span></div><div className="flex flex-wrap items-center gap-2 lg:flex-col lg:items-stretch"><Link to={`/customer/track/${booking.id}`} className="rounded-full bg-primary px-4 py-2 text-center font-semibold text-white">Track Status</Link><Link to="/customer/support" className="rounded-full border border-hairline px-4 py-2 text-center font-semibold text-primary">Get Help</Link></div></article>
 }
 
 function UpcomingRental({ booking }) {
   const starts = booking.pickup_datetime ? formatDistanceToNow(parseISO(booking.pickup_datetime), { addSuffix: true }) : 'soon'
-  return <article className="grid gap-4 rounded-lg border border-zinc-200 p-4 lg:grid-cols-[120px_1fr_auto]"><VehicleThumb booking={booking} /><div><h3 className="font-black">{booking.car?.title || 'Vehicle rental'}</h3><p className="mt-1 text-sm font-bold text-zinc-500">{formatDateTime(booking.pickup_datetime)} → {formatDateTime(booking.return_datetime)} · {bookingDuration(booking)}</p><div className="mt-2 flex flex-wrap gap-2"><span className={`rounded-full px-2 py-1 text-xs font-black capitalize ${statusClass(booking.status)}`}>{booking.status === 'pending' ? 'Pending Approval' : 'Confirmed'}</span><span className="rounded-full bg-red-50 px-2 py-1 text-xs font-black text-[#E31837]">Starts {starts}</span></div></div><div className="flex flex-wrap items-center gap-2"><Link to={`/customer/bookings/${booking.id}`} className="rounded-md bg-zinc-950 px-4 py-2 font-black text-white">View Details</Link><button className="rounded-md border border-red-200 px-4 py-2 font-black text-[#E31837]">Cancel</button></div></article>
+  return <article className="grid gap-4 rounded-[22px] border border-hairline p-4 lg:grid-cols-[120px_1fr_auto]"><VehicleThumb booking={booking} /><div><h3 className="font-semibold text-primary">{booking.car?.title || 'Vehicle rental'}</h3><p className="mt-1 text-sm font-medium text-body-muted">{formatDateTime(booking.pickup_datetime)} → {formatDateTime(booking.return_datetime)} · {bookingDuration(booking)}</p><div className="mt-2 flex flex-wrap gap-2"><span className={`rounded-full px-2 py-1 text-xs font-semibold capitalize ${statusClass(booking.status)}`}>{booking.status === 'pending' ? 'Pending Approval' : 'Confirmed'}</span><span className="rounded-full bg-pale-green px-2 py-1 text-xs font-semibold text-deep-green">Starts {starts}</span></div></div><div className="flex flex-wrap items-center gap-2"><Link to={`/customer/bookings/${booking.id}`} className="rounded-full bg-primary px-4 py-2 font-semibold text-white">View Details</Link><button className="rounded-full border border-hairline px-4 py-2 font-semibold text-primary">Cancel</button></div></article>
 }
 
 function VehicleThumb({ booking }) {
@@ -151,10 +153,10 @@ function VehicleThumb({ booking }) {
 }
 
 function EmptyRental() {
-  return <div className="grid min-h-56 place-items-center rounded-lg border border-dashed border-zinc-300 bg-zinc-50 text-center"><div><Route className="mx-auto text-[#E31837]" size={42} /><h3 className="mt-3 text-xl font-black">No active rentals. Ready for your next trip?</h3><Link to="/vehicles" className="mt-4 inline-flex rounded-md bg-[#E31837] px-4 py-3 font-black text-white">Browse Vehicles</Link></div></div>
+  return <div className="grid min-h-56 place-items-center rounded-[22px] border border-dashed border-hairline bg-soft-stone text-center"><div><Route className="mx-auto text-deep-green" size={42} /><h3 className="mt-3 text-xl font-semibold text-primary">No active rentals. Ready for your next trip?</h3><Link to="/vehicles" className="mt-4 inline-flex rounded-full bg-primary px-4 py-3 font-semibold text-white">Browse Vehicles</Link></div></div>
 }
 
 function ActivityItem({ item }) {
   const when = item.created_at ? formatDistanceToNow(new Date(item.created_at), { addSuffix: true }) : 'just now'
-  return <div className="flex items-center gap-3 rounded-md bg-zinc-50 p-3"><Bell className="text-[#E31837]" size={18} /><p className="flex-1 font-bold">{item.title || item.message || 'Booking activity updated'}</p><span className="text-sm font-bold text-zinc-500">{when}</span></div>
+  return <div className="flex items-center gap-3 rounded-[16px] bg-soft-stone p-3"><Bell className="text-deep-green" size={18} /><p className="flex-1 font-medium text-primary">{item.title || item.message || 'Booking activity updated'}</p><span className="text-sm font-medium text-muted">{when}</span></div>
 }

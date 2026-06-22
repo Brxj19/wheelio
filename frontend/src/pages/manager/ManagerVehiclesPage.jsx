@@ -66,14 +66,14 @@ export default function ManagerVehiclesPage() {
   }
 
   return (
-    <main className="min-h-screen bg-zinc-50 px-4 py-8">
+    <main className="min-h-screen bg-white px-4 py-8">
       <section className="mx-auto max-w-6xl">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="text-sm font-black uppercase text-sigfleet">Manager garage</p>
-            <h1 className="text-3xl font-black text-zinc-950">My Vehicles</h1>
+            <p className="font-mono-label text-deep-green">Manager garage</p>
+            <h1 className="font-display text-3xl font-black text-primary">My Vehicles</h1>
           </div>
-          <Link to="/manager/vehicles/add" className="rounded-md bg-sigfleet px-5 py-3 font-bold text-white">Add Vehicle</Link>
+          <Link to="/manager/vehicles/add" className="rounded-full bg-primary px-5 py-3 font-bold text-white">Add Vehicle</Link>
         </div>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <StatCard icon={Vehicle} label="Total Vehicles" value={stats.total} />
@@ -81,50 +81,50 @@ export default function ManagerVehiclesPage() {
           <StatCard icon={Eye} label="Pending Review" value={stats.pending} />
           <StatCard icon={IndianRupee} label="Total Earnings" value={`₹${Math.round(stats.earnings).toLocaleString('en-IN')}`} />
         </div>
-        <div className="mt-6 rounded-lg border border-zinc-200 bg-white shadow-sm">
-          <div className="flex flex-wrap gap-2 border-b border-zinc-200 p-4">
+        <div className="mt-6 rounded-lg border border-hairline bg-white">
+          <div className="flex flex-wrap gap-2 border-b border-hairline p-4">
             {['all', 'active', 'pending', 'inactive'].map((tab) => (
-              <button key={tab} onClick={() => setFilter(tab)} className={`rounded-md px-4 py-2 text-sm font-bold capitalize ${filter === tab ? 'bg-sigfleet text-white' : 'bg-zinc-100 text-zinc-600'}`}>{tab}</button>
+              <button key={tab} onClick={() => setFilter(tab)} className={`rounded-full px-4 py-2 text-sm font-bold capitalize ${filter === tab ? 'bg-primary text-white' : 'bg-soft-stone text-body-muted'}`}>{tab}</button>
             ))}
           </div>
           {isLoading ? (
-            <div className="grid h-64 place-items-center"><Loader2 className="animate-spin text-sigfleet" /></div>
+            <div className="grid h-64 place-items-center"><Loader2 className="animate-spin text-primary" /></div>
           ) : (
-            <div className="divide-y divide-zinc-200">
+            <div className="divide-y divide-hairline">
               {filtered.map((car) => (
                 <div key={car.id} className="grid gap-4 p-4 lg:grid-cols-[96px_1fr_auto] lg:items-center">
                   <img src={car.primary_image_url || 'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=400&q=80'} alt="" className="h-24 w-24 rounded-md object-cover" />
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <h2 className="text-lg font-black text-zinc-950">{car.title}</h2>
+                      <h2 className="text-lg font-black text-primary">{car.title}</h2>
                       {car.is_approved && car.is_available && (
-                        <span className="rounded-full bg-emerald-100 px-2 py-1 text-xs font-black text-emerald-700">Approved</span>
+                        <span className="rounded-full bg-pale-green px-2 py-1 text-xs font-black text-deep-green">Approved</span>
                       )}
                       {car.is_approved && !car.is_available && (
-                        <span className="rounded-full bg-zinc-200 px-2 py-1 text-xs font-black text-zinc-700">Inactive</span>
+                        <span className="rounded-full bg-soft-stone px-2 py-1 text-xs font-black text-primary">Inactive</span>
                       )}
                       {!car.is_approved && car.status !== 'rejected' && (
-                        <span className="rounded-full bg-amber-100 px-2 py-1 text-xs font-black text-amber-700">Pending Review</span>
+                        <span className="rounded-full bg-soft-stone px-2 py-1 text-xs font-black text-body-muted">Pending Review</span>
                       )}
                       {car.status === 'rejected' && (
-                        <span className="rounded-full bg-red-100 px-2 py-1 text-xs font-black text-red-700">Rejected</span>
+                        <span className="rounded-full bg-soft-stone px-2 py-1 text-xs font-black text-error">Rejected</span>
                       )}
                     </div>
-                    <p className="mt-1 text-sm text-zinc-500">{car.location_city} | ₹{Number(car.price_per_day).toLocaleString('en-IN')}/day | {car.average_rating} rating | {car.total_trips} trips | ₹{Number(car.total_earnings || 0).toLocaleString('en-IN')} earned</p>
+                    <p className="mt-1 text-sm text-body-muted">{car.location_city} | ₹{Number(car.price_per_day).toLocaleString('en-IN')}/day | {car.average_rating} rating | {car.total_trips} trips | ₹{Number(car.total_earnings || 0).toLocaleString('en-IN')} earned</p>
                     {car.status === 'rejected' && car.rejection_reason && (
-                      <p className="mt-1 text-xs font-bold text-red-600">Rejection reason: {car.rejection_reason}</p>
+                      <p className="mt-1 text-xs font-bold text-error">Rejection reason: {car.rejection_reason}</p>
                     )}
                   </div>
                   <div className="flex flex-wrap gap-2">
-                    <button onClick={() => toggle(car.id)} className="rounded-md border border-zinc-300 px-3 py-2 text-sm font-bold text-zinc-700">Toggle availability</button>
-                    <Link to={`/manager/availability?vehicle=${car.id}`} className="rounded-md border border-teal-300 px-3 py-2 text-sm font-bold text-teal-700">Block Dates</Link>
-                    <Link to={`/manager/vehicles/${car.id}/edit`} className="grid h-10 w-10 place-items-center rounded-md bg-zinc-100 text-zinc-700"><Pencil size={18} /></Link>
-                    <Link to={`/manager/vehicles/${car.id}/bookings`} className="rounded-md bg-zinc-950 px-3 py-2 text-sm font-bold text-white">Bookings</Link>
-                    <button onClick={() => remove(car.id)} className="grid h-10 w-10 place-items-center rounded-md bg-red-50 text-red-700"><Trash2 size={18} /></button>
+                    <button onClick={() => toggle(car.id)} className="rounded-full border border-hairline px-3 py-2 text-sm font-bold text-primary">Toggle availability</button>
+                    <Link to={`/manager/availability?vehicle=${car.id}`} className="rounded-full border border-hairline px-3 py-2 text-sm font-bold text-primary">Block Dates</Link>
+                    <Link to={`/manager/vehicles/${car.id}/edit`} className="grid h-10 w-10 place-items-center rounded-md border border-hairline bg-white text-primary"><Pencil size={18} /></Link>
+                    <Link to={`/manager/vehicles/${car.id}/bookings`} className="rounded-full bg-primary px-3 py-2 text-sm font-bold text-white">Bookings</Link>
+                    <button onClick={() => remove(car.id)} className="grid h-10 w-10 place-items-center rounded-md border border-hairline bg-white text-error"><Trash2 size={18} /></button>
                   </div>
                 </div>
               ))}
-              {filtered.length === 0 && <div className="p-10 text-center font-semibold text-zinc-500">No vehicles in this view.</div>}
+              {filtered.length === 0 && <div className="p-10 text-center font-semibold text-muted">No vehicles in this view.</div>}
             </div>
           )}
         </div>
@@ -135,10 +135,10 @@ export default function ManagerVehiclesPage() {
 
 function StatCard({ icon: Icon, label, value }) {
   return (
-    <div className="rounded-lg border border-zinc-200 bg-white p-5 shadow-sm">
-      <Icon className="text-sigfleet" size={24} />
-      <p className="mt-4 text-sm font-bold text-zinc-500">{label}</p>
-      <p className="mt-1 text-2xl font-black text-zinc-950">{value}</p>
+    <div className="rounded-lg border border-hairline bg-white p-5">
+      <Icon className="text-primary" size={24} />
+      <p className="mt-4 text-sm font-bold text-muted">{label}</p>
+      <p className="mt-1 text-2xl font-black text-primary">{value}</p>
     </div>
   )
 }

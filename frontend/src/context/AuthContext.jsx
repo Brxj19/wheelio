@@ -14,7 +14,7 @@ import { useNavigate } from 'react-router-dom'
 import { create } from 'zustand'
 import api from '../services/api'
 
-const SESSION_USER_KEY = 'sigfleet_user'   // sessionStorage — tab-isolated
+const SESSION_USER_KEY = 'cohere_user'   // sessionStorage — tab-isolated
 const DAILY_BRIEF_PREFIX = 'daily_brief_shown:'
 const AUTO_RESTORE_AUTH = import.meta.env.VITE_AUTO_RESTORE_AUTH === 'true'
 

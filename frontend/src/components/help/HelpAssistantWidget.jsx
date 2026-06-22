@@ -36,7 +36,7 @@ function roleLabel(role) {
 function greetingForUser(user) {
   const role = user?.role || 'guest'
   const firstName = user?.full_name?.split(' ')[0] || 'there'
-  return `Hi ${firstName}. I can answer SigFleet app questions for ${roleLabel(role).toLowerCase()} users.`
+  return `Hi ${firstName}. I can answer app questions for ${roleLabel(role).toLowerCase()} users.`
 }
 
 export default function HelpAssistantWidget() {
@@ -96,7 +96,7 @@ export default function HelpAssistantWidget() {
         {
           id: Date.now() + 1,
           role: 'assistant',
-          text: response.data?.answer || 'I could not find that in SigFleet help.',
+          text: response.data?.answer || 'I could not find that in Wheelio help.',
           sources: response.data?.sources || [],
           confidence: response.data?.confidence || 'high',
         },
@@ -126,14 +126,14 @@ export default function HelpAssistantWidget() {
   return (
     <div className="fixed bottom-6 right-24 z-50 flex flex-col items-end gap-3">
       {open && !minimized && (
-        <div className="flex h-[500px] w-[360px] max-w-[calc(100vw-3rem)] flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-2xl">
-          <div className="flex items-center justify-between bg-zinc-950 px-4 py-3">
+          <div className="flex h-[500px] w-[360px] max-w-[calc(100vw-3rem)] flex-col overflow-hidden rounded-2xl border border-hairline bg-white shadow-none">
+          <div className="flex items-center justify-between bg-primary px-4 py-3">
             <div className="flex items-center gap-3">
               <div className="grid h-9 w-9 place-items-center rounded-full bg-white/10">
                 <HelpCircle className="text-white" size={18} />
               </div>
               <div>
-                <p className="text-sm font-black text-white">SigFleet Help</p>
+                <p className="text-sm font-black text-white">Help Assistant</p>
                 <p className="text-xs font-bold text-white/70">{roleLabel(role)} FAQ Assistant</p>
               </div>
             </div>
@@ -152,7 +152,7 @@ export default function HelpAssistantWidget() {
               <div key={message.id} className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}>
                 <div className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
                   message.role === 'user'
-                    ? 'rounded-br-sm bg-sigfleet text-white'
+                    ? 'rounded-br-sm bg-primary text-white'
                     : 'rounded-bl-sm border border-zinc-200 bg-white text-zinc-800'
                 }`}>
                   <p className="whitespace-pre-line">{message.text}</p>
@@ -183,7 +183,7 @@ export default function HelpAssistantWidget() {
                 <button
                   key={prompt}
                   onClick={() => send(prompt)}
-                  className="shrink-0 rounded-full border border-zinc-200 px-3 py-2 text-xs font-black text-zinc-600 transition hover:border-sigfleet hover:text-sigfleet"
+                  className="shrink-0 rounded-full border border-hairline px-3 py-2 text-xs font-black text-body-muted transition hover:border-primary hover:text-primary"
                 >
                   {prompt}
                 </button>
@@ -195,13 +195,13 @@ export default function HelpAssistantWidget() {
                 onChange={(event) => setInput(event.target.value)}
                 onKeyDown={onKeyDown}
                 rows={1}
-                placeholder="Ask about using SigFleet..."
-                className="min-h-11 flex-1 resize-none rounded-xl border border-zinc-200 px-4 py-3 text-sm outline-none focus:border-sigfleet"
+                placeholder="Ask about using Wheelio..."
+                className="min-h-11 flex-1 resize-none rounded-xl border border-hairline px-4 py-3 text-sm outline-none focus:border-form-focus focus:ring-1 focus:ring-focus-blue"
               />
               <button
                 onClick={() => send()}
                 disabled={!input.trim() || loading}
-                className="grid h-11 w-11 place-items-center rounded-xl bg-zinc-950 text-white transition hover:bg-zinc-800 disabled:cursor-not-allowed disabled:bg-zinc-300"
+                className="grid h-11 w-11 place-items-center rounded-xl bg-primary text-white transition hover:bg-primary/90 disabled:cursor-not-allowed disabled:bg-muted"
                 aria-label="Send help question"
               >
                 {loading ? <Loader2 className="animate-spin" size={18} /> : <Send size={18} />}
@@ -213,8 +213,8 @@ export default function HelpAssistantWidget() {
 
       <button
         onClick={() => { setOpen(true); setMinimized(false) }}
-        className="grid h-14 w-14 place-items-center rounded-full bg-zinc-950 text-white shadow-2xl transition hover:scale-105 hover:bg-zinc-800"
-        aria-label="Open SigFleet help assistant"
+        className="grid h-14 w-14 place-items-center rounded-full bg-primary text-white shadow-none transition hover:scale-105 hover:bg-primary/90"
+        aria-label="Open help assistant"
       >
         <HelpCircle size={24} />
       </button>

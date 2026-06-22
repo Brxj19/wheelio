@@ -1,5 +1,6 @@
 import React from 'react'
-import { Car as Vehicle, ShieldCheck } from 'lucide-react'
+import { ShieldCheck } from 'lucide-react'
+import WheelioLogo from '../../components/layout/SigFleetLogo'
 
 export default function AuthLayout({ children, compact = false }) {
   if (compact) {
@@ -20,12 +21,7 @@ export default function AuthLayout({ children, compact = false }) {
         />
         <div className="absolute inset-0 bg-zinc-950/45" />
         <div className="relative flex h-full flex-col justify-between p-12 text-white">
-          <div className="flex items-center gap-3 text-xl font-black">
-            <span className="grid h-11 w-11 place-items-center rounded-md bg-sigfleet">
-              <Vehicle size={24} />
-            </span>
-            SigFleet
-          </div>
+          <WheelioLogo className="scale-[1.05] origin-left" textClassName="text-white" />
           <div className="max-w-xl">
             <div className="mb-5 inline-flex items-center gap-2 rounded-full bg-white/12 px-4 py-2 text-sm font-semibold backdrop-blur">
               <ShieldCheck size={18} />

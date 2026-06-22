@@ -54,13 +54,13 @@ export default function AdminKYCPage() {
   return (
     <div className="space-y-5">
       <div><h2 className="text-2xl font-black">KYC Queue</h2><p className="text-sm font-bold text-zinc-500">Review identity documents oldest first.</p></div>
-      <div className="flex gap-2">{tabs.map((item) => <button key={item.key} onClick={() => setTab(item.key)} className={`rounded-md px-4 py-2 text-sm font-black ${tab === item.key ? 'bg-[#E31837] text-white' : 'border border-zinc-200 bg-white'}`}>{item.label}</button>)}</div>
+      <div className="flex gap-2">{tabs.map((item) => <button key={item.key} onClick={() => setTab(item.key)} className={`rounded-md px-4 py-2 text-sm font-black ${tab === item.key ? 'bg-[#17171c] text-white' : 'border border-zinc-200 bg-white'}`}>{item.label}</button>)}</div>
       <div className="overflow-hidden rounded-lg border border-zinc-200 bg-white shadow-sm">
         {loading ? (
-          <div className="grid h-32 place-items-center"><div className="h-8 w-8 animate-spin rounded-full border-4 border-zinc-200 border-t-[#E31837]" /></div>
+          <div className="grid h-32 place-items-center"><div className="h-8 w-8 animate-spin rounded-full border-4 border-zinc-200 border-t-[#17171c]" /></div>
         ) : (
           <table className="w-full min-w-[900px] text-left text-sm"><thead className="bg-zinc-50 text-xs uppercase text-zinc-500"><tr><th className="p-4">Submitted</th><th className="p-4">User</th><th className="p-4">Email</th><th className="p-4">DL Number</th><th className="p-4">Aadhaar</th><th className="p-4">Status</th><th className="p-4">Actions</th></tr></thead>
-            <tbody>{rows.length === 0 ? <tr><td colSpan={7} className="p-8 text-center text-sm font-bold text-zinc-500">No KYC submissions in this filter.</td></tr> : rows.map((row) => <tr key={row?.id} onClick={() => setActive(row)} className="cursor-pointer border-t border-zinc-100 hover:bg-zinc-50"><td className="p-4">{formatDate(row?.submitted_at)}</td><td className="p-4 font-black">{row?.user?.full_name || 'Unknown user'}</td><td className="p-4">{row?.user?.email || '-'}</td><td className="p-4">{row?.dl_number || '-'}</td><td className="p-4">{row?.aadhar_number || '-'}</td><td className="p-4"><Badge value={row?.status} /></td><td className="p-4"><button type="button" onClick={(e) => { e.stopPropagation(); setActive(row) }} className="rounded-md border border-zinc-200 px-3 py-2 text-xs font-black hover:border-[#E31837] hover:text-[#E31837] transition">Review</button></td></tr>)}</tbody>
+            <tbody>{rows.length === 0 ? <tr><td colSpan={7} className="p-8 text-center text-sm font-bold text-zinc-500">No KYC submissions in this filter.</td></tr> : rows.map((row) => <tr key={row?.id} onClick={() => setActive(row)} className="cursor-pointer border-t border-zinc-100 hover:bg-zinc-50"><td className="p-4">{formatDate(row?.submitted_at)}</td><td className="p-4 font-black">{row?.user?.full_name || 'Unknown user'}</td><td className="p-4">{row?.user?.email || '-'}</td><td className="p-4">{row?.dl_number || '-'}</td><td className="p-4">{row?.aadhar_number || '-'}</td><td className="p-4"><Badge value={row?.status} /></td><td className="p-4"><button type="button" onClick={(e) => { e.stopPropagation(); setActive(row) }} className="rounded-md border border-zinc-200 px-3 py-2 text-xs font-black hover:border-[#17171c] hover:text-[#17171c] transition">Review</button></td></tr>)}</tbody>
           </table>
         )}
       </div>
@@ -71,7 +71,7 @@ export default function AdminKYCPage() {
 }
 
 function Badge({ value }) {
-  const styles = value === 'approved' ? 'bg-emerald-50 text-emerald-700' : value === 'rejected' ? 'bg-red-50 text-red-700' : 'bg-amber-50 text-amber-700'
+  const styles = value === 'approved' ? 'bg-emerald-50 text-emerald-700' : value === 'rejected' ? 'bg-[#fff4f4] text-error' : 'bg-amber-50 text-amber-700'
   return <span className={`rounded-full px-2 py-1 text-xs font-black capitalize ${styles}`}>{value?.replaceAll('_', ' ')}</span>
 }
 
@@ -132,7 +132,7 @@ function ReviewPanel({ kyc, onClose, onApprove, onReject, onImage }) {
           </button>
           <button
             onClick={() => setAction('reject')}
-            className="rounded-md bg-[#E31837] px-5 py-3 font-black text-white hover:bg-red-700 transition"
+            className="rounded-md bg-[#17171c] px-5 py-3 font-black text-white hover:bg-error transition"
           >
             ✗ Reject KYC
           </button>
@@ -141,23 +141,23 @@ function ReviewPanel({ kyc, onClose, onApprove, onReject, onImage }) {
 
       {/* Rejection form — only shown after clicking Reject */}
       {action === 'reject' && (
-        <div className="mt-6 rounded-lg border border-red-200 bg-red-50 p-5 space-y-3">
-          <h4 className="font-black text-red-900">Rejection Reason</h4>
+        <div className="mt-6 rounded-lg border border-[#f0d4d4] bg-[#fff4f4] p-5 space-y-3">
+          <h4 className="font-black text-error">Rejection Reason</h4>
           <div>
             <select
-              className={`input ${reasonError ? 'border-red-500' : ''}`}
+              className={`input ${reasonError ? 'border-error' : ''}`}
               value={reason}
               onChange={(e) => { setReason(e.target.value); setReasonError('') }}
             >
               <option value="">— Select a reason —</option>
               {reasons.map((item) => <option key={item}>{item}</option>)}
             </select>
-            {reasonError && <p className="mt-1 text-xs font-bold text-red-600">{reasonError}</p>}
+            {reasonError && <p className="mt-1 text-xs font-bold text-error">{reasonError}</p>}
           </div>
           {reason === 'Other (specify)' && (
             <div>
               <textarea
-                className={`input min-h-24 ${reasonError ? 'border-red-500' : ''}`}
+                className={`input min-h-24 ${reasonError ? 'border-error' : ''}`}
                 value={other}
                 onChange={(e) => { setOther(e.target.value); setReasonError('') }}
                 placeholder="Describe the rejection reason (min 5 characters)"
@@ -167,7 +167,7 @@ function ReviewPanel({ kyc, onClose, onApprove, onReject, onImage }) {
           <div className="flex gap-3 pt-1">
             <button
               onClick={handleReject}
-              className="rounded-md bg-[#E31837] px-5 py-3 font-black text-white hover:bg-red-700 transition"
+              className="rounded-md bg-[#17171c] px-5 py-3 font-black text-white hover:bg-error transition"
             >
               Confirm Rejection
             </button>

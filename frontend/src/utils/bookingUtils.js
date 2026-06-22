@@ -22,7 +22,7 @@ export function statusClass(status) {
     confirmed: 'bg-emerald-100 text-emerald-800',
     active: 'bg-blue-100 text-blue-800',
     completed: 'bg-zinc-900 text-white',
-    cancelled: 'bg-red-100 text-red-800',
+    cancelled: 'bg-[#fff4f4] text-error',
     rejected: 'bg-zinc-200 text-zinc-700',
   }
   return map[status] || 'bg-zinc-100 text-zinc-700'

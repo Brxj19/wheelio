@@ -103,7 +103,7 @@ export default function BookingConfirmPage() {
       })
       if (response.data.status === 'confirmed' || !response.data.requires_payment) {
         sessionStorage.setItem(
-          'sigfleet_last_booking_success',
+          'cohere_last_booking_success',
           JSON.stringify({
             id: response.data.booking_id,
             booking_ref: response.data.booking_ref,
@@ -130,7 +130,7 @@ export default function BookingConfirmPage() {
     }
   }
 
-  if (loading) return <main className="grid min-h-screen place-items-center bg-zinc-50"><Loader2 className="animate-spin text-sigfleet" /></main>
+  if (loading) return <main className="grid min-h-screen place-items-center bg-white"><Loader2 className="animate-spin text-primary" /></main>
   if (!car) return null
   const breakdown = preview?.price_breakdown || {}
   const baseAmount = Number(breakdown.base_amount || 0)
@@ -138,28 +138,28 @@ export default function BookingConfirmPage() {
   const kycOk = Boolean(user?.is_kyc_verified)
 
   return (
-    <main className="min-h-screen bg-zinc-50 px-4 py-8">
+    <main className="min-h-screen bg-white px-4 py-8">
       <section className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-[1fr_420px]">
         <div className="space-y-4">
-          <div className="overflow-hidden rounded-lg border border-zinc-200 bg-white">
+          <div className="overflow-hidden rounded-lg border border-hairline bg-white">
             <img src={image || 'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1200&q=80'} alt="" className="h-72 w-full object-cover" />
             <div className="p-5">
-              <h1 className="text-3xl font-black text-zinc-950">{car.title}</h1>
-              <p className="mt-2 font-bold text-zinc-500">{car.location_area}, {car.location_city}</p>
+              <h1 className="font-display text-3xl font-black text-primary">{car.title}</h1>
+              <p className="mt-2 font-medium text-body-muted">{car.location_area}, {car.location_city}</p>
             </div>
           </div>
-          <h3 className="mt-5 text-sm font-black uppercase text-zinc-500">Rental Type</h3>
+          <h3 className="mt-5 text-sm font-mono uppercase tracking-[0.24em] text-muted">Rental Type</h3>
           <div className="mt-2 grid gap-2">
             {[
               [false, 'Self Drive', 'Drive the vehicle yourself.'],
               [true, 'With Chauffeur', '+₹800/day for a professional driver.'],
             ].map(([value, label, help]) => (
-              <button key={label} type="button" onClick={() => setWithChauffeur(value)} className={`rounded-md border p-3 text-left ${withChauffeur === value ? 'border-sigfleet bg-red-50' : 'border-zinc-200'}`}>
+              <button key={label} type="button" onClick={() => setWithChauffeur(value)} className={`rounded-md border p-3 text-left ${withChauffeur === value ? 'border-primary bg-soft-stone' : 'border-hairline bg-white'}`}>
                 <div className="flex items-center gap-3">
-                  <span className={`grid h-5 w-5 place-items-center rounded-full border ${withChauffeur === value ? 'border-sigfleet' : 'border-zinc-300'}`}>
-                    {withChauffeur === value && <span className="h-2.5 w-2.5 rounded-full bg-sigfleet" />}
+                  <span className={`grid h-5 w-5 place-items-center rounded-full border ${withChauffeur === value ? 'border-primary' : 'border-hairline'}`}>
+                    {withChauffeur === value && <span className="h-2.5 w-2.5 rounded-full bg-primary" />}
                   </span>
-                  <div><p className="font-black text-zinc-950">{label}</p><p className="text-sm font-semibold text-zinc-500">{help}</p></div>
+                  <div><p className="font-semibold text-primary">{label}</p><p className="text-sm font-medium text-body-muted">{help}</p></div>
                 </div>
               </button>
             ))}
@@ -173,48 +173,48 @@ export default function BookingConfirmPage() {
             <Row label="Return" value={formatDateTime(returnAt)} />
             <Row label="Total duration" value={breakdown.duration?.duration_label || formatDuration(pickup, returnAt)} />
             <Row label="Pickup location" value={car.location_address || `${car.location_area}, ${car.location_city}`} />
-            <Link to={`/vehicles/${car.id}`} className="mt-3 inline-flex font-black text-sigfleet">Change dates</Link>
+            <Link to={`/vehicles/${car.id}`} className="mt-3 inline-flex font-semibold text-primary">Change dates</Link>
           </InfoBlock>
         </div>
 
-        <aside className="rounded-lg border border-zinc-200 bg-white p-5 shadow-sm">
-          <h2 className="text-2xl font-black text-zinc-950">Booking Summary</h2>
-          <h3 className="mt-5 text-sm font-black uppercase text-zinc-500">Insurance</h3>
+        <aside className="rounded-lg border border-hairline bg-white p-5">
+          <h2 className="font-display text-2xl font-black text-primary">Booking Summary</h2>
+          <h3 className="mt-5 text-sm font-mono uppercase tracking-[0.24em] text-muted">Insurance</h3>
           <div className="mt-2 grid gap-2">
             {INSURANCE.map((plan) => (
-              <button key={plan.key} onClick={() => setInsurance(plan.key)} className={`rounded-md border p-3 text-left ${insurance === plan.key ? 'border-sigfleet bg-red-50' : 'border-zinc-200'}`}>
-                <div className="flex justify-between"><span className="font-black text-zinc-950">{plan.name}</span><span className="font-black text-sigfleet">{plan.rate}</span></div>
-                <ul className="mt-1 text-sm font-semibold text-zinc-500">{plan.bullets.map((item) => <li key={item}>• {item}</li>)}</ul>
+              <button key={plan.key} onClick={() => setInsurance(plan.key)} className={`rounded-md border p-3 text-left ${insurance === plan.key ? 'border-primary bg-soft-stone' : 'border-hairline bg-white'}`}>
+                <div className="flex justify-between"><span className="font-semibold text-primary">{plan.name}</span><span className="font-semibold text-deep-green">{plan.rate}</span></div>
+                <ul className="mt-1 text-sm font-medium text-body-muted">{plan.bullets.map((item) => <li key={item}>• {item}</li>)}</ul>
               </button>
             ))}
           </div>
           <div className="mt-5 flex gap-2">
             <input className="input h-11" value={coupon} onChange={(event) => setCoupon(event.target.value.toUpperCase())} placeholder="Coupon code" />
-            <button onClick={() => applyCoupon(coupon)} className="rounded-md bg-zinc-950 px-4 font-black text-white">Apply</button>
+            <button onClick={() => applyCoupon(coupon)} className="rounded-full bg-primary px-4 font-semibold text-white">Apply</button>
           </div>
-          <button type="button" onClick={() => setCouponsOpen((value) => !value)} className="mt-2 text-sm font-black text-sigfleet">View Available Coupons</button>
+          <button type="button" onClick={() => setCouponsOpen((value) => !value)} className="mt-2 text-sm font-semibold text-primary">View Available Coupons</button>
           {couponsOpen && <AvailableCoupons coupons={availableCoupons} bookingAmount={baseAmount} onApply={(code) => { setCoupon(code); applyCoupon(code); setCouponsOpen(false) }} />}
-          {couponState === 'applied' && <p className="mt-2 flex items-center gap-1 text-sm font-bold text-emerald-700"><Check size={15} /> {appliedCoupon?.code} applied! You save ₹{formatMoney(appliedCoupon?.discount_amount || breakdown.coupon_discount || 0)} <button type="button" onClick={removeCoupon} className="ml-2 inline-flex items-center text-zinc-500"><X size={14} /> Remove</button></p>}
-          {couponState === 'invalid' && <p className="mt-2 text-sm font-bold text-red-700">{couponMessage || preview?.coupon_error}</p>}
-          <div className="mt-5 space-y-2 border-t border-zinc-200 pt-4">
+          {couponState === 'applied' && <p className="mt-2 flex items-center gap-1 text-sm font-medium text-deep-green"><Check size={15} /> {appliedCoupon?.code} applied! You save ₹{formatMoney(appliedCoupon?.discount_amount || breakdown.coupon_discount || 0)} <button type="button" onClick={removeCoupon} className="ml-2 inline-flex items-center text-muted"><X size={14} /> Remove</button></p>}
+          {couponState === 'invalid' && <p className="mt-2 text-sm font-medium text-error">{couponMessage || preview?.coupon_error}</p>}
+          <div className="mt-5 space-y-2 border-t border-hairline pt-4">
             <Row label="Base rental" value={`₹${formatMoney(car.price_per_day)} × ${breakdown.duration?.days || Math.ceil((breakdown.duration_hours || 24) / 24) || 1} days = ₹${formatMoney(breakdown.base_amount)}`} />
             {Number(breakdown.chauffeur_fee || 0) > 0 && <Row label="Chauffeur fee" value={`₹800 × ${breakdown.duration?.days || Math.ceil((breakdown.duration_hours || 24) / 24) || 1} days = ₹${formatMoney(breakdown.chauffeur_fee)}`} />}
             {Number(breakdown.insurance_amount || 0) > 0 && <Row label="Insurance" value={`₹${formatMoney(breakdown.insurance_amount)}`} />}
             {Number(breakdown.discount_from_rules || 0) > 0 && <Row label="Rule discount" value={`-₹${formatMoney(breakdown.discount_from_rules)}`} green />}
             {Number(breakdown.coupon_discount || 0) > 0 && <Row label={`Coupon discount (${appliedCoupon?.code || breakdown.coupon_code || coupon} -5%)`} value={`-₹${formatMoney(breakdown.coupon_discount)}`} green />}
             {Number(breakdown.platform_fee || 0) > 0 && <Row label="Platform fee" value={`₹${formatMoney(breakdown.platform_fee)}`} />}
-            <div className="flex justify-between border-t border-zinc-200 pt-3 text-xl font-black text-zinc-950"><span>Total</span><span>₹{formatMoney(breakdown.total_amount)}</span></div>
-            <p className="text-sm font-bold text-zinc-500">Security deposit: ₹{formatMoney(breakdown.security_deposit || car.security_deposit || 500)} refundable</p>
+            <div className="flex justify-between border-t border-hairline pt-3 text-xl font-semibold text-primary"><span>Total</span><span>₹{formatMoney(breakdown.total_amount)}</span></div>
+            <p className="text-sm font-medium text-body-muted">Security deposit: ₹{formatMoney(breakdown.security_deposit || car.security_deposit || 500)} refundable</p>
           </div>
           <textarea className="input mt-5 min-h-24" value={customerNotes} onChange={(event) => setCustomerNotes(event.target.value)} placeholder="Any specific instructions for the manager?" />
-          {!kycOk && <div className="mt-4 flex gap-2 rounded-md bg-amber-50 p-3 text-sm font-bold text-amber-800"><AlertTriangle size={18} /> <span>Please complete KYC verification before booking. <Link to="/customer/kyc" className="underline">Complete KYC</Link></span></div>}
-          {!availability.available && <p className="mt-3 rounded-md bg-red-50 p-3 text-sm font-bold text-red-700">{availability.reason}</p>}
-          {error && <p className="mt-3 rounded-md bg-red-50 p-3 text-sm font-bold text-red-700">{error}</p>}
-          <button disabled={!kycOk || submitting || !availability.available} onClick={submit} className="mt-4 flex w-full items-center justify-center gap-2 rounded-md bg-sigfleet px-5 py-3 font-black text-white disabled:cursor-not-allowed disabled:bg-zinc-300">
+          {!kycOk && <div className="mt-4 flex gap-2 rounded-md bg-soft-stone p-3 text-sm font-medium text-primary"><AlertTriangle size={18} /> <span>Please complete KYC verification before booking. <Link to="/customer/kyc" className="underline">Complete KYC</Link></span></div>}
+          {!availability.available && <p className="mt-3 rounded-md bg-white p-3 text-sm font-medium text-error">{availability.reason}</p>}
+          {error && <p className="mt-3 rounded-md bg-white p-3 text-sm font-medium text-error">{error}</p>}
+          <button disabled={!kycOk || submitting || !availability.available} onClick={submit} className="mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 font-semibold text-white disabled:cursor-not-allowed disabled:bg-muted">
             {submitting && <Loader2 size={18} className="animate-spin" />} Confirm & Proceed
           </button>
-          <button onClick={() => setPolicyOpen(!policyOpen)} className="mt-4 text-sm font-black text-zinc-700">Cancellation policy</button>
-          {policyOpen && <p className="mt-2 text-sm leading-6 text-zinc-600">Customer cancellations get 90% refund before 48 hours, 50% refund between 24 and 48 hours, and no refund within 24 hours. Manager cancellations are fully refunded.</p>}
+          <button onClick={() => setPolicyOpen(!policyOpen)} className="mt-4 text-sm font-semibold text-primary">Cancellation policy</button>
+          {policyOpen && <p className="mt-2 text-sm leading-6 text-body-muted">Customer cancellations get 90% refund before 48 hours, 50% refund between 24 and 48 hours, and no refund within 24 hours. Manager cancellations are fully refunded.</p>}
         </aside>
       </section>
     </main>
@@ -252,35 +252,35 @@ export default function BookingConfirmPage() {
 
 function AvailableCoupons({ coupons, bookingAmount, onApply }) {
   return (
-    <div className="mt-3 rounded-lg border border-zinc-200 bg-zinc-50 p-3">
+    <div className="mt-3 rounded-md border border-hairline bg-soft-stone p-3">
       <div className="space-y-2">
         {coupons.length ? coupons.map((item) => {
           const min = Number(item?.min_booking_amount || 0)
           const disabled = item?.already_used || bookingAmount < min
           const reason = item?.already_used ? 'Already used' : bookingAmount < min ? `Min booking ₹${formatMoney(min)} required` : ''
           return (
-            <div key={item?.code} className={`rounded-md border bg-white p-3 ${disabled ? 'opacity-50' : ''}`}>
+            <div key={item?.code} className={`rounded-md border border-hairline bg-white p-3 ${disabled ? 'opacity-50' : ''}`}>
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <p className="font-black text-zinc-950">{item?.code}</p>
-                  <p className="text-sm font-bold text-zinc-600">{item?.description}</p>
-                  <p className="mt-1 text-xs font-bold text-zinc-500">Min booking: ₹{formatMoney(min)} | Max discount: ₹{formatMoney(item?.max_discount)}</p>
-                  {reason && <p className="mt-1 text-xs font-black text-red-700">{reason}</p>}
+                  <p className="font-black text-primary">{item?.code}</p>
+                  <p className="text-sm font-bold text-body-muted">{item?.description}</p>
+                  <p className="mt-1 text-xs font-bold text-muted">Min booking: ₹{formatMoney(min)} | Max discount: ₹{formatMoney(item?.max_discount)}</p>
+                  {reason && <p className="mt-1 text-xs font-black text-error">{reason}</p>}
                 </div>
-                <button type="button" disabled={disabled} onClick={() => onApply(item?.code)} className="rounded-md bg-sigfleet px-3 py-2 text-xs font-black text-white disabled:bg-zinc-300">Apply</button>
+                <button type="button" disabled={disabled} onClick={() => onApply(item?.code)} className="rounded-md bg-primary px-3 py-2 text-xs font-black text-white disabled:bg-muted">Apply</button>
               </div>
             </div>
           )
-        }) : <p className="text-sm font-bold text-zinc-500">No active coupons available.</p>}
+        }) : <p className="text-sm font-bold text-muted">No active coupons available.</p>}
       </div>
     </div>
   )
 }
 
 function InfoBlock({ title, children }) {
-  return <section className="rounded-lg border border-zinc-200 bg-white p-5"><h2 className="mb-4 flex items-center gap-2 text-xl font-black text-zinc-950"><ShieldCheck className="text-sigfleet" />{title}</h2>{children}</section>
+  return <section className="rounded-lg border border-hairline bg-white p-5"><h2 className="mb-4 flex items-center gap-2 text-xl font-black text-primary"><ShieldCheck className="text-deep-green" />{title}</h2>{children}</section>
 }
 
 function Row({ label, value, green }) {
-  return <div className="flex justify-between gap-4 text-sm font-bold text-zinc-700"><span>{label}</span><span className={green ? 'text-emerald-700' : 'text-zinc-950'}>{value}</span></div>
+  return <div className="flex justify-between gap-4 text-sm font-bold text-body-muted"><span>{label}</span><span className={green ? 'text-deep-green' : 'text-primary'}>{value}</span></div>
 }

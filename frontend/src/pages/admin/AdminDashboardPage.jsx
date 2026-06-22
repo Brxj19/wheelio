@@ -20,35 +20,35 @@ import {
 import { formatMoney, getAdmin, initials } from './adminApi'
 import DailyBriefBanner from '../../components/agent/DailyBriefBanner'
 
-const colors = ['#E31837', '#111827', '#16A34A', '#F59E0B', '#2563EB']
+const colors = ['#17171c', '#003c33', '#1863dc', '#75758a', '#d9d9dd']
 
 function StatCard({ title, value, subtitle, icon: Icon, trend = 'up', to }) {
   const Trend = trend === 'down' ? ArrowDownRight : ArrowUpRight
   const navigate = useNavigate()
   return (
-    <article onClick={() => to && navigate(to)} className="relative cursor-pointer rounded-lg border border-zinc-200 bg-white p-5 shadow-sm transition-all duration-200 hover:scale-[1.02] hover:shadow-lg">
+    <article onClick={() => to && navigate(to)} className="relative cursor-pointer rounded-[22px] border border-hairline bg-white p-5 transition-all duration-200 hover:scale-[1.02]">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <p className="text-sm font-bold text-zinc-500">{title}</p>
-          <div className="mt-2 text-3xl font-black text-zinc-950">{value}</div>
+          <p className="text-sm font-medium text-muted">{title}</p>
+          <div className="mt-2 text-3xl font-semibold text-primary">{value}</div>
         </div>
-        <div className="grid h-11 w-11 place-items-center rounded-md bg-red-50 text-[#E31837]">
+        <div className="grid h-11 w-11 place-items-center rounded-md bg-soft-stone text-deep-green">
           <Icon size={22} />
         </div>
       </div>
-      <div className={`mt-4 flex items-center gap-1 text-sm font-bold ${trend === 'down' ? 'text-red-600' : 'text-emerald-600'}`}>
+      <div className={`mt-4 flex items-center gap-1 text-sm font-semibold ${trend === 'down' ? 'text-error' : 'text-deep-green'}`}>
         <Trend size={16} />
         <span>{subtitle}</span>
       </div>
-      <ChevronRight className="absolute bottom-4 right-4 text-zinc-300" size={18} />
+      <ChevronRight className="absolute bottom-4 right-4 text-hairline" size={18} />
     </article>
   )
 }
 
 function ChartCard({ title, children }) {
   return (
-    <section className="rounded-lg border border-zinc-200 bg-white p-5 shadow-sm overflow-hidden">
-      <h2 className="mb-4 text-base font-black text-zinc-950">{title}</h2>
+    <section className="overflow-hidden rounded-[22px] border border-hairline bg-white p-5">
+      <h2 className="mb-4 text-base font-semibold text-primary">{title}</h2>
       <div className="h-56">
         {children}
       </div>
@@ -101,7 +101,7 @@ export default function AdminDashboardPage() {
   }, [])
 
   if (!data) {
-    return <div className="grid min-h-[60vh] place-items-center"><div className="h-10 w-10 animate-spin rounded-full border-4 border-zinc-200 border-t-[#E31837]" /></div>
+    return <div className="grid min-h-[60vh] place-items-center"><div className="h-10 w-10 animate-spin rounded-full border-4 border-hairline border-t-primary" /></div>
   }
 
   const statusData = Object.entries(data.bookings.status_distribution || {}).map(([name, value]) => ({ name, value }))
@@ -128,10 +128,10 @@ export default function AdminDashboardPage() {
         <StatCard title="Coupons" value="Manage" subtitle="Promotions" icon={TicketPercent} trend="up" to="/admin/coupons" />
       </section>
 
-      <section className="grid gap-5 overflow-hidden rounded-lg border border-zinc-200 bg-white p-5 shadow-sm xl:grid-cols-[1fr_1.1fr_0.9fr]">
+      <section className="grid gap-5 overflow-hidden rounded-[22px] border border-hairline bg-white p-5 xl:grid-cols-[1fr_1.1fr_0.9fr]">
         <div>
-          <p className="text-sm font-black uppercase text-[#E31837]">Revenue Statistics</p>
-          <h2 className="mt-1 text-2xl font-black">Platform revenue</h2>
+          <p className="font-mono-label text-deep-green">Revenue Statistics</p>
+          <h2 className="mt-1 text-2xl font-semibold text-primary">Platform revenue</h2>
           <div className="mt-5 grid gap-3 sm:grid-cols-2">
             <Metric label="Total platform revenue" value={formatMoney(data.revenue.total || totalPlatformFees)} />
             <Metric label="This month's revenue" value={formatMoney(data.revenue.this_month)} />
@@ -139,9 +139,9 @@ export default function AdminDashboardPage() {
             <Metric label="Manager payouts" value={formatMoney(totalManagerPayouts)} />
           </div>
         </div>
-        <div className="h-56 overflow-hidden rounded-lg border border-zinc-200 bg-zinc-50 p-3">
+        <div className="h-56 overflow-hidden rounded-[16px] border border-hairline bg-soft-stone p-3">
           <ResponsiveContainer width="100%" height="100%">
-            <LineChart data={revenue}><CartesianGrid strokeDasharray="3 3" stroke="#e4e4e7" /><XAxis dataKey="month" tick={{ fontSize: 11 }} /><YAxis tick={{ fontSize: 11 }} /><Tooltip /><Line type="monotone" dataKey="platform_fee" stroke="#E31837" strokeWidth={3} dot={false} /><Line type="monotone" dataKey="manager_payouts" stroke="#111827" strokeWidth={2} dot={false} /></LineChart>
+            <LineChart data={revenue}><CartesianGrid strokeDasharray="3 3" stroke="#d9d9dd" /><XAxis dataKey="month" tick={{ fontSize: 11 }} /><YAxis tick={{ fontSize: 11 }} /><Tooltip /><Line type="monotone" dataKey="platform_fee" stroke="#17171c" strokeWidth={3} dot={false} /><Line type="monotone" dataKey="manager_payouts" stroke="#003c33" strokeWidth={2} dot={false} /></LineChart>
           </ResponsiveContainer>
         </div>
         <div className="h-56 overflow-hidden">
@@ -154,12 +154,12 @@ export default function AdminDashboardPage() {
       <section className="grid gap-5 xl:grid-cols-2">
         <ChartCard title="Daily Bookings">
           <ResponsiveContainer width="100%" height="100%">
-            <LineChart data={daily}><CartesianGrid strokeDasharray="3 3" /><XAxis dataKey="date" hide /><YAxis allowDecimals={false} /><Tooltip /><Line type="monotone" dataKey="count" stroke="#E31837" strokeWidth={3} dot={false} /></LineChart>
+            <LineChart data={daily}><CartesianGrid strokeDasharray="3 3" stroke="#d9d9dd" /><XAxis dataKey="date" hide /><YAxis allowDecimals={false} /><Tooltip /><Line type="monotone" dataKey="count" stroke="#17171c" strokeWidth={3} dot={false} /></LineChart>
           </ResponsiveContainer>
         </ChartCard>
         <ChartCard title="Monthly Revenue">
           <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={revenue}><CartesianGrid strokeDasharray="3 3" /><XAxis dataKey="month" /><YAxis /><Tooltip /><Bar dataKey="platform_fee" stackId="a" fill="#E31837" /><Bar dataKey="manager_payouts" stackId="a" fill="#111827" /></BarChart>
+            <BarChart data={revenue}><CartesianGrid strokeDasharray="3 3" stroke="#d9d9dd" /><XAxis dataKey="month" /><YAxis /><Tooltip /><Bar dataKey="platform_fee" stackId="a" fill="#17171c" /><Bar dataKey="manager_payouts" stackId="a" fill="#003c33" /></BarChart>
           </ResponsiveContainer>
         </ChartCard>
         <ChartCard title="Booking Status">
@@ -169,34 +169,34 @@ export default function AdminDashboardPage() {
         </ChartCard>
         <ChartCard title="New Users">
           <ResponsiveContainer width="100%" height="100%">
-            <AreaChart data={users}><CartesianGrid strokeDasharray="3 3" /><XAxis dataKey="month" /><YAxis allowDecimals={false} /><Tooltip /><Area type="monotone" dataKey="users" fill="#FEE2E2" stroke="#E31837" strokeWidth={3} /></AreaChart>
+            <AreaChart data={users}><CartesianGrid strokeDasharray="3 3" stroke="#d9d9dd" /><XAxis dataKey="month" /><YAxis allowDecimals={false} /><Tooltip /><Area type="monotone" dataKey="users" fill="#d9d9dd" stroke="#17171c" strokeWidth={3} /></AreaChart>
           </ResponsiveContainer>
         </ChartCard>
       </section>
 
       <section className="grid gap-5 xl:grid-cols-[1fr_1.4fr]">
-        <div className="rounded-lg border border-zinc-200 bg-white p-5 shadow-sm">
-          <h2 className="text-base font-black">Pending Actions</h2>
+        <div className="rounded-[22px] border border-hairline bg-white p-5">
+          <h2 className="text-base font-semibold text-primary">Pending Actions</h2>
           <div className="mt-4 grid gap-3">
-            <Link className="rounded-md border border-zinc-200 p-4 font-black hover:border-[#E31837]" to="/admin/kyc">KYC Queue: {data.pending.kyc_count}</Link>
-            <Link className="rounded-md border border-zinc-200 p-4 font-black hover:border-[#E31837]" to="/admin/users/managers">Manager Approvals: {data.pending.manager_approval_count || 0}</Link>
-            <Link className="rounded-md border border-zinc-200 p-4 font-black hover:border-[#E31837]" to="/admin/vehicles">Vehicle Approvals: {data.pending.car_approval_count}</Link>
-            <Link className="rounded-md border border-zinc-200 p-4 font-black hover:border-[#E31837]" to="/admin/support">Support Tickets: {data.pending.support_tickets_count}</Link>
+            <Link className="rounded-[16px] border border-hairline p-4 font-semibold hover:border-primary" to="/admin/kyc">KYC Queue: {data.pending.kyc_count}</Link>
+            <Link className="rounded-[16px] border border-hairline p-4 font-semibold hover:border-primary" to="/admin/users/managers">Manager Approvals: {data.pending.manager_approval_count || 0}</Link>
+            <Link className="rounded-[16px] border border-hairline p-4 font-semibold hover:border-primary" to="/admin/vehicles">Vehicle Approvals: {data.pending.car_approval_count}</Link>
+            <Link className="rounded-[16px] border border-hairline p-4 font-semibold hover:border-primary" to="/admin/support">Support Tickets: {data.pending.support_tickets_count}</Link>
           </div>
         </div>
-        <div className="rounded-lg border border-zinc-200 bg-white p-5 shadow-sm">
-          <h2 className="text-base font-black">Activity Feed</h2>
+        <div className="rounded-[22px] border border-hairline bg-white p-5">
+          <h2 className="text-base font-semibold text-primary">Activity Feed</h2>
           <div className="mt-4 space-y-3">
             {feed.map((item) => (
-              <div key={item._id} className="flex gap-3 border-b border-zinc-100 pb-3 last:border-0">
-                <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-zinc-900 text-xs font-black text-white">{initials(item.payload?.actor_name || item.actor_id)}</div>
+              <div key={item._id} className="flex gap-3 border-b border-hairline pb-3 last:border-0">
+                <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-primary text-xs font-semibold text-white">{initials(item.payload?.actor_name || item.actor_id)}</div>
                 <div>
-                  <p className="font-bold text-zinc-900">{item.action?.replaceAll('_', ' ')} <span className="text-zinc-500">on {item.entity_type}</span></p>
-                  <p className="text-sm text-zinc-500">{new Date(item.created_at).toLocaleString()}</p>
+                  <p className="font-semibold text-primary">{item.action?.replaceAll('_', ' ')} <span className="text-muted">on {item.entity_type}</span></p>
+                  <p className="text-sm text-muted">{new Date(item.created_at).toLocaleString()}</p>
                 </div>
               </div>
             ))}
-            {!feed.length && <p className="text-sm font-bold text-zinc-500">No activity yet.</p>}
+            {!feed.length && <p className="text-sm font-medium text-muted">No activity yet.</p>}
           </div>
         </div>
       </section>
@@ -205,5 +205,5 @@ export default function AdminDashboardPage() {
 }
 
 function Metric({ label, value }) {
-  return <div className="rounded-md bg-zinc-50 p-4"><p className="text-xs font-black uppercase text-zinc-500">{label}</p><p className="mt-1 text-xl font-black text-zinc-950">{value}</p></div>
+  return <div className="rounded-[16px] bg-soft-stone p-4"><p className="font-mono-label text-muted">{label}</p><p className="mt-1 text-xl font-semibold text-primary">{value}</p></div>
 }

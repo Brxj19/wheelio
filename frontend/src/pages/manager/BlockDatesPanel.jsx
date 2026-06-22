@@ -37,8 +37,8 @@ export default function BlockDatesPanel({ vehicles = [], vehicleId = '', initial
   }
 
   return (
-    <section className="rounded-lg border border-zinc-200 bg-white p-6 shadow-sm">
-      <h2 className="text-xl font-black text-zinc-950">Block Dates</h2>
+    <section className="rounded-lg border border-hairline bg-white p-6">
+      <h2 className="font-display text-xl font-black text-primary">Block Dates</h2>
       <form onSubmit={addBlock} className="mt-4 grid gap-3">
         {vehicles.length > 0 && <select value={selected} onChange={(event) => { setSelected(event.target.value); loadBlocks(event.target.value) }} className="input"><option value="">Select vehicle</option>{vehicles.map((car) => <option key={car.id} value={car.id}>{car.title}</option>)}</select>}
         <div className="grid gap-3 sm:grid-cols-2">
@@ -47,9 +47,9 @@ export default function BlockDatesPanel({ vehicles = [], vehicleId = '', initial
         </div>
         <select value={form.reason} onChange={(event) => setForm((current) => ({ ...current, reason: event.target.value }))} className="input">{reasons.map((reason) => <option key={reason} value={reason}>{reason}</option>)}</select>
         <input placeholder="Optional note" value={form.note} onChange={(event) => setForm((current) => ({ ...current, note: event.target.value }))} className="input" />
-        <button disabled={!selected} className="inline-flex items-center justify-center gap-2 rounded-md bg-sigfleet px-4 py-3 font-bold text-white disabled:bg-zinc-300"><Plus size={18} /> Block These Dates</button>
+        <button disabled={!selected} className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-4 py-3 font-bold text-white disabled:bg-muted"><Plus size={18} /> Block These Dates</button>
       </form>
-      <div className="mt-5 space-y-2">{blocks.map((block) => <div key={block.id} className="flex items-center justify-between gap-3 rounded-md border border-zinc-200 p-3"><div><p className="font-bold text-zinc-900">{block.blocked_from} → {block.blocked_to}</p><p className="text-sm text-zinc-500">{block.reason}</p></div><button onClick={() => removeBlock(block.id)} className="grid h-9 w-9 place-items-center rounded-md bg-red-50 text-red-700"><Trash2 size={18} /></button></div>)}</div>
+      <div className="mt-5 space-y-2">{blocks.map((block) => <div key={block.id} className="flex items-center justify-between gap-3 rounded-md border border-hairline p-3"><div><p className="font-bold text-primary">{block.blocked_from} → {block.blocked_to}</p><p className="text-sm text-body-muted">{block.reason}</p></div><button onClick={() => removeBlock(block.id)} className="grid h-9 w-9 place-items-center rounded-md border border-hairline bg-white text-error"><Trash2 size={18} /></button></div>)}</div>
     </section>
   )
 }

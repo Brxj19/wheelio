@@ -43,32 +43,32 @@ export default function CreateManagerPage() {
       <section className="rounded-lg border border-zinc-200 bg-white p-5 shadow-sm">
         <div className="grid gap-4">
           <div>
-            <label className="label">Full name <span className="text-red-500">*</span></label>
+            <label className="label">Full name <span className="text-error">*</span></label>
             <input
-              className={`input mt-1 ${errors.full_name ? 'border-red-500 bg-red-50' : ''}`}
+              className={`input mt-1 ${errors.full_name ? 'border-error bg-[#fff4f4]' : ''}`}
               value={form.full_name}
               onChange={(e) => set('full_name', e.target.value)}
               placeholder="e.g. Ravi Kumar"
             />
-            {errors.full_name && <p className="mt-1 text-xs font-bold text-red-600">{errors.full_name}</p>}
+            {errors.full_name && <p className="mt-1 text-xs font-bold text-error">{errors.full_name}</p>}
           </div>
           <div>
-            <label className="label">Email <span className="text-red-500">*</span></label>
+            <label className="label">Email <span className="text-error">*</span></label>
             <input
-              className={`input mt-1 ${errors.email ? 'border-red-500 bg-red-50' : ''}`}
+              className={`input mt-1 ${errors.email ? 'border-error bg-[#fff4f4]' : ''}`}
               type="email"
               value={form.email}
               onChange={(e) => set('email', e.target.value)}
               placeholder="manager@example.com"
             />
-            {errors.email && <p className="mt-1 text-xs font-bold text-red-600">{errors.email}</p>}
+            {errors.email && <p className="mt-1 text-xs font-bold text-error">{errors.email}</p>}
           </div>
           <div>
-            <label className="label">Phone <span className="text-red-500">*</span></label>
+            <label className="label">Phone <span className="text-error">*</span></label>
             <div className="mt-1 flex">
               <span className="grid h-11 place-items-center rounded-l-md border border-r-0 border-zinc-300 bg-zinc-100 px-3 font-bold text-zinc-500 select-none">+91</span>
               <input
-                className={`input h-11 rounded-l-none ${errors.phone ? 'border-red-500 bg-red-50' : ''}`}
+                className={`input h-11 rounded-l-none ${errors.phone ? 'border-error bg-[#fff4f4]' : ''}`}
                 inputMode="numeric"
                 value={form.phone}
                 maxLength={10}
@@ -77,25 +77,25 @@ export default function CreateManagerPage() {
               />
             </div>
             {errors.phone
-              ? <p className="mt-1 text-xs font-bold text-red-600">{errors.phone}</p>
+              ? <p className="mt-1 text-xs font-bold text-error">{errors.phone}</p>
               : <p className="mt-1 text-xs text-zinc-400">10-digit number without +91</p>
             }
           </div>
           <div>
-            <label className="label">Temporary password <span className="text-red-500">*</span></label>
+            <label className="label">Temporary password <span className="text-error">*</span></label>
             <input
-              className={`input mt-1 ${errors.password ? 'border-red-500 bg-red-50' : ''}`}
+              className={`input mt-1 ${errors.password ? 'border-error bg-[#fff4f4]' : ''}`}
               type="password"
               value={form.password}
               onChange={(e) => set('password', e.target.value)}
               placeholder="Min 8 characters"
             />
-            {errors.password && <p className="mt-1 text-xs font-bold text-red-600">{errors.password}</p>}
+            {errors.password && <p className="mt-1 text-xs font-bold text-error">{errors.password}</p>}
           </div>
         </div>
         <div className="mt-6 flex justify-end gap-2">
           <button onClick={() => navigate('/admin/users/managers')} className="rounded-md border border-zinc-200 px-4 py-2 font-black">Cancel</button>
-          <button onClick={save} className="rounded-md bg-[#E31837] px-4 py-2 font-black text-white">Create Vehicle Manager</button>
+          <button onClick={save} className="rounded-md bg-[#17171c] px-4 py-2 font-black text-white">Create Vehicle Manager</button>
         </div>
       </section>
     </main>

@@ -88,23 +88,23 @@ export default function InspectionPage() {
   }
 
   if (loading) {
-    return <main className="grid min-h-[500px] place-items-center"><Loader2 className="animate-spin text-sigfleet" /></main>
+    return <main className="grid min-h-[500px] place-items-center"><Loader2 className="animate-spin text-primary" /></main>
   }
 
   if (!booking) {
-    return <main className="p-8 text-center font-black text-zinc-500">Booking not found.</main>
+    return <main className="p-8 text-center font-black text-muted">Booking not found.</main>
   }
 
   return (
-    <main className="min-h-screen bg-zinc-50 px-4 py-8">
+    <main className="min-h-screen bg-white px-4 py-8">
       <form onSubmit={submit} className="mx-auto max-w-5xl space-y-5">
         <div>
-          <p className="text-sm font-black uppercase text-sigfleet">Return Inspection</p>
-          <h1 className="text-3xl font-black text-zinc-950">Complete Inspection & Close Booking</h1>
+          <p className="font-mono-label text-deep-green">Return Inspection</p>
+          <h1 className="font-display text-3xl font-black text-primary">Complete Inspection & Close Booking</h1>
         </div>
 
-        <section className="rounded-lg border border-zinc-200 bg-white p-5">
-          <h2 className="text-xl font-black text-zinc-950">{booking.car?.title}</h2>
+        <section className="rounded-lg border border-hairline bg-white p-5">
+          <h2 className="text-xl font-black text-primary">{booking.car?.title}</h2>
           <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <Info label="Booking" value={booking.booking_ref} />
             <Info label="Customer" value={booking.counterparty?.name || 'Customer'} />
@@ -113,8 +113,8 @@ export default function InspectionPage() {
           </div>
         </section>
 
-        <section className="rounded-lg border border-zinc-200 bg-white p-5">
-          <h2 className="text-xl font-black text-zinc-950">Condition</h2>
+        <section className="rounded-lg border border-hairline bg-white p-5">
+          <h2 className="text-xl font-black text-primary">Condition</h2>
           <div className="mt-4 grid gap-3 lg:grid-cols-2">
             {CONDITIONS.map((item) => {
               const Icon = item.icon
@@ -124,12 +124,12 @@ export default function InspectionPage() {
                   type="button"
                   key={item.value}
                   onClick={() => setCondition(item.value)}
-                  className={`flex items-start gap-3 rounded-lg border p-4 text-left transition ${active ? 'border-sigfleet bg-red-50 text-sigfleet' : 'border-zinc-200 bg-white text-zinc-800 hover:border-zinc-300'}`}
+                  className={`flex items-start gap-3 rounded-lg border p-4 text-left transition ${active ? 'border-primary bg-soft-stone text-primary' : 'border-hairline bg-white text-primary hover:border-primary'}`}
                 >
                   <Icon size={22} className="mt-0.5 shrink-0" />
                   <span>
                     <span className="block font-black">{item.label} {item.penalty ? `- ${moneyLabel(item.penalty)}` : ''}</span>
-                    <span className="mt-1 block text-sm font-bold text-zinc-500">{item.detail}</span>
+                    <span className="mt-1 block text-sm font-bold text-muted">{item.detail}</span>
                   </span>
                 </button>
               )
@@ -137,10 +137,10 @@ export default function InspectionPage() {
           </div>
         </section>
 
-        <section className="rounded-lg border border-zinc-200 bg-white p-5">
-          <h2 className="text-xl font-black text-zinc-950">Damage Evidence</h2>
+        <section className="rounded-lg border border-hairline bg-white p-5">
+          <h2 className="text-xl font-black text-primary">Damage Evidence</h2>
           <textarea className="input mt-4 min-h-28" value={damageNotes} onChange={(event) => setDamageNotes(event.target.value)} placeholder={condition === 'good' ? 'Optional inspection notes' : 'Describe the damage in detail'} />
-          <label className="mt-4 flex cursor-pointer flex-col items-center justify-center rounded-lg border border-dashed border-zinc-300 bg-zinc-50 p-6 text-center font-black text-zinc-600 hover:border-sigfleet hover:text-sigfleet">
+          <label className="mt-4 flex cursor-pointer flex-col items-center justify-center rounded-lg border border-dashed border-hairline bg-soft-stone p-6 text-center font-black text-primary">
             <ImagePlus size={24} />
             <span className="mt-2">Upload damage images</span>
             <input type="file" multiple accept="image/*" onChange={onFiles} className="hidden" />
@@ -152,8 +152,8 @@ export default function InspectionPage() {
           )}
         </section>
 
-        <section className="rounded-lg border border-zinc-200 bg-white p-5">
-          <label className="flex items-center gap-3 font-black text-zinc-900">
+        <section className="rounded-lg border border-hairline bg-white p-5">
+          <label className="flex items-center gap-3 font-black text-primary">
             <input type="checkbox" checked={overridePenalty} onChange={(event) => setOverridePenalty(event.target.checked)} />
             Override calculated penalty
           </label>
@@ -163,15 +163,15 @@ export default function InspectionPage() {
               <input className="input h-11" value={penaltyReason} onChange={(event) => setPenaltyReason(event.target.value)} placeholder="Reason for override" />
             </div>
           )}
-          <div className="mt-4 rounded-lg bg-zinc-950 p-4 text-white">
-            <p className="text-sm font-bold text-zinc-300">Penalty to be charged</p>
+          <div className="mt-4 rounded-lg bg-primary p-4 text-white">
+            <p className="text-sm font-bold text-soft-stone">Penalty to be charged</p>
             <p className="text-3xl font-black">{moneyLabel(penalty)}</p>
-            <p className="mt-1 text-sm font-bold text-zinc-400">It will be deducted from the customer wallet when funds are available, otherwise recorded for payment.</p>
+            <p className="mt-1 text-sm font-bold text-soft-stone">It will be deducted from the customer wallet when funds are available, otherwise recorded for payment.</p>
           </div>
         </section>
 
         <div className="flex justify-end">
-          <button disabled={saving} className="inline-flex items-center gap-2 rounded-md bg-sigfleet px-5 py-3 font-black text-white disabled:opacity-60">
+          <button disabled={saving} className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 font-black text-white disabled:opacity-60">
             {saving && <Loader2 size={18} className="animate-spin" />}
             Complete Inspection & Close Booking
           </button>
@@ -182,5 +182,5 @@ export default function InspectionPage() {
 }
 
 function Info({ label, value }) {
-  return <div className="rounded-md bg-zinc-50 p-3"><p className="text-xs font-black uppercase text-zinc-500">{label}</p><p className="mt-1 font-bold text-zinc-900">{value || '-'}</p></div>
+  return <div className="rounded-md border border-hairline bg-white p-3"><p className="text-xs font-black uppercase text-muted">{label}</p><p className="mt-1 font-bold text-primary">{value || '-'}</p></div>
 }

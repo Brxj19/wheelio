@@ -1,7 +1,7 @@
 import React from 'react'
 
 export function getPasswordStrength(password) {
-  if (!password || password.length < 8) return { label: 'Too Weak', percent: 25, color: 'bg-red-500' }
+  if (!password || password.length < 8) return { label: 'Too Weak', percent: 25, color: 'bg-error' }
   const hasSpecial = /[!@#$%^&*]/.test(password)
   const hasNumber = /\d/.test(password)
   const hasUpper = /[A-Z]/.test(password)

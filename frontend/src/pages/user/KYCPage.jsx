@@ -67,7 +67,7 @@ export default function KYCPage() {
 
   return (
     <DashboardShell title="KYC Verification" eyebrow="Identity">
-      {loading ? <div className="grid h-80 place-items-center"><Loader2 className="animate-spin text-sigfleet" /></div> : (
+      {loading ? <div className="grid h-80 place-items-center"><Loader2 className="animate-spin text-primary" /></div> : (
         <>
           {(status === 'not_submitted' || status === 'pending') && <KYCForm form={form} setForm={setForm} files={files} setFiles={setFiles} onSubmit={submit} submitting={submitting} />}
           {status === 'under_review' && <UnderReview record={kyc.record} />}
@@ -115,10 +115,10 @@ function KYCForm({ form, setForm, files, setFiles, onSubmit, submitting, rejecte
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
-      <section className="rounded-lg border border-zinc-200 bg-white p-6 shadow-sm">
-        <h2 className="text-2xl font-black">{rejected ? 'Resubmit Documents' : 'Verify Your Identity'}</h2>
-        <div className="mt-5 grid gap-3 rounded-lg border border-blue-200 bg-blue-50 p-4 text-sm font-bold text-blue-950 md:grid-cols-3">
-          <p>Required to book any car on SigFleet</p>
+      <section className="rounded-lg border border-hairline bg-white p-6">
+        <h2 className="font-display text-2xl font-black text-primary">{rejected ? 'Resubmit Documents' : 'Verify Your Identity'}</h2>
+        <div className="mt-5 grid gap-3 rounded-lg border border-hairline bg-soft-stone p-4 text-sm font-bold text-primary md:grid-cols-3">
+          <p>Required to book any car on Wheelio</p>
           <p>Takes 2-3 minutes to submit</p>
           <p>Documents reviewed within 24 hours</p>
         </div>
@@ -129,7 +129,7 @@ function KYCForm({ form, setForm, files, setFiles, onSubmit, submitting, rejecte
           <label className="block">
             <span className="label">DL Number</span>
             <input
-              className={`input mt-1 h-11 ${fieldErrors.dl_number ? 'border-red-500 bg-red-50' : ''}`}
+              className={`input mt-1 h-11 ${fieldErrors.dl_number ? 'border-error bg-white' : ''}`}
               value={form.dl_number}
               onChange={(event) => {
                 setForm((current) => ({ ...current, dl_number: event.target.value }))
@@ -143,17 +143,17 @@ function KYCForm({ form, setForm, files, setFiles, onSubmit, submitting, rejecte
               placeholder="e.g. DL-0420110012345"
             />
             {fieldErrors.dl_number && (
-              <span className="mt-1 block text-xs font-bold text-red-600">{fieldErrors.dl_number}</span>
+              <span className="mt-1 block text-xs font-bold text-error">{fieldErrors.dl_number}</span>
             )}
           </label>
         </div>
         <div>
           <FileUpload label="Front side *" file={files.dl_front} onFile={(file) => { setFiles((current) => ({ ...current, dl_front: file })); setFieldErrors((e) => ({ ...e, dl_front: undefined })) }} />
-          {fieldErrors.dl_front && <span className="mt-1 block text-xs font-bold text-red-600">{fieldErrors.dl_front}</span>}
+          {fieldErrors.dl_front && <span className="mt-1 block text-xs font-bold text-error">{fieldErrors.dl_front}</span>}
         </div>
         <div>
           <FileUpload label="Back side *" file={files.dl_back} onFile={(file) => { setFiles((current) => ({ ...current, dl_back: file })); setFieldErrors((e) => ({ ...e, dl_back: undefined })) }} />
-          {fieldErrors.dl_back && <span className="mt-1 block text-xs font-bold text-red-600">{fieldErrors.dl_back}</span>}
+          {fieldErrors.dl_back && <span className="mt-1 block text-xs font-bold text-error">{fieldErrors.dl_back}</span>}
         </div>
       </DocumentSection>
 
@@ -162,7 +162,7 @@ function KYCForm({ form, setForm, files, setFiles, onSubmit, submitting, rejecte
           <label className="block">
             <span className="label">Aadhaar Number</span>
             <input
-              className={`input mt-1 h-11 ${fieldErrors.aadhar_number ? 'border-red-500 bg-red-50' : ''}`}
+              className={`input mt-1 h-11 ${fieldErrors.aadhar_number ? 'border-error bg-white' : ''}`}
               value={maskedAadhaar(form.aadhar_number)}
               onChange={(event) => {
                 setForm((current) => ({ ...current, aadhar_number: cleanDigits(event.target.value).slice(0, 12) }))
@@ -177,21 +177,21 @@ function KYCForm({ form, setForm, files, setFiles, onSubmit, submitting, rejecte
               placeholder="12-digit Aadhaar number"
             />
             {fieldErrors.aadhar_number && (
-              <span className="mt-1 block text-xs font-bold text-red-600">{fieldErrors.aadhar_number}</span>
+              <span className="mt-1 block text-xs font-bold text-error">{fieldErrors.aadhar_number}</span>
             )}
           </label>
         </div>
         <div>
           <FileUpload label="Front side *" file={files.aadhar_front} onFile={(file) => { setFiles((current) => ({ ...current, aadhar_front: file })); setFieldErrors((e) => ({ ...e, aadhar_front: undefined })) }} />
-          {fieldErrors.aadhar_front && <span className="mt-1 block text-xs font-bold text-red-600">{fieldErrors.aadhar_front}</span>}
+          {fieldErrors.aadhar_front && <span className="mt-1 block text-xs font-bold text-error">{fieldErrors.aadhar_front}</span>}
         </div>
         <div>
           <FileUpload label="Back side *" file={files.aadhar_back} onFile={(file) => { setFiles((current) => ({ ...current, aadhar_back: file })); setFieldErrors((e) => ({ ...e, aadhar_back: undefined })) }} />
-          {fieldErrors.aadhar_back && <span className="mt-1 block text-xs font-bold text-red-600">{fieldErrors.aadhar_back}</span>}
+          {fieldErrors.aadhar_back && <span className="mt-1 block text-xs font-bold text-error">{fieldErrors.aadhar_back}</span>}
         </div>
       </DocumentSection>
 
-      <button disabled={!isComplete || submitting} className="inline-flex h-12 items-center rounded-md bg-sigfleet px-6 font-black text-white disabled:opacity-50">
+      <button disabled={!isComplete || submitting} className="inline-flex h-12 items-center rounded-full bg-primary px-6 font-black text-white disabled:opacity-50">
         {submitting ? <Loader2 className="animate-spin" size={20} /> : 'Submit KYC'}
       </button>
     </form>
@@ -199,7 +199,7 @@ function KYCForm({ form, setForm, files, setFiles, onSubmit, submitting, rejecte
 }
 
 function DocumentSection({ title, children }) {
-  return <section className="rounded-lg border border-zinc-200 bg-white p-6 shadow-sm"><h3 className="text-xl font-black">{title}</h3><div className="mt-5 grid gap-4 md:grid-cols-2">{children}</div></section>
+  return <section className="rounded-lg border border-hairline bg-white p-6"><h3 className="font-display text-xl font-black text-primary">{title}</h3><div className="mt-5 grid gap-4 md:grid-cols-2">{children}</div></section>
 }
 
 function FileUpload({ label, file, onFile }) {
@@ -229,19 +229,19 @@ function FileUpload({ label, file, onFile }) {
         onDragOver={(event) => { event.preventDefault(); setDragging(true) }}
         onDragLeave={() => setDragging(false)}
         onDrop={(event) => { event.preventDefault(); setDragging(false); pick(event.dataTransfer.files?.[0]) }}
-        className={`grid min-h-44 w-full place-items-center rounded-lg border-2 border-dashed p-4 text-center transition ${dragging ? 'border-sigfleet bg-red-50' : 'border-zinc-300 bg-zinc-50'}`}
+        className={`grid min-h-44 w-full place-items-center rounded-lg border-2 border-dashed p-4 text-center transition ${dragging ? 'border-primary bg-soft-stone' : 'border-hairline bg-white'}`}
       >
         {file ? (
           <div className="w-full">
-            {preview ? <img src={preview} alt="" className="mx-auto h-28 w-full rounded-md object-cover" /> : <FileText className="mx-auto text-sigfleet" size={42} />}
+            {preview ? <img src={preview} alt="" className="mx-auto h-28 w-full rounded-md object-cover" /> : <FileText className="mx-auto text-primary" size={42} />}
             <p className="mt-2 truncate text-sm font-black">{file.name}</p>
-            <span onClick={(event) => { event.stopPropagation(); onFile(null) }} className="mt-2 inline-flex items-center gap-1 rounded-md bg-white px-3 py-2 text-sm font-black text-red-700 shadow-sm"><X size={16} /> Remove</span>
+            <span onClick={(event) => { event.stopPropagation(); onFile(null) }} className="mt-2 inline-flex items-center gap-1 rounded-full bg-white px-3 py-2 text-sm font-black text-error"><X size={16} /> Remove</span>
           </div>
         ) : (
           <div>
-            <Upload className="mx-auto text-zinc-400" />
-            <p className="mt-2 font-black text-zinc-700">Drag or click to upload</p>
-            <p className="mt-1 text-xs font-bold text-zinc-500">JPG, PNG, PDF · Max 5MB</p>
+            <Upload className="mx-auto text-muted" />
+            <p className="mt-2 font-black text-primary">Drag or click to upload</p>
+            <p className="mt-1 text-xs font-bold text-muted">JPG, PNG, PDF · Max 5MB</p>
           </div>
         )}
       </button>
@@ -251,21 +251,21 @@ function FileUpload({ label, file, onFile }) {
 }
 
 function UnderReview({ record }) {
-  return <StatusCard icon={Clock3} tone="text-blue-700 bg-blue-50" title="Documents Under Review" body="Expected: Within 24 hours" record={record} info="We'll send you an email and notification once verified." />
+  return <StatusCard icon={Clock3} tone="text-action-blue bg-pale-blue" title="Documents Under Review" body="Expected: Within 24 hours" record={record} info="We'll send you an email and notification once verified." />
 }
 
 function Approved({ record }) {
-  return <StatusCard icon={CheckCircle2} tone="text-emerald-700 bg-emerald-50" title="KYC Verified ✓" body="You're fully verified and can book any car on SigFleet!" record={record} cta={<Link to="/vehicles" className="mt-5 inline-flex rounded-md bg-sigfleet px-5 py-3 font-black text-white">Book a Vehicle</Link>} />
+  return <StatusCard icon={CheckCircle2} tone="text-deep-green bg-pale-green" title="KYC Verified ✓" body="You're fully verified and can book any car on Wheelio!" record={record} cta={<Link to="/vehicles" className="mt-5 inline-flex rounded-full bg-primary px-5 py-3 font-black text-white transition-colors hover:bg-ink">Book a Vehicle</Link>} />
 }
 
 function Rejected({ record, form, setForm, files, setFiles, onSubmit, submitting }) {
   return (
     <div className="space-y-6">
-      <section className="rounded-lg border border-red-200 bg-white p-6 text-center shadow-sm">
-        <div className="mx-auto grid h-20 w-20 place-items-center rounded-full bg-red-50 text-red-700"><XCircle size={44} /></div>
-        <h2 className="mt-4 text-2xl font-black">Verification Failed</h2>
-        <div className="mx-auto mt-4 max-w-2xl rounded-lg border border-amber-200 bg-amber-50 p-4 font-bold text-amber-900">{record?.rejection_reason || 'Please resubmit clearer documents.'}</div>
-        <p className="mt-4 font-bold text-zinc-600">Make sure all documents are clearly visible, uncropped, and match your profile details.</p>
+      <section className="rounded-lg border border-hairline bg-white p-6 text-center">
+        <div className="mx-auto grid h-20 w-20 place-items-center rounded-full bg-soft-stone text-error"><XCircle size={44} /></div>
+        <h2 className="mt-4 font-display text-2xl font-black text-primary">Verification Failed</h2>
+        <div className="mx-auto mt-4 max-w-2xl rounded-lg border border-hairline bg-soft-stone p-4 font-bold text-primary">{record?.rejection_reason || 'Please resubmit clearer documents.'}</div>
+        <p className="mt-4 font-bold text-body-muted">Make sure all documents are clearly visible, uncropped, and match your profile details.</p>
       </section>
       <KYCForm rejected form={form} setForm={setForm} files={files} setFiles={setFiles} onSubmit={onSubmit} submitting={submitting} />
     </div>
@@ -274,17 +274,17 @@ function Rejected({ record, form, setForm, files, setFiles, onSubmit, submitting
 
 function StatusCard({ icon: Icon, tone, title, body, record, info, cta }) {
   return (
-    <section className="rounded-lg border border-zinc-200 bg-white p-8 text-center shadow-sm">
+    <section className="rounded-lg border border-hairline bg-white p-8 text-center">
       <div className={`mx-auto grid h-24 w-24 place-items-center rounded-full ${tone}`}><Icon size={48} /></div>
-      <h2 className="mt-5 text-3xl font-black">{title}</h2>
-      <p className="mt-3 font-bold text-zinc-600">{body}</p>
-      <div className="mx-auto mt-5 grid max-w-xl gap-2 rounded-lg bg-zinc-50 p-4 text-sm font-bold text-zinc-600 sm:grid-cols-2">
+      <h2 className="mt-5 font-display text-3xl font-black text-primary">{title}</h2>
+      <p className="mt-3 font-bold text-body-muted">{body}</p>
+      <div className="mx-auto mt-5 grid max-w-xl gap-2 rounded-lg border border-hairline bg-soft-stone p-4 text-sm font-bold text-body-muted sm:grid-cols-2">
         <p>Submitted: {formatDate(record?.submitted_at)}</p>
         <p>Approved: {formatDate(record?.reviewed_at)}</p>
         <p>DL ending in {lastFour(record?.dl_number)}</p>
         <p>Aadhaar ending in {lastFour(record?.aadhar_number)}</p>
       </div>
-      {info && <div className="mx-auto mt-5 max-w-xl rounded-lg border border-amber-200 bg-amber-50 p-4 font-bold text-amber-900">{info}</div>}
+      {info && <div className="mx-auto mt-5 max-w-xl rounded-lg border border-hairline bg-soft-stone p-4 font-bold text-primary">{info}</div>}
       {cta}
     </section>
   )

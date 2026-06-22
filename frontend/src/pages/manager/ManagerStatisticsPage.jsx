@@ -41,7 +41,7 @@ export default function ManagerStatisticsPage() {
   if (loading) {
     return (
       <div className="grid min-h-[400px] place-items-center">
-        <div className="h-10 w-10 animate-spin rounded-full border-4 border-zinc-200 border-t-[#E31837]" />
+        <div className="h-10 w-10 animate-spin rounded-full border-4 border-hairline border-t-primary" />
       </div>
     )
   }
@@ -51,8 +51,8 @@ export default function ManagerStatisticsPage() {
       <section className="mx-auto max-w-7xl space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="text-sm font-black uppercase text-[#E31837]">Rental Statistics</p>
-            <h1 className="text-3xl font-black">Performance analytics</h1>
+            <p className="font-mono-label text-deep-green">Rental Statistics</p>
+            <h1 className="font-display text-3xl font-black text-primary">Performance analytics</h1>
           </div>
           <div className="flex gap-2">
             {['7d', '30d', '3m', '6m', '1y'].map((item) => (
@@ -60,7 +60,7 @@ export default function ManagerStatisticsPage() {
                 key={item}
                 onClick={() => setRange(item)}
                 className={`rounded-md px-3 py-2 text-sm font-black transition-all ${
-                  range === item ? 'bg-zinc-950 text-white shadow' : 'bg-white text-zinc-700 border border-zinc-200 hover:bg-zinc-50'
+                  range === item ? 'bg-primary text-white' : 'bg-white text-primary border border-hairline hover:bg-soft-stone'
                 }`}
               >
                 {item}
@@ -73,7 +73,7 @@ export default function ManagerStatisticsPage() {
                   ...perCar.map((car) => [car.title, car.trips, car.net, car.avg_rating]),
                 ])
               }
-              className="rounded-md bg-[#E31837] px-3 py-2 text-sm font-black text-white hover:bg-red-700 transition"
+              className="rounded-full bg-primary px-3 py-2 text-sm font-black text-white"
             >
               Download CSV Report
             </button>
@@ -82,21 +82,21 @@ export default function ManagerStatisticsPage() {
 
         {/* Stats Grid Summary Cards */}
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-lg border border-zinc-200 bg-white p-5 shadow-sm">
-            <p className="text-xs font-bold text-zinc-500 uppercase">Total Revenue</p>
-            <h3 className="text-2xl font-black mt-1">{money(stats?.total_revenue)}</h3>
+          <div className="rounded-lg border border-hairline bg-white p-5">
+            <p className="text-xs font-bold uppercase text-muted">Total Revenue</p>
+            <h3 className="mt-1 text-2xl font-black text-primary">{money(stats?.total_revenue)}</h3>
           </div>
-          <div className="rounded-lg border border-zinc-200 bg-white p-5 shadow-sm">
-            <p className="text-xs font-bold text-zinc-500 uppercase">Bookings handled</p>
-            <h3 className="text-2xl font-black mt-1">{stats?.total_bookings}</h3>
+          <div className="rounded-lg border border-hairline bg-white p-5">
+            <p className="text-xs font-bold uppercase text-muted">Bookings handled</p>
+            <h3 className="mt-1 text-2xl font-black text-primary">{stats?.total_bookings}</h3>
           </div>
-          <div className="rounded-lg border border-zinc-200 bg-white p-5 shadow-sm">
-            <p className="text-xs font-bold text-zinc-500 uppercase">Acceptance rate</p>
-            <h3 className="text-2xl font-black mt-1">{stats?.acceptance_rate}%</h3>
+          <div className="rounded-lg border border-hairline bg-white p-5">
+            <p className="text-xs font-bold uppercase text-muted">Acceptance rate</p>
+            <h3 className="mt-1 text-2xl font-black text-primary">{stats?.acceptance_rate}%</h3>
           </div>
-          <div className="rounded-lg border border-zinc-200 bg-white p-5 shadow-sm">
-            <p className="text-xs font-bold text-zinc-500 uppercase">Vehicle rating</p>
-            <h3 className="text-2xl font-black mt-1">{stats?.avg_vehicle_rating} ★</h3>
+          <div className="rounded-lg border border-hairline bg-white p-5">
+            <p className="text-xs font-bold uppercase text-muted">Vehicle rating</p>
+            <h3 className="mt-1 text-2xl font-black text-primary">{stats?.avg_vehicle_rating} ★</h3>
           </div>
         </div>
 
@@ -107,8 +107,8 @@ export default function ManagerStatisticsPage() {
                 <XAxis dataKey="name" />
                 <YAxis />
                 <Tooltip />
-                <Area type="monotone" dataKey="value" stroke="#E31837" fill="#FEE2E2" name="Revenue (₹)" />
-                <Area type="monotone" dataKey="revenue" stroke="#E31837" fill="#FEE2E2" name="Revenue (₹)" />
+                <Area type="monotone" dataKey="value" stroke="#17171c" fill="#17171c" name="Revenue (₹)" />
+                <Area type="monotone" dataKey="revenue" stroke="#003c33" fill="#003c33" name="Revenue (₹)" />
               </AreaChart>
             </ResponsiveContainer>
           </Chart>
@@ -118,8 +118,8 @@ export default function ManagerStatisticsPage() {
                 <XAxis dataKey="name" />
                 <YAxis />
                 <Tooltip />
-                <Bar dataKey="value" fill="#1F2937" name="Bookings" />
-                <Bar dataKey="approved" fill="#10B981" name="Approved" />
+                <Bar dataKey="value" fill="#17171c" name="Bookings" />
+                <Bar dataKey="approved" fill="#003c33" name="Approved" />
               </BarChart>
             </ResponsiveContainer>
           </Chart>
@@ -129,7 +129,7 @@ export default function ManagerStatisticsPage() {
                 <XAxis type="number" />
                 <YAxis dataKey="title" type="category" width={130} />
                 <Tooltip />
-                <Bar dataKey="net" fill="#E31837" />
+                <Bar dataKey="net" fill="#003c33" />
               </BarChart>
             </ResponsiveContainer>
           </Chart>
@@ -139,15 +139,15 @@ export default function ManagerStatisticsPage() {
                 <XAxis dataKey="title" hide />
                 <YAxis />
                 <Tooltip />
-                <Bar dataKey="avg_days" fill="#1F2937" />
+                <Bar dataKey="avg_days" fill="#75758a" />
               </BarChart>
             </ResponsiveContainer>
           </Chart>
         </div>
 
-        <div className="overflow-x-auto rounded-lg border border-zinc-200 bg-white shadow-sm">
+        <div className="overflow-x-auto rounded-lg border border-hairline bg-white">
           <table className="w-full min-w-[760px] text-left text-sm">
-            <thead className="bg-zinc-50 text-xs uppercase text-zinc-500">
+            <thead className="bg-soft-stone text-xs uppercase text-muted">
               <tr>
                 <th className="p-4">Vehicle</th>
                 <th className="p-4">Total Bookings</th>
@@ -157,16 +157,16 @@ export default function ManagerStatisticsPage() {
             </thead>
             <tbody>
               {perCar.map((car) => (
-                <tr key={car.vehicle_id} className="border-t border-zinc-100">
-                  <td className="p-4 font-black">{car.title}</td>
+                <tr key={car.vehicle_id} className="border-t border-hairline">
+                  <td className="p-4 font-black text-primary">{car.title}</td>
                   <td className="p-4">{car.trips}</td>
-                  <td className="p-4 font-bold">{money(car.net)}</td>
+                  <td className="p-4 font-bold text-primary">{money(car.net)}</td>
                   <td className="p-4">{car.avg_rating} ★</td>
                 </tr>
               ))}
               {perCar.length === 0 && (
                 <tr>
-                  <td colSpan={4} className="p-8 text-center text-sm font-bold text-zinc-500 bg-white">
+                  <td colSpan={4} className="bg-white p-8 text-center text-sm font-bold text-muted">
                     No vehicle statistics found.
                   </td>
                 </tr>
@@ -185,9 +185,9 @@ function hasSignal(rows, keys) {
 
 function Chart({ title, empty, children }) {
   return (
-    <section className="rounded-lg border border-zinc-200 bg-white p-5 shadow-sm">
-      <h2 className="mb-4 font-black">{title}</h2>
-      {empty ? <div className="grid h-[270px] place-items-center rounded-md bg-zinc-50 text-sm font-black text-zinc-500">No data available</div> : children}
+    <section className="rounded-lg border border-hairline bg-white p-5">
+      <h2 className="mb-4 font-black text-primary">{title}</h2>
+      {empty ? <div className="grid h-[270px] place-items-center rounded-md bg-soft-stone text-sm font-black text-muted">No data available</div> : children}
     </section>
   )
 }
