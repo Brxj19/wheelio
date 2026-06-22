@@ -104,8 +104,8 @@ export default function MyBookingsPage() {
         charge: 0,
         label: '✓ Free cancellation',
         detail: `Full refund of ${moneyLabel(total)} will be credited to your wallet.`,
-        color: 'text-emerald-700',
-        bg: 'bg-emerald-50 border-emerald-200',
+        color: 'text-deep-green',
+        bg: 'bg-pale-green border-hairline',
       }
     }
     const charge = Math.round(total * 0.10)
@@ -116,8 +116,8 @@ export default function MyBookingsPage() {
       charge,
       label: '⚠ Late cancellation — 10% charge applies',
       detail: `₹${charge.toLocaleString('en-IN')} will be charged. You'll receive ₹${refund.toLocaleString('en-IN')} refund.`,
-      color: 'text-amber-700',
-      bg: 'bg-amber-50 border-amber-200',
+      color: 'text-primary',
+      bg: 'bg-soft-stone border-hairline',
     }
   }
 
@@ -150,7 +150,7 @@ export default function MyBookingsPage() {
             <button
               key={item}
               onClick={() => { setTab(item); setStatusFilter('') }}
-              className={`rounded-md px-4 py-2 font-black capitalize ${tab === item ? 'bg-sigfleet text-white' : 'bg-white text-zinc-700'}`}
+              className={`rounded-full px-4 py-2 font-semibold capitalize ${tab === item ? 'bg-primary text-white' : 'bg-white text-body-muted'}`}
             >
               {TAB_LABELS[item] || item}
             </button>
@@ -167,7 +167,7 @@ export default function MyBookingsPage() {
         </div>
 
         {loading ? (
-          <div className="grid h-64 place-items-center"><Loader2 className="animate-spin text-sigfleet" /></div>
+          <div className="grid h-64 place-items-center"><Loader2 className="animate-spin text-primary" /></div>
         ) : visible.length ? (
           <div className="mt-5 grid gap-4">
             {visible.map((booking) => (
@@ -179,11 +179,11 @@ export default function MyBookingsPage() {
             ))}
           </div>
         ) : (
-          <div className="mt-6 grid min-h-80 place-items-center rounded-lg border border-dashed border-zinc-300 bg-white text-center">
+          <div className="mt-6 grid min-h-80 place-items-center rounded-[22px] border border-dashed border-hairline bg-white text-center">
             <div>
-              <CalendarDays className="mx-auto text-sigfleet" size={42} />
-              <h2 className="mt-3 text-2xl font-black text-zinc-950">No bookings yet</h2>
-              <Link to="/vehicles" className="mt-4 inline-flex rounded-md bg-sigfleet px-4 py-3 font-black text-white">Explore vehicles</Link>
+              <CalendarDays className="mx-auto text-deep-green" size={42} />
+              <h2 className="mt-3 text-2xl font-semibold text-primary">No bookings yet</h2>
+              <Link to="/vehicles" className="mt-4 inline-flex rounded-full bg-primary px-4 py-3 font-semibold text-white">Explore vehicles</Link>
             </div>
           </div>
         )}
@@ -194,20 +194,20 @@ export default function MyBookingsPage() {
         const policy = getCancellationPolicy(cancelModal)
         return (
           <div className="fixed inset-0 z-50 grid place-items-center bg-black/50 p-4">
-            <div className="w-full max-w-md rounded-lg bg-white p-6 shadow-2xl">
-              <h3 className="text-xl font-black text-zinc-950">Cancel Booking</h3>
-              <p className="mt-1 text-sm font-bold text-zinc-500">{cancelModal.car?.title} · {cancelModal.booking_ref}</p>
+            <div className="w-full max-w-md rounded-[22px] bg-white p-6">
+              <h3 className="text-xl font-semibold text-primary">Cancel Booking</h3>
+              <p className="mt-1 text-sm font-medium text-body-muted">{cancelModal.car?.title} · {cancelModal.booking_ref}</p>
 
               {/* Policy banner */}
-              <div className={`mt-4 rounded-lg border p-4 ${policy.bg}`}>
-                <p className={`font-black text-sm ${policy.color}`}>{policy.label}</p>
-                <p className={`mt-1 text-sm font-bold ${policy.color}`}>{policy.detail}</p>
+              <div className={`mt-4 rounded-[16px] border p-4 ${policy.bg}`}>
+                <p className={`font-semibold text-sm ${policy.color}`}>{policy.label}</p>
+                <p className={`mt-1 text-sm font-medium ${policy.color}`}>{policy.detail}</p>
               </div>
 
               {/* Reason input */}
               <div className="mt-4">
-                <label className="text-sm font-bold text-zinc-700">
-                  Reason for cancellation <span className="text-red-500">*</span>
+                <label className="text-sm font-semibold text-primary">
+                  Reason for cancellation <span className="text-error">*</span>
                 </label>
                 <textarea
                   className="input mt-1 min-h-20"
@@ -220,14 +220,14 @@ export default function MyBookingsPage() {
               <div className="mt-5 flex justify-end gap-3">
                 <button
                   onClick={() => { setCancelModal(null); setCancelReason('') }}
-                  className="rounded-md border border-zinc-200 px-4 py-2 font-black"
+                  className="rounded-full border border-hairline px-4 py-2 font-semibold text-primary"
                 >
                   Keep Booking
                 </button>
                 <button
                   onClick={confirmCancel}
                   disabled={cancelling || !cancelReason.trim()}
-                  className="inline-flex items-center gap-2 rounded-md bg-red-600 px-4 py-2 font-black text-white disabled:opacity-60"
+                  className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 font-semibold text-white disabled:opacity-60"
                 >
                   {cancelling ? <Loader2 size={16} className="animate-spin" /> : null}
                   {policy.free ? 'Cancel (Free)' : `Cancel (₹${policy.charge.toLocaleString('en-IN')} charge)`}
@@ -252,7 +252,7 @@ function BookingCard({ booking, onCancelClick }) {
   const canCancel = ['pending', 'confirmed'].includes(booking?.status) && !isPast
 
   return (
-    <article className="grid gap-4 rounded-lg border border-zinc-200 bg-white p-4 shadow-sm lg:grid-cols-[140px_1fr_auto]">
+    <article className="grid gap-4 rounded-lg border border-hairline bg-white p-4 lg:grid-cols-[140px_1fr_auto]">
       <img
         src={booking?.car?.primary_image_url || 'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=500&q=80'}
         alt=""
@@ -260,9 +260,9 @@ function BookingCard({ booking, onCancelClick }) {
       />
       <div>
         <div className="flex flex-wrap items-center gap-2">
-          <h2 className="text-xl font-black text-zinc-950">{booking?.car?.title || 'Vehicle booking'}</h2>
+          <h2 className="text-xl font-black text-primary">{booking?.car?.title || 'Vehicle booking'}</h2>
           {isExpired ? (
-            <span className="rounded-full bg-orange-100 px-2 py-1 text-xs font-black text-orange-700">
+            <span className="rounded-full bg-soft-stone px-2 py-1 text-xs font-black text-error">
               Expired — Not Accepted
             </span>
           ) : (
@@ -271,42 +271,42 @@ function BookingCard({ booking, onCancelClick }) {
             </span>
           )}
           {isPast && !isExpired && booking?.status !== 'cancelled' && (
-            <span className="rounded-full bg-zinc-100 px-2 py-1 text-xs font-black text-zinc-600">Past</span>
+            <span className="rounded-full bg-soft-stone px-2 py-1 text-xs font-black text-muted">Past</span>
           )}
         </div>
-        <p className="mt-2 font-bold text-zinc-500">
+        <p className="mt-2 font-bold text-body-muted">
           {formatDateTime(booking?.pickup_datetime)} — {formatDateTime(booking?.return_datetime)}
         </p>
-        <p className="mt-1 font-bold text-zinc-500">
+        <p className="mt-1 font-bold text-body-muted">
           {bookingDuration(booking || {})} · {moneyLabel(booking?.total_amount)}
         </p>
         {/* Expired: show refund + fine info */}
         {isExpired && Number(booking?.refund_amount) > 0 && (
-          <p className="mt-1 text-sm font-bold text-emerald-700">
+          <p className="mt-1 text-sm font-bold text-deep-green">
             ✓ Refunded: {moneyLabel(booking.refund_amount)} (manager did not accept)
           </p>
         )}
         {/* Cancelled: show refund info */}
         {!isExpired && booking?.status === 'cancelled' && Number(booking?.refund_amount) > 0 && (
-          <p className="mt-1 text-sm font-bold text-emerald-700">
+          <p className="mt-1 text-sm font-bold text-deep-green">
             Refunded: {moneyLabel(booking.refund_amount)}
           </p>
         )}
       </div>
       <div className="flex flex-wrap items-center gap-2">
-        <Link to={`/customer/bookings/${booking?.id}`} className="rounded-md bg-zinc-950 px-4 py-2 font-black text-white">
+        <Link to={`/customer/bookings/${booking?.id}`} className="rounded-full bg-primary px-4 py-2 font-black text-white">
           View Details
         </Link>
         {canCancel && (
           <button
             onClick={onCancelClick}
-            className="rounded-md border border-red-200 bg-red-50 px-4 py-2 font-black text-red-700 hover:bg-red-100 transition"
+            className="rounded-full border border-hairline bg-white px-4 py-2 font-black text-error hover:bg-soft-stone transition"
           >
             Cancel
           </button>
         )}
         {booking?.status === 'completed' && !booking?.has_reviewed && (
-          <Link to={`/booking/review/${booking?.id}`} className="rounded-md border border-zinc-300 px-4 py-2 font-black">
+          <Link to={`/booking/review/${booking?.id}`} className="rounded-full border border-hairline px-4 py-2 font-black text-primary">
             Write Review
           </Link>
         )}

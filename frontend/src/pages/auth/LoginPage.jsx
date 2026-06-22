@@ -86,20 +86,28 @@ export default function LoginPage() {
   return (
     <AuthLayout>
       <Helmet>
-        <title>Login | SigFleet</title>
+        <title>Login | Wheelio</title>
         <meta name="robots" content="noindex" />
       </Helmet>
-      <form onSubmit={submit} className="w-full max-w-md rounded-lg border border-zinc-200 bg-white p-8 shadow-sm">
-        <h2 className="text-3xl font-black text-zinc-950">Log in</h2>
-        <p className="mt-2 text-sm text-zinc-500">Manage bookings, wallet, and trips from one secure account.</p>
+      <form onSubmit={submit} className="w-full max-w-md rounded-[22px] border border-[#d9d9dd] bg-white p-8">
+        <button
+          type="button"
+          onClick={() => navigate(-1)}
+          className="inline-flex items-center gap-2 rounded-full border border-[#d9d9dd] px-3 py-2 text-sm font-semibold text-[#17171c] transition-colors hover:border-[#17171c] hover:bg-[#f7f7f4]"
+        >
+          ← Back
+        </button>
+        <p className="font-mono text-xs uppercase tracking-[0.28em] text-[#003c33]">Member access</p>
+        <h2 className="mt-2 text-3xl font-display font-semibold text-[#17171c]">Log in</h2>
+        <p className="mt-2 text-sm text-[#6b6b70]">Manage bookings, wallet, and trips from one secure account.</p>
 
         {error && (
-          <div className="mt-5 rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+          <div className="mt-5 rounded-[16px] border border-[#b30000]/20 bg-[#fff5f5] p-3 text-sm text-error">
             {error}
           </div>
         )}
 
-        <label className="mt-6 block text-sm font-bold text-zinc-800">
+        <label className="mt-6 block text-sm font-semibold text-[#17171c]">
           Email
           <input
             name="email"
@@ -107,14 +115,14 @@ export default function LoginPage() {
             value={form.email}
             onChange={update}
             required
-            className={`mt-2 w-full rounded-md border-zinc-300 ${fieldErrors.email ? 'border-red-500' : ''}`}
+            className={`mt-2 w-full rounded-full border border-[#d9d9dd] ${fieldErrors.email ? 'border-[#b30000]' : ''}`}
           />
           {fieldErrors.email && (
-            <span className="mt-1 block text-xs font-bold text-red-600">{fieldErrors.email}</span>
+            <span className="mt-1 block text-xs font-semibold text-error">{fieldErrors.email}</span>
           )}
         </label>
 
-        <label className="mt-4 block text-sm font-bold text-zinc-800">
+        <label className="mt-4 block text-sm font-semibold text-[#17171c]">
           Password
           <div className="relative mt-2">
             <input
@@ -123,25 +131,25 @@ export default function LoginPage() {
               value={form.password}
               onChange={update}
               required
-              className={`w-full rounded-md border-zinc-300 pr-12 ${fieldErrors.password ? 'border-red-500' : ''}`}
+              className={`w-full rounded-full border border-[#d9d9dd] pr-12 ${fieldErrors.password ? 'border-[#b30000]' : ''}`}
             />
             <button
               type="button"
               onClick={() => setShowPassword((v) => !v)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-500"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6b6b70]"
               aria-label="Toggle password visibility"
             >
               {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
             </button>
           </div>
           {fieldErrors.password && (
-            <span className="mt-1 block text-xs font-bold text-red-600">{fieldErrors.password}</span>
+            <span className="mt-1 block text-xs font-semibold text-error">{fieldErrors.password}</span>
           )}
         </label>
 
         <div className="mt-3 text-right">
           <Link
-            className="text-sm font-bold text-sigfleet"
+            className="text-sm font-semibold text-[#17171c]"
             to="/auth/forgot-password"
             state={{ email: form.email }}
           >
@@ -152,15 +160,15 @@ export default function LoginPage() {
         <button
           type="submit"
           disabled={isLoading}
-          className="mt-6 inline-flex min-h-11 w-full items-center justify-center rounded-md bg-sigfleet px-4 font-bold text-white disabled:opacity-70"
+          className="mt-6 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-[#17171c] px-4 font-semibold text-white disabled:opacity-70"
         >
           {isLoading ? <Loader2 className="animate-spin" size={20} /> : 'Log in'}
         </button>
 
-        <div className="my-6 h-px bg-zinc-200" />
-        <p className="text-center text-sm text-zinc-600">
-          New to SigFleet?{' '}
-          <Link className="font-bold text-sigfleet" to="/auth/register">
+        <div className="my-6 h-px bg-[#d9d9dd]" />
+        <p className="text-center text-sm text-[#6b6b70]">
+          New to Wheelio?{' '}
+          <Link className="font-semibold text-[#17171c]" to="/auth/register">
             Create an account
           </Link>
         </p>

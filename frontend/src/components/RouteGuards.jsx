@@ -4,8 +4,8 @@ import { redirectPathForRole, useAuth } from '../context/AuthContext'
 
 function PageLoader() {
   return (
-    <main className="grid min-h-screen place-items-center bg-[#F9FAFB]">
-      <div className="h-11 w-11 animate-spin rounded-full border-4 border-zinc-200 border-t-[#E31837]" />
+    <main className="grid min-h-screen place-items-center bg-[#f7f7f4]">
+      <div className="h-11 w-11 animate-spin rounded-full border-4 border-[#d9d9dd] border-t-[#17171c]" />
     </main>
   )
 }

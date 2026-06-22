@@ -9,6 +9,7 @@ import api from '../services/api'
 import VehicleCard from '../components/vehicle/VehicleCard'
 import FilterSidebar from '../components/search/FilterSidebar'
 import SearchBar from '../components/search/SearchBar'
+import WheelioLogo from '../components/layout/SigFleetLogo'
 import { dateRangeLabel, DEFAULT_FILTERS, formatMoney, SORT_OPTIONS } from '../utils/searchData'
 import { useAuthStore } from '../context/AuthContext'
 import DashboardShell from './user/DashboardShell'
@@ -235,14 +236,14 @@ export default function VehicleListingPage() {
 
   const pageContent = (
     <>
-      <div className="sticky top-0 z-30 border-b border-zinc-200 bg-zinc-50/95 p-3 backdrop-blur">
+      <div className="sticky top-0 z-30 border-b border-hairline bg-white/95 p-3 backdrop-blur">
         <div className="mx-auto max-w-[1500px]">
           <SearchBar compact />
         </div>
       </div>
 
       {/* Vehicle type tab bar */}
-      <div className="border-b border-zinc-200 bg-white px-3">
+      <div className="border-b border-hairline bg-white px-3">
         <div className="mx-auto max-w-[1500px]">
           <div className="flex gap-1 overflow-x-auto py-2 scrollbar-none" style={{ scrollbarWidth: 'none' }}>
             {TYPE_TABS.map(({ slug, label, emoji }) => (
@@ -251,8 +252,8 @@ export default function VehicleListingPage() {
                 onClick={() => setVehicleType(slug)}
                 className={`inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-sm font-black transition ${
                   activeTypeSlug === slug
-                    ? 'bg-[#E31837] text-white shadow-sm'
-                    : 'bg-zinc-100 text-zinc-700 hover:bg-zinc-200'
+                    ? 'bg-primary text-white'
+                    : 'bg-soft-stone text-ink hover:bg-border-light'
                 }`}
               >
                 <span>{emoji}</span> {label}
@@ -263,24 +264,24 @@ export default function VehicleListingPage() {
       </div>
 
       <div className="mx-auto grid max-w-[1500px] gap-5 px-3 py-5 lg:grid-cols-[300px_1fr]">
-        <div className="hidden h-[calc(100vh-132px)] overflow-hidden rounded-lg border border-zinc-200 bg-white lg:block lg:sticky lg:top-32">
+        <div className="hidden h-[calc(100vh-132px)] overflow-hidden rounded-lg border border-hairline bg-white lg:block lg:sticky lg:top-32">
           <FilterSidebar filters={filters} setFilters={updateFilters} vehicles={vehicles} histogram={histogram} onClear={clearFilters} activeCount={activeCount} total={total} brandsAvailable={brandsAvailable} brandCounts={brandCounts} priceRange={priceRange} />
         </div>
 
         <section className="min-w-0">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h1 className="text-2xl font-black text-zinc-950">
+              <h1 className="text-2xl font-black text-ink">
                 {total} {activeTypeSlug === 'bike' ? 'bike' : activeTypeSlug === 'traveller' ? 'traveller' : 'vehicle'}{total !== 1 ? 's' : ''} {locationLabel}
                 {resultDates ? ` for ${resultDates}` : ''}
               </h1>
               {!hasCity && (
-                <p className="mt-1 text-sm font-bold text-amber-700 flex items-center gap-1">
+                <p className="mt-1 flex items-center gap-1 text-sm font-bold text-deep-green">
                   <span>📍</span> Use the City field above to filter by your city
                 </p>
               )}
               {hasCity && (
-                <p className="mt-1 text-sm font-semibold text-zinc-500">
+                <p className="mt-1 text-sm font-semibold text-muted">
                   Showing {firstShown}–{lastShown} of {total} vehicles
                 </p>
               )}
@@ -294,7 +295,7 @@ export default function VehicleListingPage() {
                 ['list', List],
                 ['map', MapIcon],
               ].map(([mode, Icon]) => (
-                <button key={mode} onClick={() => setViewMode(mode)} className={`grid h-10 w-10 place-items-center rounded-md border ${viewMode === mode ? 'border-sigfleet bg-red-50 text-sigfleet' : 'border-zinc-200 bg-white text-zinc-600'}`} title={`${mode} view`}>
+                <button key={mode} onClick={() => setViewMode(mode)} className={`grid h-10 w-10 place-items-center rounded-md border ${viewMode === mode ? 'border-primary bg-soft-stone text-primary' : 'border-hairline bg-white text-body-muted'}`} title={`${mode} view`}>
                   <Icon size={18} />
                 </button>
               ))}
@@ -317,7 +318,7 @@ export default function VehicleListingPage() {
             </div>
           )}
 
-          {loadingMore && <div className="grid h-20 place-items-center"><Loader2 className="animate-spin text-sigfleet" /></div>}
+          {loadingMore && <div className="grid h-20 place-items-center"><Loader2 className="animate-spin text-primary" /></div>}
           {!loading && !error && vehicles.length > 0 && (
             <>
               <div className="mt-6">
@@ -332,7 +333,7 @@ export default function VehicleListingPage() {
               </div>
               {hasNext && (
                 <div className="mt-6 grid lg:hidden">
-                  <button onClick={() => loadCars(page + 1, true)} disabled={loadingMore} className="rounded-md bg-zinc-950 px-5 py-3 font-black text-white disabled:opacity-60">
+                  <button onClick={() => loadCars(page + 1, true)} disabled={loadingMore} className="rounded-full bg-primary px-5 py-3 font-black text-white disabled:opacity-60">
                     {loadingMore ? 'Loading...' : 'Load More'}
                   </button>
                 </div>
@@ -344,16 +345,16 @@ export default function VehicleListingPage() {
 
       <Dialog.Root open={filterOpen} onOpenChange={setFilterOpen}>
         <Dialog.Trigger asChild>
-          <button className="fixed bottom-4 left-1/2 z-40 inline-flex -translate-x-1/2 items-center gap-2 rounded-full bg-zinc-950 px-5 py-3 font-black text-white shadow-xl lg:hidden">
+          <button className="fixed bottom-4 left-1/2 z-40 inline-flex -translate-x-1/2 items-center gap-2 rounded-full bg-primary px-5 py-3 font-black text-white lg:hidden">
             <SlidersHorizontal size={18} /> Filters
-            {activeCount > 0 && <span className="grid h-6 min-w-6 place-items-center rounded-full bg-sigfleet px-1 text-xs">{activeCount}</span>}
+            {activeCount > 0 && <span className="grid h-6 min-w-6 place-items-center rounded-full bg-white px-1 text-xs text-primary">{activeCount}</span>}
           </button>
         </Dialog.Trigger>
         <Dialog.Portal>
           <Dialog.Overlay className="fixed inset-0 z-50 bg-black/40" />
-          <Dialog.Content className="fixed inset-x-0 bottom-0 z-50 max-h-[90vh] overflow-hidden rounded-t-2xl bg-white shadow-2xl">
+          <Dialog.Content className="fixed inset-x-0 bottom-0 z-50 max-h-[90vh] overflow-hidden rounded-t-2xl bg-white">
             <Dialog.Title className="sr-only">Filters</Dialog.Title>
-            <button onClick={() => setFilterOpen(false)} className="absolute right-3 top-3 z-20 grid h-9 w-9 place-items-center rounded-full bg-zinc-100"><X size={18} /></button>
+            <button onClick={() => setFilterOpen(false)} className="absolute right-3 top-3 z-20 grid h-9 w-9 place-items-center rounded-full bg-soft-stone"><X size={18} /></button>
             <FilterSidebar filters={filters} setFilters={updateFilters} vehicles={vehicles} histogram={histogram} onClear={clearFilters} activeCount={activeCount} total={total} brandsAvailable={brandsAvailable} brandCounts={brandCounts} priceRange={priceRange} showSort onApply={() => setFilterOpen(false)} />
           </Dialog.Content>
         </Dialog.Portal>
@@ -365,7 +366,7 @@ export default function VehicleListingPage() {
     return (
       <DashboardShell title={hasCity ? `Vehicles in ${city}` : 'Vehicles across India'} eyebrow="Search">
         <Helmet>
-          <title>{hasCity ? `Vehicles — ${city}` : 'Vehicles across India'} | SigFleet</title>
+          <title>{hasCity ? `Vehicles — ${city}` : 'Vehicles across India'} | Wheelio</title>
           <meta name="description" content={`Find self-drive rental vehicles ${locationLabel} with exact search filters, availability, and pagination.`} />
         </Helmet>
         {pageContent}
@@ -374,27 +375,27 @@ export default function VehicleListingPage() {
   }
 
   return (
-    <main id="main-content" className="min-h-screen bg-zinc-50">
+    <main id="main-content" className="min-h-screen bg-white">
       <Helmet>
-        <title>{hasCity ? `Vehicles — ${city}` : 'Vehicles across India'} | SigFleet</title>
+        <title>{hasCity ? `Vehicles — ${city}` : 'Vehicles across India'} | Wheelio</title>
         <meta name="description" content={`Find self-drive rental vehicles ${locationLabel} with exact search filters, availability, and pagination.`} />
       </Helmet>
       {/* Solid white navbar for non-hero pages — always visible */}
-      <header className="sticky top-0 z-50 border-b border-zinc-200 bg-white shadow-sm">
+      <header className="sticky top-0 z-50 border-b border-hairline bg-white">
         <nav className="mx-auto flex min-h-[64px] max-w-7xl items-center justify-between px-4">
           <Link to="/" className="flex items-center">
-            <span className="text-2xl font-black text-zinc-900">Sig<span className="text-[#E31837]">Fleet</span></span>
+            <WheelioLogo textClassName="text-[#17171c]" />
           </Link>
           <div className="flex items-center gap-4">
-            <Link to="/vehicles" className="text-sm font-black text-zinc-800 hover:text-[#E31837]">Browse Vehicles</Link>
-            <Link to="/how-it-works" className="text-sm font-black text-zinc-800 hover:text-[#E31837]">How it Works</Link>
+            <Link to="/vehicles" className="text-sm font-black text-ink hover:text-primary">Browse Vehicles</Link>
+            <Link to="/how-it-works" className="text-sm font-black text-ink hover:text-primary">How it Works</Link>
             {!user ? (
               <div className="flex items-center gap-2">
-                <Link to="/auth/login" className="rounded-md border border-zinc-300 px-4 py-2 text-sm font-black text-zinc-900 hover:bg-zinc-50">Login</Link>
-                <Link to="/auth/register" className="rounded-md bg-[#E31837] px-4 py-2 text-sm font-black text-white">Register</Link>
+                <Link to="/auth/login" className="rounded-full border border-hairline px-4 py-2 text-sm font-black text-primary hover:bg-soft-stone">Login</Link>
+                <Link to="/auth/register" className="rounded-full bg-primary px-4 py-2 text-sm font-black text-white">Register</Link>
               </div>
             ) : (
-              <Link to={user.role === 'customer' ? '/customer/dashboard' : user.role === 'vehicle_manager' ? '/manager/dashboard' : '/admin/dashboard'} className="rounded-md bg-[#E31837] px-4 py-2 text-sm font-black text-white">
+              <Link to={user.role === 'customer' ? '/customer/dashboard' : user.role === 'vehicle_manager' ? '/manager/dashboard' : '/admin/dashboard'} className="rounded-full bg-primary px-4 py-2 text-sm font-black text-white">
                 Dashboard
               </Link>
             )}
@@ -416,7 +417,7 @@ function SearchMap({ vehicles, selectedCar, onSelect, onBoundsChange }) {
   const markerCars = useMemo(() => vehicles.filter((car) => car.location_lat && car.location_lng), [vehicles])
 
   return (
-    <div className="relative h-[72vh] overflow-hidden rounded-lg border border-zinc-200 bg-white">
+    <div className="relative h-[72vh] overflow-hidden rounded-lg border border-hairline bg-white">
       <MapContainer center={center} zoom={12} className="h-full w-full">
         <TileLayer attribution="&copy; OpenStreetMap" url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
         <MapBoundsReporter onBoundsChange={onBoundsChange} />
@@ -434,8 +435,8 @@ function SearchMap({ vehicles, selectedCar, onSelect, onBoundsChange }) {
         ))}
       </MapContainer>
       {selectedCar && (
-        <div className="absolute bottom-3 right-3 top-3 z-[500] w-[360px] max-w-[calc(100%-24px)] overflow-y-auto rounded-lg bg-white p-3 shadow-2xl">
-          <button onClick={() => onSelect(null)} className="mb-2 rounded-md bg-zinc-100 px-3 py-1 text-sm font-black">Close</button>
+        <div className="absolute bottom-3 right-3 top-3 z-[500] w-[360px] max-w-[calc(100%-24px)] overflow-y-auto rounded-lg bg-white p-3">
+          <button onClick={() => onSelect(null)} className="mb-2 rounded-full bg-soft-stone px-3 py-1 text-sm font-black">Close</button>
           <VehicleCard car={selectedCar} />
         </div>
       )}
@@ -465,13 +466,13 @@ function SkeletonGrid() {
   return (
     <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
       {Array.from({ length: 6 }).map((_, index) => (
-        <div key={index} className="overflow-hidden rounded-lg border border-zinc-200 bg-white">
-          <div className="aspect-video animate-pulse bg-zinc-200" />
+        <div key={index} className="overflow-hidden rounded-lg border border-hairline bg-white">
+          <div className="aspect-video animate-pulse bg-soft-stone" />
           <div className="space-y-3 p-4">
-            <div className="h-4 w-1/2 animate-pulse rounded bg-zinc-200" />
-            <div className="h-6 w-3/4 animate-pulse rounded bg-zinc-200" />
-            <div className="h-4 w-2/3 animate-pulse rounded bg-zinc-200" />
-            <div className="h-10 w-full animate-pulse rounded bg-zinc-200" />
+            <div className="h-4 w-1/2 animate-pulse rounded bg-soft-stone" />
+            <div className="h-6 w-3/4 animate-pulse rounded bg-soft-stone" />
+            <div className="h-4 w-2/3 animate-pulse rounded bg-soft-stone" />
+            <div className="h-10 w-full animate-pulse rounded bg-soft-stone" />
           </div>
         </div>
       ))}
@@ -481,11 +482,11 @@ function SkeletonGrid() {
 
 function EmptyState({ onClear }) {
   return (
-    <div className="grid min-h-[420px] place-items-center rounded-lg border border-dashed border-zinc-300 bg-white p-8 text-center">
+    <div className="grid min-h-[420px] place-items-center rounded-lg border border-dashed border-hairline bg-white p-8 text-center">
       <div>
-        <h2 className="mt-5 text-2xl font-black text-zinc-950">No vehicles found. Try adjusting your filters.</h2>
-        <button onClick={onClear} className="mt-5 rounded-md bg-sigfleet px-5 py-3 font-black text-white">Clear All Filters</button>
-        <Link to="/" className="ml-3 mt-5 inline-flex rounded-md border border-zinc-300 px-5 py-3 font-black text-zinc-800">Start over</Link>
+        <h2 className="mt-5 text-2xl font-black text-ink">No vehicles found. Try adjusting your filters.</h2>
+        <button onClick={onClear} className="mt-5 rounded-full bg-primary px-5 py-3 font-black text-white">Clear All Filters</button>
+        <Link to="/" className="ml-3 mt-5 inline-flex rounded-full border border-hairline px-5 py-3 font-black text-primary">Start over</Link>
       </div>
     </div>
   )
@@ -493,12 +494,12 @@ function EmptyState({ onClear }) {
 
 function ErrorState({ message, onRetry }) {
   return (
-    <div className="grid min-h-[420px] place-items-center rounded-lg border border-red-200 bg-white p-8 text-center">
+    <div className="grid min-h-[420px] place-items-center rounded-lg border border-hairline bg-white p-8 text-center">
       <div>
-        <div className="mx-auto grid h-20 w-20 place-items-center rounded-full bg-red-50 text-sigfleet"><AlertTriangle size={36} /></div>
-        <h2 className="mt-5 text-2xl font-black text-zinc-950">We could not load vehicles right now</h2>
-        <p className="mt-2 max-w-md font-semibold text-zinc-600">{message || 'Please check your connection and try again.'}</p>
-        <button onClick={onRetry} className="mt-5 rounded-md bg-sigfleet px-5 py-3 font-black text-white">Retry</button>
+        <div className="mx-auto grid h-20 w-20 place-items-center rounded-full bg-soft-stone text-primary"><AlertTriangle size={36} /></div>
+        <h2 className="mt-5 text-2xl font-black text-ink">We could not load vehicles right now</h2>
+        <p className="mt-2 max-w-md font-semibold text-body-muted">{message || 'Please check your connection and try again.'}</p>
+        <button onClick={onRetry} className="mt-5 rounded-full bg-primary px-5 py-3 font-black text-white">Retry</button>
       </div>
     </div>
   )

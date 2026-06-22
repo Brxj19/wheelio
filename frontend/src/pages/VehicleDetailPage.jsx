@@ -17,6 +17,7 @@ import { addHours, dateRangeLabel, formatDuration, formatMoney } from '../utils/
 import { isLocallySaved, removeLocalWishlistCar, saveLocalWishlistCar } from '../utils/wishlist'
 import DashboardShell from './user/DashboardShell'
 import Navbar from '../components/layout/Navbar'
+import WheelioLogo from '../components/layout/SigFleetLogo'
 
 const FALLBACK_IMAGE = 'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1600&q=80'
 const INSURANCE = [
@@ -92,7 +93,7 @@ export default function VehicleDetailPage() {
   }, [car?.id])
 
   if (loading) {
-    return <main className="grid min-h-screen place-items-center bg-zinc-50"><Loader2 className="animate-spin text-sigfleet" /></main>
+    return <main className="grid min-h-screen place-items-center bg-[#f7f7f4]"><Loader2 className="animate-spin text-[#17171c]" /></main>
   }
   if (error) return <DetailError message={error} onRetry={() => window.location.reload()} />
   if (!car) return null
@@ -111,13 +112,13 @@ export default function VehicleDetailPage() {
   const detailMarkup = (
     <>
       {sticky && (
-        <div className="fixed inset-x-0 top-0 z-40 border-b border-zinc-200 bg-white/95 px-4 py-3 shadow-sm backdrop-blur">
+        <div className="fixed inset-x-0 top-0 z-40 border-b border-[#d9d9dd] bg-white/95 px-4 py-3 backdrop-blur">
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">
             <div className="min-w-0">
-              <p className="truncate font-black text-zinc-950">{car.title}</p>
-              <p className="text-sm font-bold text-zinc-500">₹{formatMoney(car.price_per_day)}/day</p>
+              <p className="truncate font-semibold text-[#17171c]">{car.title}</p>
+              <p className="text-sm font-medium text-[#6b6b70]">₹{formatMoney(car.price_per_day)}/day</p>
             </div>
-            {!isRestrictedRole && <button onClick={handleRentNowTrigger} className="rounded-md bg-sigfleet px-4 py-2 font-black text-white">Rent Now</button>}
+            {!isRestrictedRole && <button onClick={handleRentNowTrigger} className="rounded-full bg-[#17171c] px-4 py-2 font-semibold text-white">Rent Now</button>}
           </div>
         </div>
       )}
@@ -143,16 +144,16 @@ export default function VehicleDetailPage() {
         </div>
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-zinc-200 bg-white p-3 shadow-2xl lg:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#d9d9dd] bg-white p-3 lg:hidden">
         <div className="mx-auto flex max-w-lg items-center justify-between gap-3">
           <div>
-            <p className="text-xl font-black text-zinc-950">₹{formatMoney(car.price_per_day)}<span className="text-sm font-bold text-zinc-500">/day</span></p>
-            <p className="text-xs font-bold text-zinc-500">Free cancellation before pickup</p>
+            <p className="text-xl font-semibold text-[#17171c]">₹{formatMoney(car.price_per_day)}<span className="text-sm font-medium text-[#6b6b70]">/day</span></p>
+            <p className="text-xs font-medium text-[#6b6b70]">Free cancellation before pickup</p>
           </div>
           {isRestrictedRole ? (
-            <div className="rounded-md bg-red-50 px-3 py-2 text-xs font-bold text-red-700">Only customers can rent vehicles.</div>
+            <div className="rounded-full bg-[#f2f2ef] px-3 py-2 text-xs font-semibold text-[#17171c]">Only customers can rent vehicles.</div>
           ) : (
-            <button onClick={handleRentNowTrigger} className="rounded-md bg-sigfleet px-5 py-3 font-black text-white">Rent Now</button>
+            <button onClick={handleRentNowTrigger} className="rounded-full bg-[#17171c] px-5 py-3 font-semibold text-white">Rent Now</button>
           )}
         </div>
       </div>
@@ -160,12 +161,12 @@ export default function VehicleDetailPage() {
       <Dialog.Root open={bookingOpen} onOpenChange={setBookingOpen}>
         <Dialog.Portal>
           <Dialog.Overlay className="fixed inset-0 z-50 bg-black/50" />
-          <Dialog.Content className="fixed inset-x-0 bottom-0 z-50 max-h-[94vh] overflow-y-auto rounded-t-2xl bg-white p-4 lg:hidden">
+          <Dialog.Content className="fixed inset-x-0 bottom-0 z-50 max-h-[94vh] overflow-y-auto rounded-t-[22px] bg-white p-4 lg:hidden">
             <Dialog.Title className="sr-only">Booking</Dialog.Title>
             <Dialog.Description className="sr-only">
               Choose pickup and return times, insurance, and confirm this vehicle booking.
             </Dialog.Description>
-            <button onClick={() => setBookingOpen(false)} className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-zinc-100"><X size={18} /></button>
+            <button onClick={() => setBookingOpen(false)} className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-[#f2f2ef]"><X size={18} /></button>
             <BookingWidget car={car} user={user} borderless />
           </Dialog.Content>
         </Dialog.Portal>
@@ -179,7 +180,7 @@ export default function VehicleDetailPage() {
             <Dialog.Description className="sr-only">
               Browse photos of this vehicle in a larger gallery.
             </Dialog.Description>
-            <button onClick={() => setLightboxOpen(false)} className="absolute right-3 top-3 z-10 grid h-10 w-10 place-items-center rounded-full bg-white text-zinc-950"><X size={20} /></button>
+            <button onClick={() => setLightboxOpen(false)} className="absolute right-3 top-3 z-10 grid h-10 w-10 place-items-center rounded-full bg-white text-[#17171c]"><X size={20} /></button>
             <ImageGallery items={galleryItems} startIndex={activeImage} showFullscreenButton={false} showPlayButton={false} />
           </Dialog.Content>
         </Dialog.Portal>
@@ -191,7 +192,7 @@ export default function VehicleDetailPage() {
     return (
       <DashboardShell title={car.title} eyebrow="Vehicle Details">
         <Helmet>
-          <title>{`${car.title} ${car.year || ''} — ₹${formatMoney(car.price_per_day)}/day | SigFleet`}</title>
+          <title>{`${car.title} ${car.year || ''} — ₹${formatMoney(car.price_per_day)}/day | Wheelio`}</title>
           <meta name="description" content={`Book ${car.title} in ${car.location_city} from ₹${formatMoney(car.price_per_day)} per day.`} />
           <meta property="og:image" content={primaryImage} />
           <meta property="og:title" content={`${car.title} — ₹${formatMoney(car.price_per_day)}/day`} />
@@ -202,28 +203,28 @@ export default function VehicleDetailPage() {
   }
 
   return (
-    <main id="main-content" className="min-h-screen bg-zinc-50 pb-28 lg:pb-0">
+    <main id="main-content" className="min-h-screen bg-[#f7f7f4] pb-28 lg:pb-0">
       <Helmet>
-        <title>{`${car.title} ${car.year || ''} — ₹${formatMoney(car.price_per_day)}/day | SigFleet`}</title>
+        <title>{`${car.title} ${car.year || ''} — ₹${formatMoney(car.price_per_day)}/day | Wheelio`}</title>
         <meta name="description" content={`Book ${car.title} in ${car.location_city} from ₹${formatMoney(car.price_per_day)} per day.`} />
         <meta property="og:image" content={primaryImage} />
         <meta property="og:title" content={`${car.title} — ₹${formatMoney(car.price_per_day)}/day`} />
       </Helmet>
       {/* Solid white navbar — always visible on detail page */}
-      <header className="sticky top-0 z-50 border-b border-zinc-200 bg-white shadow-sm">
+      <header className="sticky top-0 z-50 border-b border-[#d9d9dd] bg-white">
         <nav className="mx-auto flex min-h-[64px] max-w-7xl items-center justify-between px-4">
           <Link to="/" className="flex items-center">
-            <span className="text-2xl font-black text-zinc-900">Sig<span className="text-[#E31837]">Fleet</span></span>
+            <WheelioLogo textClassName="text-[#17171c]" />
           </Link>
           <div className="flex items-center gap-4">
-            <Link to="/vehicles" className="text-sm font-black text-zinc-800 hover:text-[#E31837]">Browse Vehicles</Link>
+            <Link to="/vehicles" className="text-sm font-semibold text-[#56565d] hover:text-[#17171c]">Browse Vehicles</Link>
             {!user ? (
               <div className="flex items-center gap-2">
-                <Link to="/auth/login" state={{ from: location.pathname + location.search }} className="rounded-md border border-zinc-300 px-4 py-2 text-sm font-black text-zinc-900 hover:bg-zinc-50">Login</Link>
-                <Link to="/auth/register" className="rounded-md bg-[#E31837] px-4 py-2 text-sm font-black text-white">Register</Link>
+                <Link to="/auth/login" state={{ from: location.pathname + location.search }} className="rounded-full border border-[#d9d9dd] px-4 py-2 text-sm font-semibold text-[#17171c] hover:bg-[#f2f2ef]">Login</Link>
+                <Link to="/auth/register" className="rounded-full bg-[#17171c] px-4 py-2 text-sm font-semibold text-white">Register</Link>
               </div>
             ) : (
-              <Link to={user.role === 'customer' ? '/customer/dashboard' : user.role === 'vehicle_manager' ? '/manager/dashboard' : '/admin/dashboard'} className="rounded-md bg-[#E31837] px-4 py-2 text-sm font-black text-white">
+              <Link to={user.role === 'customer' ? '/customer/dashboard' : user.role === 'vehicle_manager' ? '/manager/dashboard' : '/admin/dashboard'} className="rounded-full bg-[#17171c] px-4 py-2 text-sm font-semibold text-white">
                 Dashboard
               </Link>
             )}
@@ -237,14 +238,14 @@ export default function VehicleDetailPage() {
 
 function HeroGallery({ images, activeImage, setActiveImage, onOpen }) {
   return (
-    <section className="bg-zinc-950">
+    <section className="bg-dark-navy">
       <button onClick={onOpen} className="relative block h-[60vh] w-full overflow-hidden text-left">
         <img src={images[activeImage]?.image_url || FALLBACK_IMAGE} alt="Selected car gallery view" loading="eager" decoding="async" width="1600" height="900" className="h-full w-full object-cover" />
         <span className="absolute bottom-4 right-4 rounded-full bg-black/70 px-4 py-2 text-sm font-black text-white">{images.length} photos</span>
       </button>
       <div className="mx-auto flex max-w-7xl gap-2 overflow-x-auto px-4 py-3">
         {images.map((image, index) => (
-          <button key={image.id || index} onClick={() => setActiveImage(index)} className={`h-20 w-32 shrink-0 overflow-hidden rounded-md border-2 ${index === activeImage ? 'border-sigfleet' : 'border-transparent'}`}>
+          <button key={image.id || index} onClick={() => setActiveImage(index)} className={`h-20 w-32 shrink-0 overflow-hidden rounded-md border-2 ${index === activeImage ? 'border-primary' : 'border-transparent'}`}>
             <img src={image.thumb_url || image.image_url} alt={`Vehicle gallery thumbnail ${index + 1}`} loading="lazy" decoding="async" width="160" height="100" className="h-full w-full object-cover" />
           </button>
         ))}
@@ -275,20 +276,20 @@ function CarHeader({ car }) {
   }
 
   return (
-    <header className="rounded-lg border border-zinc-200 bg-white p-5">
+    <header className="rounded-lg border border-hairline bg-white p-5">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-black text-zinc-950">{car.title}</h1>
+          <h1 className="text-3xl font-black text-ink">{car.title}</h1>
           <div className="mt-3 flex flex-wrap gap-2">
-            {[car.category_name || car.category, car.vehicle_type_name || car.vehicle_type, car.transmission, car.fuel_type].filter(Boolean).map((item) => <span key={item} className="rounded-full bg-zinc-100 px-3 py-1 text-xs font-black uppercase text-zinc-700">{item}</span>)}
+            {[car.category_name || car.category, car.vehicle_type_name || car.vehicle_type, car.transmission, car.fuel_type].filter(Boolean).map((item) => <span key={item} className="rounded-full bg-soft-stone px-3 py-1 text-xs font-black uppercase text-ink">{item}</span>)}
           </div>
-          <p className="mt-3 flex flex-wrap items-center gap-2 text-sm font-bold text-zinc-600">
+          <p className="mt-3 flex flex-wrap items-center gap-2 text-sm font-bold text-body-muted">
             <Star className="fill-amber-400 text-amber-400" size={16} /> {Number(car.average_rating || 0).toFixed(1)} · {car.total_trips} trips · {car.location_city}
           </p>
         </div>
         <div className="flex gap-2">
-          <button onClick={share} className="inline-flex items-center gap-2 rounded-md border border-zinc-300 px-4 py-2 font-black text-zinc-800"><Copy size={17} /> Share</button>
-          <button onClick={toggle} className={`inline-flex items-center gap-2 rounded-md border px-4 py-2 font-black ${saved ? 'border-red-200 text-sigfleet' : 'border-zinc-300 text-zinc-800'}`}><Heart size={17} fill={saved ? 'currentColor' : 'none'} /> Wishlist</button>
+          <button onClick={share} className="inline-flex items-center gap-2 rounded-full border border-hairline px-4 py-2 font-black text-primary"><Copy size={17} /> Share</button>
+          <button onClick={toggle} className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 font-black ${saved ? 'border-hairline text-primary' : 'border-hairline text-ink'}`}><Heart size={17} fill={saved ? 'currentColor' : 'none'} /> Wishlist</button>
         </div>
       </div>
     </header>
@@ -493,35 +494,35 @@ function BookingWidget({ car, user, borderless = false }) {
         <DatePicker selected={pickup} onChange={onPickup} showTimeSelect timeIntervals={30} excludeDates={unavailableDates} minDate={new Date()} dateFormat="dd MMM, h:mm aa" className="input h-11" />
         <DatePicker selected={returnAt} onChange={onReturn} showTimeSelect timeIntervals={30} excludeDates={unavailableDates} minDate={addHours(pickup, minTripHours)} maxDate={addHours(pickup, maxTripHours)} dateFormat="dd MMM, h:mm aa" className="input h-11" />
       </div>
-      {!availability.available && <div className="mt-3 rounded-md bg-red-50 p-3 text-sm font-bold text-red-700">{availability.reason}. {availability.next_available_date && `Next available: ${new Date(availability.next_available_date).toLocaleString('en-IN')}`}</div>}
+      {!availability.available && <div className="mt-3 rounded-md bg-white p-3 text-sm font-bold text-error">{availability.reason}. {availability.next_available_date && `Next available: ${new Date(availability.next_available_date).toLocaleString('en-IN')}`}</div>}
       {availability.available && <div className="mt-3 rounded-md bg-emerald-50 p-3 text-sm font-bold text-emerald-700">Available for this range.</div>}
 
       {/* Rental Type — Chauffeur Toggle */}
       <h3 className="mt-5 text-sm font-black uppercase text-zinc-500">Rental Type</h3>
       {isBike ? (
-        <div className="mt-2 rounded-lg border-2 border-sigfleet bg-red-50 p-3">
-          <p className="font-black text-sm text-zinc-950">Self Ride</p>
-          <p className="text-xs font-bold text-zinc-500">Bikes are booked without chauffeur service.</p>
+        <div className="mt-2 rounded-lg border-2 border-primary bg-soft-stone p-3">
+          <p className="font-black text-sm text-ink">Self Ride</p>
+          <p className="text-xs font-bold text-muted">Bikes are booked without chauffeur service.</p>
         </div>
       ) : (
         <div className="mt-2 grid grid-cols-2 gap-2">
           <button
             type="button"
             onClick={() => setWithChauffeur(false)}
-            className={`rounded-lg border-2 p-3 text-left transition ${!withChauffeur ? 'border-sigfleet bg-red-50' : 'border-zinc-200 hover:border-zinc-300'}`}
+            className={`rounded-lg border-2 p-3 text-left transition ${!withChauffeur ? 'border-primary bg-soft-stone' : 'border-hairline hover:border-primary'}`}
           >
-            <p className="font-black text-sm text-zinc-950">Self Drive</p>
-            <p className="text-xs font-bold text-zinc-500">Free</p>
-            <p className="text-xs text-zinc-400 mt-1">Drive yourself</p>
+            <p className="font-black text-sm text-ink">Self Drive</p>
+            <p className="text-xs font-bold text-muted">Free</p>
+            <p className="mt-1 text-xs text-muted">Drive yourself</p>
           </button>
           <button
             type="button"
             onClick={() => setWithChauffeur(true)}
-            className={`rounded-lg border-2 p-3 text-left transition ${withChauffeur ? 'border-sigfleet bg-red-50' : 'border-zinc-200 hover:border-zinc-300'}`}
+            className={`rounded-lg border-2 p-3 text-left transition ${withChauffeur ? 'border-primary bg-soft-stone' : 'border-hairline hover:border-primary'}`}
           >
-            <p className="font-black text-sm text-zinc-950">With Chauffeur</p>
-            <p className="text-xs font-bold text-sigfleet">+₹800/day</p>
-            <p className="text-xs text-zinc-400 mt-1">Professional driver</p>
+            <p className="font-black text-sm text-ink">With Chauffeur</p>
+            <p className="text-xs font-bold text-primary">+₹800/day</p>
+            <p className="mt-1 text-xs text-muted">Professional driver</p>
           </button>
         </div>
       )}
@@ -532,8 +533,8 @@ function BookingWidget({ car, user, borderless = false }) {
           <>
             {/* Chauffeur: ask for both pickup and drop */}
             <div>
-              <label className="text-xs font-black uppercase text-zinc-500">
-                Pickup Address <span className="text-red-500">*</span>
+              <label className="text-xs font-black uppercase text-muted">
+                Pickup Address <span className="text-error">*</span>
               </label>
               <input
                 className="input mt-1 h-11"
@@ -543,8 +544,8 @@ function BookingWidget({ car, user, borderless = false }) {
               />
             </div>
             <div>
-              <label className="text-xs font-black uppercase text-zinc-500">
-                Drop Address <span className="text-red-500">*</span>
+              <label className="text-xs font-black uppercase text-muted">
+                Drop Address <span className="text-error">*</span>
               </label>
               <input
                 className="input mt-1 h-11"
@@ -556,26 +557,26 @@ function BookingWidget({ car, user, borderless = false }) {
           </>
         ) : (
           /* Self drive: show vehicle store address, let customer optionally specify pickup point */
-          <div className="rounded-lg border border-zinc-200 bg-zinc-50 p-3">
-            <p className="text-xs font-black uppercase text-zinc-500 mb-1">Pickup Location</p>
-            <p className="text-sm font-bold text-zinc-800">
+          <div className="rounded-lg border border-hairline bg-soft-stone p-3">
+            <p className="mb-1 text-xs font-black uppercase text-muted">Pickup Location</p>
+            <p className="text-sm font-bold text-ink">
               📍 {car.location_address || `${car.location_area || ''}, ${car.location_city}`.trim().replace(/^,\s*/, '')}
             </p>
-            <p className="mt-1 text-xs font-bold text-zinc-500">
+            <p className="mt-1 text-xs font-bold text-muted">
               You will collect the vehicle from this address. Exact details shared after booking confirmation.
             </p>
           </div>
         )}
       </div>
 
-      <h3 className="mt-5 text-sm font-black uppercase text-zinc-500">Insurance</h3>
+      <h3 className="mt-5 text-sm font-black uppercase text-muted">Insurance</h3>
       <div className="mt-2 grid grid-cols-3 gap-2">
         {INSURANCE.map((plan) => (
-          <button key={plan.key} onClick={() => setInsurance(plan.key)} className={`relative rounded-md border p-3 text-left ${insurance === plan.key ? 'border-sigfleet bg-red-50' : 'border-zinc-200'}`}>
-            {insurance === plan.key && <Check className="absolute right-2 top-2 text-sigfleet" size={15} />}
-            <p className="font-black text-zinc-950">{plan.label}</p>
-            <p className="text-xs font-bold text-zinc-500">{Math.round(plan.rate * 100)}%</p>
-            <p className="mt-1 text-xs text-zinc-500">{plan.text}</p>
+          <button key={plan.key} onClick={() => setInsurance(plan.key)} className={`relative rounded-md border p-3 text-left ${insurance === plan.key ? 'border-primary bg-soft-stone' : 'border-hairline'}`}>
+            {insurance === plan.key && <Check className="absolute right-2 top-2 text-primary" size={15} />}
+            <p className="font-black text-ink">{plan.label}</p>
+            <p className="text-xs font-bold text-muted">{Math.round(plan.rate * 100)}%</p>
+            <p className="mt-1 text-xs text-muted">{plan.text}</p>
           </button>
         ))}
       </div>
@@ -592,42 +593,42 @@ function BookingWidget({ car, user, borderless = false }) {
           <button
             onClick={() => applyCoupon(coupon)}
             disabled={couponState === 'checking'}
-            className="rounded-md bg-zinc-950 px-4 font-black text-white disabled:opacity-60"
+            className="rounded-full bg-primary px-4 font-black text-white disabled:opacity-60"
           >
             {couponState === 'checking' ? '…' : 'Apply'}
           </button>
         </div>
         {couponState === 'valid' && (
           <div className="mt-2 flex items-center justify-between">
-            <p className="text-sm font-bold text-emerald-700">✓ {couponMsg}</p>
-            <button onClick={removeCoupon} className="text-xs font-bold text-zinc-500 underline">Remove</button>
+          <p className="text-sm font-bold text-deep-green">✓ {couponMsg}</p>
+            <button onClick={removeCoupon} className="text-xs font-bold text-muted underline">Remove</button>
           </div>
         )}
-        {couponState === 'invalid' && <p className="mt-2 text-sm font-bold text-red-700">{couponMsg}</p>}
+        {couponState === 'invalid' && <p className="mt-2 text-sm font-bold text-error">{couponMsg}</p>}
 
         {/* View available coupons */}
         <button
           type="button"
           onClick={() => setShowCoupons(!showCoupons)}
-          className="mt-1 text-xs font-bold text-sigfleet underline hover:text-red-700"
+          className="mt-1 text-xs font-bold text-primary underline hover:text-ink"
         >
           {showCoupons ? 'Hide coupons ▲' : 'View available coupons ▼'}
         </button>
 
         {showCoupons && (
           <div className="mt-2 overflow-hidden rounded-lg border border-zinc-200">
-            {loadingCoupons && <div className="p-3 text-sm text-zinc-500">Loading coupons…</div>}
+            {loadingCoupons && <div className="p-3 text-sm text-muted">Loading coupons…</div>}
             {!loadingCoupons && availableCoupons.length === 0 && (
-              <div className="p-3 text-sm text-zinc-500">No active coupons available.</div>
+              <div className="p-3 text-sm text-muted">No active coupons available.</div>
             )}
             {availableCoupons.map((c) => {
               const eligible = baseAmount >= Number(c.min_booking_amount || 0)
               return (
-                <div key={c.code} className={`flex items-center justify-between border-b p-3 last:border-0 ${eligible ? 'bg-white' : 'bg-zinc-50 opacity-60'}`}>
+                <div key={c.code} className={`flex items-center justify-between border-b p-3 last:border-0 ${eligible ? 'bg-white' : 'bg-soft-stone opacity-60'}`}>
                   <div>
-                    <p className="font-mono font-black text-sm text-sigfleet">{c.code}</p>
-                    <p className="text-xs text-zinc-600">{c.description}</p>
-                    <p className="text-xs text-zinc-400">
+                    <p className="font-mono font-black text-sm text-primary">{c.code}</p>
+                    <p className="text-xs text-body-muted">{c.description}</p>
+                    <p className="text-xs text-muted">
                       {eligible
                         ? `Save up to ₹${formatMoney(c.max_discount || 0)}`
                         : `Min booking ₹${formatMoney(c.min_booking_amount || 0)}`}
@@ -637,7 +638,7 @@ function BookingWidget({ car, user, borderless = false }) {
                     type="button"
                     disabled={!eligible}
                     onClick={() => { setCoupon(c.code); setShowCoupons(false); applyCoupon(c.code) }}
-                    className={`rounded-full border px-3 py-1 text-xs font-black ${eligible ? 'border-sigfleet text-sigfleet hover:bg-red-50' : 'cursor-not-allowed border-zinc-300 text-zinc-400'}`}
+                    className={`rounded-full border px-3 py-1 text-xs font-black ${eligible ? 'border-primary text-primary hover:bg-soft-stone' : 'cursor-not-allowed border-hairline text-muted'}`}
                   >
                     Apply
                   </button>
@@ -648,9 +649,9 @@ function BookingWidget({ car, user, borderless = false }) {
         )}
       </div>
 
-      <button onClick={() => setExpanded(!expanded)} className="mt-5 w-full text-left text-sm font-black text-zinc-950">Price breakdown</button>
+      <button onClick={() => setExpanded(!expanded)} className="mt-5 w-full text-left text-sm font-black text-ink">Price breakdown</button>
       {expanded && (
-        <div className="mt-3 space-y-2 text-sm font-semibold text-zinc-600">
+        <div className="mt-3 space-y-2 text-sm font-semibold text-body-muted">
           <Line label={`Base: ${price.duration?.duration_label || `${numDays} day${numDays !== 1 ? 's' : ''}`}`} value={`₹${formatMoney(price.base_amount || car.price_per_day * numDays || 0)}`} />
           {withChauffeur && <Line label={`Chauffeur: ₹800 × ${numDays} day${numDays !== 1 ? 's' : ''}`} value={`₹${formatMoney(chauffeurFee)}`} />}
           <Line label={`Insurance (${insurance})`} value={`₹${formatMoney(price.insurance_amount || 0)}`} />
@@ -662,16 +663,16 @@ function BookingWidget({ car, user, borderless = false }) {
       )}
 
       {isRestrictedRole ? (
-        <div className="mt-4 rounded-md bg-red-50 p-3 text-sm font-bold text-red-700 text-center">Only customers can rent vehicles.</div>
+        <div className="mt-4 rounded-md bg-white p-3 text-sm font-bold text-error text-center">Only customers can rent vehicles.</div>
       ) : (
         <>
           {!user && <p className="mt-4 rounded-md bg-amber-50 p-3 text-sm font-bold text-amber-800">Log in to continue with this booking.</p>}
-          {user && !user.is_kyc_verified && <p className="mt-4 rounded-md bg-red-50 p-3 text-sm font-bold text-red-700">KYC approval is required before booking. <Link to="/customer/kyc" className="underline">Complete KYC →</Link></p>}
-          {bookingError && <p className="mt-3 rounded-md bg-red-50 p-3 text-sm font-bold text-red-700">{bookingError}</p>}
+          {user && !user.is_kyc_verified && <p className="mt-4 rounded-md bg-white p-3 text-sm font-bold text-error">KYC approval is required before booking. <Link to="/customer/kyc" className="underline">Complete KYC →</Link></p>}
+          {bookingError && <p className="mt-3 rounded-md bg-white p-3 text-sm font-bold text-error">{bookingError}</p>}
           <button
             disabled={!availability.available || submitting || (user && !user.is_kyc_verified)}
             onClick={handleRentClick}
-            className={`mt-4 flex w-full items-center justify-center gap-2 rounded-md px-5 py-3 font-black text-white ${availability.available && (!user || user.is_kyc_verified) ? 'bg-sigfleet' : 'pointer-events-none bg-zinc-300'}`}
+            className={`mt-4 flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 font-black text-white ${availability.available && (!user || user.is_kyc_verified) ? 'bg-primary' : 'pointer-events-none bg-hairline'}`}
           >
             {submitting ? <><Loader2 size={18} className="animate-spin" /> Creating booking…</> : 'Book Now'}
           </button>
@@ -682,18 +683,18 @@ function BookingWidget({ car, user, borderless = false }) {
 }
 
 function Line({ label, value, strong }) {
-  return <div className={`flex justify-between gap-3 ${strong ? 'border-t border-zinc-200 pt-3 text-lg font-black text-zinc-950' : ''}`}><span>{label}</span><span>{value}</span></div>
+  return <div className={`flex justify-between gap-3 ${strong ? 'border-t border-hairline pt-3 text-lg font-black text-ink' : ''}`}><span>{label}</span><span>{value}</span></div>
 }
 
 function FeaturesGrid({ car }) {
   const items = [`${car.seats} Seats`, car.transmission, car.fuel_type, 'AC', car.features?.includes('music') ? 'Music' : 'Audio', car.features?.includes('gps') ? 'GPS' : 'Verified location', car.features?.includes('keyless') ? 'Keyless' : 'Manager handoff', car.included_km_per_day ? `${car.included_km_per_day} km/day` : 'Fair use']
-  return <Section title="Features"><div className="grid grid-cols-2 gap-3 sm:grid-cols-4">{items.map((item) => <div key={item} className="rounded-md border border-zinc-200 bg-white p-4 text-center font-black text-zinc-800"><ShieldCheck className="mx-auto mb-2 text-sigfleet" size={20} />{item}</div>)}</div></Section>
+  return <Section title="Features"><div className="grid grid-cols-2 gap-3 sm:grid-cols-4">{items.map((item) => <div key={item} className="rounded-md border border-hairline bg-white p-4 text-center font-black text-ink"><ShieldCheck className="mx-auto mb-2 text-primary" size={20} />{item}</div>)}</div></Section>
 }
 
 function Description({ text }) {
   const [open, setOpen] = useState(false)
   const display = open || !text || text.length <= 200 ? text : `${text.slice(0, 200)}...`
-  return <Section title="Description"><p className="leading-7 text-zinc-700">{display || 'This manager has not added a detailed description yet.'} {text?.length > 200 && <button onClick={() => setOpen(!open)} className="font-black text-sigfleet">{open ? 'Read less' : 'Read more'}</button>}</p></Section>
+  return <Section title="Description"><p className="leading-7 text-body-muted">{display || 'This manager has not added a detailed description yet.'} {text?.length > 200 && <button onClick={() => setOpen(!open)} className="font-black text-primary">{open ? 'Read less' : 'Read more'}</button>}</p></Section>
 }
 
 function AvailabilityCalendar({ carId }) {
@@ -735,7 +736,7 @@ function buildMonth(date) {
 function DayCell({ day, status }) {
   if (!day) return <span />
   const past = day.date < new Date(new Date().toDateString())
-  const color = past || status === 'blocked' ? 'bg-zinc-100 text-zinc-400' : status === 'booked' ? 'bg-red-100 text-red-700' : status === 'pending' ? 'bg-amber-100 text-amber-700' : 'bg-emerald-50 text-emerald-700'
+  const color = past || status === 'blocked' ? 'bg-zinc-100 text-zinc-400' : status === 'booked' ? 'bg-soft-stone text-error' : status === 'pending' ? 'bg-amber-100 text-amber-700' : 'bg-pale-green text-deep-green'
   const title = status === 'booked' ? 'Booked' : status === 'pending' ? 'Pending booking' : status === 'blocked' ? 'Blocked' : 'Available'
   return <button title={title} disabled={past || status === 'booked' || status === 'blocked'} className={`aspect-square rounded-md text-sm font-black ${color}`}>{day.date.getDate()}</button>
 }
@@ -744,12 +745,12 @@ function ManagerSection({ car }) {
   const manager = car.manager_profile || {}
   const year = manager.joined_date ? new Date(manager.joined_date).getFullYear() : new Date().getFullYear()
   const name = manager.name || car.manager_name || 'Manager'
-  return <Section title="Manager"><div className="flex flex-wrap items-center justify-between gap-4"><div className="flex items-center gap-4"><img src={manager.photo || `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}`} alt={`${name} profile photo`} loading="lazy" decoding="async" width="64" height="64" className="h-16 w-16 rounded-full object-cover" /><div><p className="text-xl font-black text-zinc-950">{name}</p><p className="font-bold text-zinc-500">Member since {year}</p><p className="mt-1 text-sm font-bold text-zinc-600">★ {manager.rating || 0} · {manager.total_reviews || 0} reviews · {manager.response_time || 'Responds within a few hours'} · {manager.acceptance_rate || 95}% accepted</p></div></div>{manager.is_super_manager && <span className="rounded-full bg-amber-100 px-3 py-1 text-sm font-black text-amber-800">Super Manager</span>}<Link to={`/vehicles?manager_id=${car.manager_id}`} className="font-black text-sigfleet">View all listings by this manager</Link></div></Section>
+  return <Section title="Manager"><div className="flex flex-wrap items-center justify-between gap-4"><div className="flex items-center gap-4"><img src={manager.photo || `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}`} alt={`${name} profile photo`} loading="lazy" decoding="async" width="64" height="64" className="h-16 w-16 rounded-full object-cover" /><div><p className="text-xl font-black text-ink">{name}</p><p className="font-bold text-muted">Member since {year}</p><p className="mt-1 text-sm font-bold text-body-muted">★ {manager.rating || 0} · {manager.total_reviews || 0} reviews · {manager.response_time || 'Responds within a few hours'} · {manager.acceptance_rate || 95}% accepted</p></div></div>{manager.is_super_manager && <span className="rounded-full bg-amber-100 px-3 py-1 text-sm font-black text-amber-800">Super Manager</span>}<Link to={`/vehicles?manager_id=${car.manager_id}`} className="font-black text-primary">View all listings by this manager</Link></div></Section>
 }
 
 function ReviewsSection({ data, filter, setFilter, onMore }) {
   const breakdown = data?.rating_breakdown || {}
-  return <Section title="Reviews"><div className="grid gap-6 lg:grid-cols-[260px_1fr]"><div><p className="text-4xl font-black text-zinc-950">★★★★★ {Number(data?.avg_rating || 0).toFixed(1)}</p>{[5, 4, 3, 2, 1].map((rating) => <div key={rating} className="mt-2 flex items-center gap-2 text-sm font-bold"><span>{rating}★</span><span className="h-2 flex-1 rounded bg-zinc-100"><span className="block h-2 rounded bg-sigfleet" style={{ width: `${Math.min(100, (breakdown[rating] || 0) * 2)}%` }} /></span><span>{breakdown[rating] || 0}</span></div>)}</div><div><div className="mb-4 flex flex-wrap gap-2">{['', 5, 4, 3, 2, 1].map((rating) => <button key={rating || 'all'} onClick={() => setFilter(rating)} className={`rounded-full px-3 py-1 text-sm font-black ${String(filter) === String(rating) ? 'bg-sigfleet text-white' : 'bg-zinc-100 text-zinc-700'}`}>{rating ? `${rating}★` : 'All'}</button>)}</div><div className="space-y-4">{(data?.reviews || []).map((review) => <ReviewCard key={review._id} review={review} />)}</div>{(data?.reviews || []).length < (data?.total || 0) && <button onClick={onMore} className="mt-4 rounded-md border border-zinc-300 px-4 py-2 font-black">Load 5 more reviews</button>}</div></div></Section>
+  return <Section title="Reviews"><div className="grid gap-6 lg:grid-cols-[260px_1fr]"><div><p className="text-4xl font-black text-ink">★★★★★ {Number(data?.avg_rating || 0).toFixed(1)}</p>{[5, 4, 3, 2, 1].map((rating) => <div key={rating} className="mt-2 flex items-center gap-2 text-sm font-bold"><span>{rating}★</span><span className="h-2 flex-1 rounded bg-zinc-100"><span className="block h-2 rounded bg-primary" style={{ width: `${Math.min(100, (breakdown[rating] || 0) * 2)}%` }} /></span><span>{breakdown[rating] || 0}</span></div>)}</div><div><div className="mb-4 flex flex-wrap gap-2">{['', 5, 4, 3, 2, 1].map((rating) => <button key={rating || 'all'} onClick={() => setFilter(rating)} className={`rounded-full px-3 py-1 text-sm font-black ${String(filter) === String(rating) ? 'bg-primary text-white' : 'bg-zinc-100 text-zinc-700'}`}>{rating ? `${rating}★` : 'All'}</button>)}</div><div className="space-y-4">{(data?.reviews || []).map((review) => <ReviewCard key={review._id} review={review} />)}</div>{(data?.reviews || []).length < (data?.total || 0) && <button onClick={onMore} className="mt-4 rounded-md border border-hairline px-4 py-2 font-black text-primary">Load 5 more reviews</button>}</div></div></Section>
 }
 
 function ReviewCard({ review }) {
@@ -760,11 +761,11 @@ function ReviewCard({ review }) {
 function DetailError({ message, onRetry }) {
   return (
     <main id="main-content" className="grid min-h-screen place-items-center bg-zinc-50 p-6">
-      <div className="max-w-md rounded-lg border border-red-200 bg-white p-8 text-center shadow-sm">
-        <div className="mx-auto grid h-20 w-20 place-items-center rounded-full bg-red-50 text-sigfleet"><AlertTriangle size={36} /></div>
-        <h1 className="mt-5 text-2xl font-black text-zinc-950">Vehicle details unavailable</h1>
-        <p className="mt-2 font-semibold text-zinc-600">{message}</p>
-        <button onClick={onRetry} className="mt-5 rounded-md bg-sigfleet px-5 py-3 font-black text-white">Retry</button>
+      <div className="max-w-md rounded-lg border border-hairline bg-white p-8 text-center">
+        <div className="mx-auto grid h-20 w-20 place-items-center rounded-full bg-soft-stone text-primary"><AlertTriangle size={36} /></div>
+        <h1 className="mt-5 text-2xl font-black text-ink">Vehicle details unavailable</h1>
+        <p className="mt-2 font-semibold text-body-muted">{message}</p>
+        <button onClick={onRetry} className="mt-5 rounded-full bg-primary px-5 py-3 font-black text-white">Retry</button>
       </div>
     </main>
   )

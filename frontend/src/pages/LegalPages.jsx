@@ -2,7 +2,7 @@ import React from 'react'
 import { PageHero, PublicShell, Section } from './static/StaticShell'
 
 function Legal({ eyebrow, title, intro, sections }) {
-  return <PublicShell><PageHero eyebrow={eyebrow} title={title} subtitle={intro} /><Section title={title}><div className="space-y-6 rounded-lg border border-zinc-200 bg-white p-6 shadow-sm">{sections.map(([h, p]) => <article key={h}><h2 className="font-display text-2xl font-black">{h}</h2><p className="mt-2 whitespace-pre-line font-semibold leading-7 text-zinc-600">{p}</p></article>)}</div></Section></PublicShell>
+  return <PublicShell><PageHero eyebrow={eyebrow} title={title} subtitle={intro} /><Section title={title}><div className="space-y-6 rounded-lg border border-hairline bg-white p-6">{sections.map(([h, p]) => <article key={h}><h2 className="font-display text-2xl font-black text-ink">{h}</h2><p className="mt-2 whitespace-pre-line font-semibold leading-7 text-body-muted">{p}</p></article>)}</div></Section></PublicShell>
 }
 
 export function TermsPage() {

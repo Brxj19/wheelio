@@ -72,7 +72,7 @@ export default function DailyBriefBanner() {
 
   return (
     <div
-      className={`relative mb-6 overflow-hidden rounded-lg bg-gradient-to-r from-red-600 via-red-500 to-orange-500 shadow-lg transition-all duration-300 ease-out ${exiting ? 'scale-[0.98] -translate-y-2 opacity-0' : 'scale-100 translate-y-0 opacity-100'}`}
+      className={`relative mb-6 overflow-hidden rounded-[22px] bg-primary text-white transition-all duration-300 ease-out ${exiting ? 'scale-[0.98] -translate-y-2 opacity-0' : 'scale-100 translate-y-0 opacity-100'}`}
     >
       <div className="absolute inset-0 opacity-10">
         <div className="absolute right-0 top-0 h-64 w-64 -translate-y-32 translate-x-32 rounded-full bg-white" />
@@ -81,18 +81,18 @@ export default function DailyBriefBanner() {
 
       <div className="relative flex items-start justify-between gap-4 px-5 py-4">
         <div className="flex min-w-0 flex-1 items-start gap-3">
-          <div className="mt-0.5 flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-white/20">
-            <Sparkles className="text-white" size={18} />
+          <div className="mt-0.5 flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-md border border-white/15 bg-coral/15">
+            <Sparkles className="text-coral" size={18} />
           </div>
           <div className="min-w-0 flex-1">
-            <p className="mb-1 text-xs font-black uppercase tracking-wide text-white/75">Your Daily Brief</p>
-            <p className="text-sm font-semibold leading-relaxed text-white">{brief.summary}</p>
+            <p className="mb-1 font-mono-label text-white/70">Your Daily Brief</p>
+            <p className="text-sm leading-relaxed text-white">{brief.summary}</p>
           </div>
         </div>
 
         <button
           onClick={handleDismiss}
-          className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-white/20 text-white transition-colors hover:bg-white/30"
+          className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-md border border-white/15 bg-white/10 text-white transition-colors hover:bg-white/20"
           aria-label="Dismiss daily brief"
         >
           <X size={15} />
@@ -100,7 +100,7 @@ export default function DailyBriefBanner() {
       </div>
 
       {!exiting && (
-        <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-white/20">
+        <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-white/15">
           <div className="h-full origin-left bg-white/60 daily-brief-progress" />
         </div>
       )}

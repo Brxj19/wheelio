@@ -56,20 +56,20 @@ export default function ResetPasswordPage() {
 
   return (
     <AuthLayout compact>
-      <form onSubmit={submit} className="w-full max-w-md rounded-lg border border-zinc-200 bg-white p-8 shadow-sm">
+      <form onSubmit={submit} className="contact-form-card w-full max-w-md p-8">
         {countdown !== null ? (
           <div className="text-center">
-            <CheckCircle2 className="mx-auto text-emerald-600" size={56} />
-            <h1 className="mt-5 text-2xl font-black text-zinc-950">Password reset!</h1>
-            <p className="mt-3 text-zinc-600">Redirecting to login in {countdown}s...</p>
+            <CheckCircle2 className="mx-auto text-deep-green" size={56} />
+            <h1 className="mt-5 text-2xl font-black text-ink">Password reset!</h1>
+            <p className="mt-3 text-body-muted">Redirecting to login in {countdown}s...</p>
           </div>
         ) : (
           <>
-            <h1 className="text-2xl font-black text-zinc-950">Reset password</h1>
-            <p className="mt-2 text-sm text-zinc-500">Choose a strong new password for your account.</p>
+            <h1 className="font-display text-2xl font-black text-ink">Reset password</h1>
+            <p className="mt-2 text-sm text-muted">Choose a strong new password for your account.</p>
 
             {error && (
-              <div className="mt-5 rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-700">{error}</div>
+              <div className="mt-5 rounded-md border border-error bg-white p-3 text-sm text-error">{error}</div>
             )}
 
             <PasswordField
@@ -96,7 +96,7 @@ export default function ResetPasswordPage() {
             <button
               type="submit"
               disabled={isLoading || !token}
-              className="mt-6 inline-flex min-h-11 w-full items-center justify-center rounded-md bg-sigfleet px-4 font-bold text-white disabled:opacity-70"
+              className="mt-6 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-primary px-4 font-bold text-white disabled:opacity-70"
             >
               {isLoading ? <Loader2 className="animate-spin" size={20} /> : 'Reset password'}
             </button>
@@ -109,7 +109,7 @@ export default function ResetPasswordPage() {
 
 function PasswordField({ label, name, value, onChange, visible, setVisible, error }) {
   return (
-    <label className="mt-5 block text-sm font-bold text-zinc-800">
+    <label className="mt-5 block text-sm font-bold text-ink">
       {label}
       <div className="relative mt-2">
         <input
@@ -118,18 +118,18 @@ function PasswordField({ label, name, value, onChange, visible, setVisible, erro
           value={value}
           onChange={onChange}
           required
-          className={`w-full rounded-md border-zinc-300 pr-12 ${error ? 'border-red-500 bg-red-50' : ''}`}
+          className={`input w-full pr-12 ${error ? 'border-error bg-white' : ''}`}
         />
         <button
           type="button"
           onClick={() => setVisible((v) => !v)}
-          className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-500"
+          className="absolute right-3 top-1/2 -translate-y-1/2 text-muted"
           aria-label={`Toggle ${label.toLowerCase()} visibility`}
         >
           {visible ? <EyeOff size={20} /> : <Eye size={20} />}
         </button>
       </div>
-      {error && <span className="mt-1 block text-xs font-bold text-red-600">{error}</span>}
+      {error && <span className="mt-1 block text-xs font-bold text-error">{error}</span>}
     </label>
   )
 }

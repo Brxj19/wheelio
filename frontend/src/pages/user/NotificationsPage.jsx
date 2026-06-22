@@ -8,13 +8,13 @@ import DashboardShell from './DashboardShell'
 const FILTERS = ['all', 'unread', 'booking', 'payment', 'kyc', 'system']
 
 const TYPE_ICONS = {
-  booking: [Bell, 'bg-blue-50 text-blue-700'],
-  payment: [CreditCard, 'bg-emerald-50 text-emerald-700'],
-  kyc: [FileCheck2, 'bg-amber-50 text-amber-700'],
-  system: [Settings, 'bg-zinc-100 text-zinc-700'],
-  promotion: [Tag, 'bg-red-50 text-sigfleet'],
-  review: [MessageSquare, 'bg-violet-50 text-violet-700'],
-  manager: [Info, 'bg-cyan-50 text-cyan-700'],
+  booking: [Bell, 'bg-pale-blue text-action-blue'],
+  payment: [CreditCard, 'bg-pale-green text-deep-green'],
+  kyc: [FileCheck2, 'bg-soft-stone text-primary'],
+  system: [Settings, 'bg-soft-stone text-body-muted'],
+  promotion: [Tag, 'bg-soft-stone text-coral'],
+  review: [MessageSquare, 'bg-pale-blue text-primary'],
+  manager: [Info, 'bg-pale-blue text-action-blue'],
 }
 
 function formatNotificationTime(timestamp) {
@@ -120,12 +120,12 @@ export default function NotificationsPage() {
       <button
         onClick={markAll}
         disabled={!hasUnread}
-        className={`inline-flex items-center gap-2 rounded-md border px-4 py-2 text-sm font-black ${hasUnread ? 'border-zinc-300 bg-white text-zinc-800' : 'border-zinc-200 bg-zinc-50 text-zinc-300 cursor-not-allowed'}`}
+        className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-black ${hasUnread ? 'border-hairline bg-white text-primary' : 'border-hairline bg-soft-stone text-muted cursor-not-allowed'}`}
       >
         <CheckCheck size={16} /> Mark all read
       </button>
       {items.length > 0 && (
-        <button onClick={clearAll} className="inline-flex items-center gap-2 rounded-md border border-red-200 bg-red-50 px-4 py-2 text-sm font-black text-red-700 hover:bg-red-100 transition">
+        <button onClick={clearAll} className="inline-flex items-center gap-2 rounded-full border border-hairline bg-white px-4 py-2 text-sm font-black text-error hover:bg-soft-stone transition">
           <Trash2 size={16} /> Clear all
         </button>
       )}
@@ -136,17 +136,17 @@ export default function NotificationsPage() {
     <DashboardShell title="Notifications" eyebrow="Inbox" actions={actions}>
       <div className="mb-5 flex flex-wrap gap-2">
         {FILTERS.map((item) => (
-          <button key={item} onClick={() => setFilter(item)} className={`rounded-md px-4 py-2 font-black capitalize ${filter === item ? 'bg-sigfleet text-white' : 'bg-white text-zinc-600'}`}>
+          <button key={item} onClick={() => setFilter(item)} className={`rounded-full px-4 py-2 font-black capitalize ${filter === item ? 'bg-primary text-white' : 'bg-white text-body-muted'}`}>
             {item}
           </button>
         ))}
       </div>
 
-      <section className="rounded-lg border border-zinc-200 bg-white shadow-sm">
+      <section className="rounded-lg border border-hairline bg-white">
         {loading ? (
-          <div className="grid h-80 place-items-center"><Loader2 className="animate-spin text-sigfleet" /></div>
+          <div className="grid h-80 place-items-center"><Loader2 className="animate-spin text-primary" /></div>
         ) : items.length ? (
-          <div className="divide-y divide-zinc-100">
+          <div className="divide-y divide-hairline">
             {items.map((item) => (
               <NotificationItem
                 key={item._id}
@@ -156,15 +156,15 @@ export default function NotificationsPage() {
               />
             ))}
             <div ref={sentinelRef} className="grid h-16 place-items-center">
-              {loadingMore && <Loader2 className="animate-spin text-sigfleet" />}
+              {loadingMore && <Loader2 className="animate-spin text-primary" />}
             </div>
           </div>
         ) : (
           <div className="grid min-h-96 place-items-center text-center">
             <div>
-              <Bell className="mx-auto text-zinc-400" size={42} />
-              <h2 className="mt-3 text-2xl font-black">No notifications</h2>
-              <p className="mt-1 font-bold text-zinc-500">This filter is clear.</p>
+              <Bell className="mx-auto text-muted" size={42} />
+              <h2 className="mt-3 text-2xl font-black text-primary">No notifications</h2>
+              <p className="mt-1 font-bold text-body-muted">This filter is clear.</p>
             </div>
           </div>
         )}
@@ -176,16 +176,16 @@ export default function NotificationsPage() {
 function NotificationItem({ item, onClick, onDelete }) {
   const [Icon, tone] = TYPE_ICONS[item.notification_type] || TYPE_ICONS.system
   return (
-    <div className={`group flex items-start gap-3 p-4 transition hover:bg-zinc-50 ${!item.is_read ? 'border-l-4 border-l-blue-500 bg-blue-50/40' : ''}`}>
+    <div className={`group flex items-start gap-3 p-4 transition hover:bg-soft-stone ${!item.is_read ? 'border-l-4 border-l-action-blue bg-pale-blue/40' : ''}`}>
       {/* Clickable content area */}
       <button onClick={onClick} className="flex flex-1 items-start gap-3 text-left min-w-0">
         <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-md ${tone}`}>
           <Icon size={22} />
         </span>
         <span className="min-w-0 flex-1">
-          <span className={`block ${item.is_read ? 'font-bold text-zinc-800' : 'font-black text-zinc-950'}`}>{item.title}</span>
-          <span className="mt-1 block text-sm text-zinc-600">{item.message}</span>
-          <span className="mt-1 block text-xs font-bold text-zinc-400">
+          <span className={`block ${item.is_read ? 'font-bold text-ink' : 'font-black text-primary'}`}>{item.title}</span>
+          <span className="mt-1 block text-sm text-body-muted">{item.message}</span>
+          <span className="mt-1 block text-xs font-bold text-muted">
             {formatNotificationTime(item.created_at)}
           </span>
         </span>
@@ -194,7 +194,7 @@ function NotificationItem({ item, onClick, onDelete }) {
       {/* Delete button — always visible on mobile, hover on desktop */}
       <button
         onClick={onDelete}
-        className="shrink-0 grid h-8 w-8 place-items-center rounded-md text-zinc-400 hover:bg-red-50 hover:text-red-600 transition opacity-100 sm:opacity-0 sm:group-hover:opacity-100"
+        className="shrink-0 grid h-8 w-8 place-items-center rounded-md text-muted hover:bg-soft-stone hover:text-error transition opacity-100 sm:opacity-0 sm:group-hover:opacity-100"
         aria-label="Delete notification"
         title="Delete"
       >

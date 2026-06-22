@@ -33,7 +33,7 @@ function Field({ label, error, children }) {
     <label className="label block">
       {label}
       {children}
-      {error && <span className="mt-1 block text-xs font-bold text-red-600">{error}</span>}
+      {error && <span className="mt-1 block text-xs font-bold text-error">{error}</span>}
     </label>
   )
 }
@@ -85,7 +85,7 @@ export default function AdminCouponsPage() {
           <h2 className="text-2xl font-black">Coupons</h2>
           <p className="text-sm font-bold text-zinc-500">Create and manage promotional codes.</p>
         </div>
-        <button onClick={() => setEditing(blank)} className="inline-flex items-center gap-2 rounded-md bg-[#E31837] px-4 py-2 font-black text-white">
+        <button onClick={() => setEditing(blank)} className="inline-flex items-center gap-2 rounded-md bg-[#17171c] px-4 py-2 font-black text-white">
           <Plus size={18} /> Create Coupon
         </button>
       </div>
@@ -134,7 +134,7 @@ export default function AdminCouponsPage() {
                     <button onClick={() => setEditing(couponToForm(coupon))} className="rounded-md border border-zinc-200 px-3 py-2 text-xs font-black">
                       Edit
                     </button>
-                    <button title="Delete" onClick={() => remove(coupon)} className="rounded-md border border-zinc-200 p-2 text-[#E31837]">
+                    <button title="Delete" onClick={() => remove(coupon)} className="rounded-md border border-zinc-200 p-2 text-[#17171c]">
                       <Trash2 size={16} />
                     </button>
                   </div>
@@ -211,7 +211,7 @@ function CouponModal({ form, onClose, onDone }) {
         <div className="mt-4 grid gap-4 md:grid-cols-2">
           <Field label="Code" error={errors.code}>
             <input
-              className={`input mt-1 uppercase ${errors.code ? 'border-red-500' : ''}`}
+              className={`input mt-1 uppercase ${errors.code ? 'border-error' : ''}`}
               value={value.code}
               onChange={(e) => set('code', e.target.value.toUpperCase())}
               placeholder="e.g. FLEET5"
@@ -219,7 +219,7 @@ function CouponModal({ form, onClose, onDone }) {
           </Field>
           <Field label="Description" error={errors.description}>
             <input
-              className={`input mt-1 ${errors.description ? 'border-red-500' : ''}`}
+              className={`input mt-1 ${errors.description ? 'border-error' : ''}`}
               value={value.description}
               onChange={(e) => set('description', e.target.value)}
             />
@@ -236,7 +236,7 @@ function CouponModal({ form, onClose, onDone }) {
               min="0"
               max={value.discount_type === 'percent' ? 5 : undefined}
               step="0.01"
-              className={`input mt-1 ${errors.discount_value ? 'border-red-500' : ''}`}
+              className={`input mt-1 ${errors.discount_value ? 'border-error' : ''}`}
               value={value.discount_value}
               onChange={(e) => set('discount_value', Number(e.target.value))}
             />
@@ -254,7 +254,7 @@ function CouponModal({ form, onClose, onDone }) {
           <Field label="Min booking amount (₹)" error={errors.min_booking_amount}>
             <input
               type="number"
-              className={`input mt-1 ${errors.min_booking_amount ? 'border-red-500' : ''}`}
+              className={`input mt-1 ${errors.min_booking_amount ? 'border-error' : ''}`}
               value={value.min_booking_amount}
               onChange={(e) => set('min_booking_amount', Number(e.target.value))}
             />
@@ -284,7 +284,7 @@ function CouponModal({ form, onClose, onDone }) {
           <Field label="Valid until *" error={errors.valid_until}>
             <input
               type="datetime-local"
-              className={`input mt-1 ${errors.valid_until ? 'border-red-500' : ''}`}
+              className={`input mt-1 ${errors.valid_until ? 'border-error' : ''}`}
               value={value.valid_until}
               onChange={(e) => set('valid_until', e.target.value)}
             />
@@ -296,7 +296,7 @@ function CouponModal({ form, onClose, onDone }) {
         </div>
         <div className="mt-5 flex justify-end gap-2">
           <button onClick={onClose} className="rounded-md border border-zinc-200 px-4 py-2 font-black">Cancel</button>
-          <button onClick={save} className="rounded-md bg-[#E31837] px-4 py-2 font-black text-white">Save Coupon</button>
+          <button onClick={save} className="rounded-md bg-[#17171c] px-4 py-2 font-black text-white">Save Coupon</button>
         </div>
       </div>
     </div>

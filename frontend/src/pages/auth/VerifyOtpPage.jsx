@@ -74,7 +74,7 @@ export default function VerifyOtpPage() {
       setAccessToken(data.access_token)
       setUser(data.user)
       setSuccess(true)
-      toast.success('Email verified! Welcome to SigFleet.')
+      toast.success('Email verified! Welcome to Wheelio.')
       setTimeout(() => {
         navigate(redirectPathForRole(data.user?.role), { replace: true })
       }, 1000)
@@ -181,30 +181,30 @@ export default function VerifyOtpPage() {
   return (
     <AuthLayout>
       <Helmet>
-        <title>Verify Email | SigFleet</title>
+        <title>Verify Email | Wheelio</title>
         <meta name="robots" content="noindex" />
       </Helmet>
 
-      <div className="w-full max-w-md rounded-lg border border-zinc-200 bg-white p-8 shadow-sm text-center">
+      <div className="contact-form-card w-full max-w-md p-8 text-center">
         {success ? (
           <div className="flex flex-col items-center gap-4 py-4">
             <div className="text-5xl">✅</div>
-            <h2 className="text-2xl font-black text-zinc-950">Email verified!</h2>
-            <p className="text-zinc-500">Redirecting you to your dashboard…</p>
+            <h2 className="text-2xl font-black text-ink">Email verified!</h2>
+            <p className="text-muted">Redirecting you to your dashboard…</p>
           </div>
         ) : (
           <>
             <div className="flex justify-center mb-4">
-              <div className="grid h-14 w-14 place-items-center rounded-full bg-red-50 text-[#E31837]">
+              <div className="grid h-14 w-14 place-items-center rounded-full bg-soft-stone text-primary">
                 <Mail size={28} />
               </div>
             </div>
 
-            <h2 className="text-2xl font-black text-zinc-950">Check your email</h2>
-            <p className="mt-2 text-sm text-zinc-500">
+            <h2 className="font-display text-2xl font-black text-ink">Check your email</h2>
+            <p className="mt-2 text-sm text-muted">
               We sent a 6-digit code to
             </p>
-            <p className="mt-1 text-sm font-bold text-zinc-800">{maskEmail(email)}</p>
+            <p className="mt-1 text-sm font-bold text-ink">{maskEmail(email)}</p>
 
             <form onSubmit={handleSubmit} className="mt-8">
               {/* OTP input boxes */}
@@ -225,38 +225,38 @@ export default function VerifyOtpPage() {
                     onPaste={handlePaste}
                     disabled={isVerifying || isTooManyAttempts}
                     aria-label={`Digit ${index + 1}`}
-                    className={`h-14 w-11 rounded-lg border-2 text-center text-xl font-black transition-all focus:outline-none focus:ring-2 focus:ring-[#E31837]/30 disabled:opacity-50 ${
+                    className={`h-14 w-11 rounded-lg border-2 text-center text-xl font-black transition-all focus:outline-none focus:ring-2 focus:ring-focus-blue/30 disabled:opacity-50 ${
                       error
-                        ? 'border-red-500 bg-red-50 text-red-700'
+                        ? 'border-error bg-white text-error'
                         : digit
-                        ? 'border-[#E31837] bg-red-50 text-[#E31837]'
-                        : 'border-zinc-300 bg-white text-zinc-900'
+                        ? 'border-primary bg-soft-stone text-primary'
+                        : 'border-hairline bg-white text-ink'
                     }`}
                   />
                 ))}
               </div>
 
               {error && (
-                <p className="mt-3 text-sm font-bold text-red-600">{error}</p>
+                <p className="mt-3 text-sm font-bold text-error">{error}</p>
               )}
 
               <button
                 type="submit"
                 disabled={isVerifying || digits.join('').length < OTP_LENGTH || isTooManyAttempts}
-                className="mt-6 inline-flex min-h-11 w-full items-center justify-center rounded-md bg-[#E31837] px-4 font-bold text-white disabled:opacity-60 transition"
+                className="mt-6 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-primary px-4 font-bold text-white disabled:opacity-60 transition"
               >
                 {isVerifying ? <Loader2 className="animate-spin" size={20} /> : 'Verify Email'}
               </button>
             </form>
 
             {/* Resend section */}
-            <div className="mt-6 text-sm text-zinc-500">
+            <div className="mt-6 text-sm text-muted">
               <p>Didn't receive it?</p>
               <button
                 type="button"
                 onClick={handleResend}
                 disabled={countdown > 0 || isResending}
-                className="mt-1 font-bold text-[#E31837] disabled:text-zinc-400 disabled:cursor-not-allowed transition"
+                className="mt-1 font-bold text-primary disabled:text-muted disabled:cursor-not-allowed transition"
               >
                 {isResending ? (
                   <span className="flex items-center gap-1 justify-center">
@@ -270,12 +270,12 @@ export default function VerifyOtpPage() {
               </button>
             </div>
 
-            <div className="mt-4 text-sm text-zinc-400">
+            <div className="mt-4 text-sm text-muted">
               Wrong email?{' '}
               <button
                 type="button"
                 onClick={() => navigate('/auth/register', { replace: true })}
-                className="font-bold text-zinc-600 hover:text-zinc-900 transition"
+                className="font-bold text-ink hover:text-primary transition"
               >
                 Change email
               </button>

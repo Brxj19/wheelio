@@ -42,17 +42,17 @@ export default function ContactPage() {
       <PublicShell>
         <PageHero eyebrow="Contact" title="We are here to help" subtitle="Please log in to raise a support ticket." />
         <Section title="Login required">
-          <div className="max-w-md rounded-lg border border-zinc-200 bg-white p-8 text-center shadow-sm">
-            <p className="font-bold text-zinc-600 mb-6">You need to be logged in to raise a support ticket. We'll bring you right back here after login.</p>
+          <div className="contact-form-card max-w-md p-8 text-center">
+            <p className="mb-6 font-bold text-body-muted">You need to be logged in to raise a support ticket. We'll bring you right back here after login.</p>
             <button
               onClick={() => navigate('/auth/login', { state: { from: '/contact' } })}
-              className="rounded-md bg-[#E31837] px-6 py-3 font-black text-white"
+              className="rounded-full bg-primary px-6 py-3 font-black text-white"
             >
               Login to Continue
             </button>
-            <p className="mt-4 text-sm text-zinc-500">
+            <p className="mt-4 text-sm text-muted">
               Don't have an account?{' '}
-              <button onClick={() => navigate('/auth/register', { state: { from: '/contact' } })} className="font-bold text-[#E31837] underline">
+              <button onClick={() => navigate('/auth/register', { state: { from: '/contact' } })} className="font-bold text-primary underline">
                 Register
               </button>
             </p>
@@ -102,38 +102,38 @@ export default function ContactPage() {
       <Section title="Contact support">
         <div className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr]">
           {done ? (
-            <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-6 text-lg font-black text-emerald-800">
+            <div className="contact-form-card p-6 text-lg font-black text-ink">
               ✓ Thank you! We'll respond within 24 hours.
-              <button onClick={() => setDone(false)} className="mt-4 block text-sm font-bold text-emerald-700 underline">Submit another request</button>
+              <button onClick={() => setDone(false)} className="mt-4 block text-sm font-bold text-primary underline">Submit another request</button>
             </div>
           ) : (
-            <form onSubmit={submit} className="grid gap-4 rounded-lg border border-zinc-200 bg-white p-6 shadow-sm">
+            <form onSubmit={submit} className="contact-form-card grid gap-4 p-6">
               <div>
                 <input
-                  className={`input ${errors.name ? 'border-red-500 bg-red-50' : ''}`}
+                  className={`input ${errors.name ? 'border-error bg-white' : ''}`}
                   placeholder="Name *"
                   value={form.name}
                   onChange={(e) => set('name', e.target.value)}
                   onBlur={() => { const e = validate(form); if (e.name) setErrors((c) => ({ ...c, name: e.name })) }}
                 />
-                {errors.name && <p className="mt-1 text-xs font-bold text-red-600">{errors.name}</p>}
+                {errors.name && <p className="mt-1 text-xs font-bold text-error">{errors.name}</p>}
               </div>
               <div>
                 <input
-                  className={`input ${errors.email ? 'border-red-500 bg-red-50' : ''}`}
+                  className={`input ${errors.email ? 'border-error bg-white' : ''}`}
                   type="email"
                   placeholder="Email *"
                   value={form.email}
                   onChange={(e) => set('email', e.target.value)}
                   onBlur={() => { const e = validate(form); if (e.email) setErrors((c) => ({ ...c, email: e.email })) }}
                 />
-                {errors.email && <p className="mt-1 text-xs font-bold text-red-600">{errors.email}</p>}
+                {errors.email && <p className="mt-1 text-xs font-bold text-error">{errors.email}</p>}
               </div>
               <div>
                 <div className="flex">
-                  <span className="grid h-11 place-items-center rounded-l-md border border-r-0 border-zinc-300 bg-zinc-100 px-3 text-sm font-bold text-zinc-500 select-none">+91</span>
+                  <span className="grid h-11 place-items-center rounded-l-md border border-r-0 border-hairline bg-soft-stone px-3 text-sm font-bold text-muted select-none">+91</span>
                   <input
-                    className={`input h-11 rounded-l-none ${errors.phone ? 'border-red-500 bg-red-50' : ''}`}
+                    className={`input h-11 rounded-l-none ${errors.phone ? 'border-error bg-white' : ''}`}
                     placeholder="9876543210 (optional)"
                     inputMode="numeric"
                     value={form.phone}
@@ -142,34 +142,34 @@ export default function ContactPage() {
                     onBlur={() => { const e = validate(form); if (e.phone) setErrors((c) => ({ ...c, phone: e.phone })) }}
                   />
                 </div>
-                {errors.phone && <p className="mt-1 text-xs font-bold text-red-600">{errors.phone}</p>}
+                {errors.phone && <p className="mt-1 text-xs font-bold text-error">{errors.phone}</p>}
               </div>
               <select className="input" value={form.category} onChange={(e) => set('category', e.target.value)}>
                 {CATEGORIES.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
               </select>
               <div>
                 <textarea
-                  className={`input min-h-40 ${errors.message ? 'border-red-500 bg-red-50' : ''}`}
+                  className={`input min-h-40 ${errors.message ? 'border-error bg-white' : ''}`}
                   placeholder="Message * (at least 20 characters)"
                   value={form.message}
                   onChange={(e) => set('message', e.target.value)}
                   onBlur={() => { const e = validate(form); if (e.message) setErrors((c) => ({ ...c, message: e.message })) }}
                 />
-                {errors.message && <p className="mt-1 text-xs font-bold text-red-600">{errors.message}</p>}
+                {errors.message && <p className="mt-1 text-xs font-bold text-error">{errors.message}</p>}
               </div>
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex items-center justify-center rounded-md bg-[#E31837] px-5 py-3 font-black text-white disabled:opacity-60"
+                className="inline-flex items-center justify-center rounded-full bg-primary px-5 py-3 font-black text-white disabled:opacity-60"
               >
                 {submitting ? 'Submitting…' : 'Submit'}
               </button>
             </form>
           )}
-          <div className="rounded-lg bg-white p-6 shadow-sm">
-            <h3 className="font-display text-2xl font-black">Contact info</h3>
-            <p className="mt-4 font-bold text-zinc-600">support@sigfleet.com</p>
-            <p className="mt-2 font-bold text-zinc-600">+91-80-XXXX-XXXX</p>
+          <div className="contact-form-card p-6">
+            <h3 className="font-display text-2xl font-black text-ink">Contact info</h3>
+            <p className="mt-4 font-bold text-body-muted">support@cohere.com</p>
+            <p className="mt-2 font-bold text-body-muted">+91-80-XXXX-XXXX</p>
           </div>
         </div>
       </Section>

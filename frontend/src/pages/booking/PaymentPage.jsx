@@ -12,7 +12,7 @@ const METHODS = [
   { key: 'card', label: 'Credit / Debit Card', icon: CreditCard },
   { key: 'upi', label: 'UPI', icon: Smartphone },
   { key: 'netbanking', label: 'Net Banking', icon: Building2 },
-  { key: 'wallet', label: 'SigFleet Wallet', icon: Wallet },
+  { key: 'wallet', label: 'Wheelio Wallet', icon: Wallet },
 ]
 
 export default function PaymentPage() {
@@ -137,7 +137,7 @@ export default function PaymentPage() {
       }
       setResult(response.data)
       sessionStorage.setItem(
-        'sigfleet_last_booking_success',
+        'cohere_last_booking_success',
         JSON.stringify({ ...booking, transaction_id: response.data.transaction_id })
       )
       setDialogState('success')
@@ -150,24 +150,24 @@ export default function PaymentPage() {
 
   if (loadError) {
     return (
-      <main className="grid min-h-screen place-items-center bg-zinc-50 p-6">
-        <div className="max-w-md rounded-lg border border-red-200 bg-white p-8 text-center shadow-sm">
-          <h1 className="text-2xl font-black text-zinc-950">Unable to load payment</h1>
-          <p className="mt-2 font-semibold text-zinc-600">{loadError}</p>
-          <button onClick={() => navigate(-1)} className="mt-5 rounded-md bg-sigfleet px-5 py-3 font-black text-white">Go Back</button>
+      <main className="grid min-h-screen place-items-center bg-white p-6">
+        <div className="max-w-md rounded-lg border border-hairline bg-white p-8 text-center">
+          <h1 className="font-display text-2xl font-black text-primary">Unable to load payment</h1>
+          <p className="mt-2 font-medium text-body-muted">{loadError}</p>
+          <button onClick={() => navigate(-1)} className="mt-5 rounded-full bg-primary px-5 py-3 font-semibold text-white">Go Back</button>
         </div>
       </main>
     )
   }
 
-  if (!booking) return <main className="grid min-h-screen place-items-center bg-zinc-50"><Loader2 className="animate-spin text-sigfleet" /></main>
+  if (!booking) return <main className="grid min-h-screen place-items-center bg-white"><Loader2 className="animate-spin text-primary" /></main>
 
   return (
-    <main className="min-h-screen bg-zinc-50 px-4 py-8">
+    <main className="min-h-screen bg-white px-4 py-8">
       <section className="mx-auto max-w-3xl space-y-5">
         {/* Booking summary */}
-        <div className="rounded-lg border border-zinc-200 bg-white p-5">
-          <h1 className="text-3xl font-black text-zinc-950">Complete Payment</h1>
+        <div className="rounded-lg border border-hairline bg-white p-5">
+          <h1 className="font-display text-3xl font-black text-primary">Complete Payment</h1>
           <div className="mt-4 flex gap-4">
             <img
               src={booking.car?.primary_image_url || 'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=500&q=80'}
@@ -175,26 +175,26 @@ export default function PaymentPage() {
               className="h-24 w-32 rounded-md object-cover"
             />
             <div>
-              <p className="text-xl font-black text-zinc-950">{booking.car?.title}</p>
-              <p className="text-sm font-bold text-zinc-500">
+              <p className="text-xl font-semibold text-primary">{booking.car?.title}</p>
+              <p className="text-sm font-medium text-body-muted">
                 {formatDateTime(booking.pickup_datetime)} — {formatDateTime(booking.return_datetime)}
               </p>
-              <p className="mt-2 text-2xl font-black text-sigfleet">₹{formatMoney(total)}</p>
+              <p className="mt-2 text-2xl font-semibold text-primary">₹{formatMoney(total)}</p>
             </div>
           </div>
         </div>
 
         {booking.payment?.status === 'paid' ? (
-          <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-6 text-center">
-            <CheckCircle2 className="mx-auto text-emerald-600" size={44} />
-            <h2 className="mt-3 text-2xl font-black text-emerald-900">Payment already completed</h2>
-            <button onClick={() => navigate(`/booking/success?ref=${booking.booking_ref}`)} className="mt-4 rounded-md bg-sigfleet px-5 py-3 font-black text-white">
+          <div className="rounded-lg border border-hairline bg-soft-stone p-6 text-center">
+            <CheckCircle2 className="mx-auto text-deep-green" size={44} />
+            <h2 className="mt-3 font-display text-2xl font-black text-primary">Payment already completed</h2>
+            <button onClick={() => navigate(`/booking/success?ref=${booking.booking_ref}`)} className="mt-4 rounded-full bg-primary px-5 py-3 font-semibold text-white">
               View Confirmation
             </button>
           </div>
         ) : (
-          <div className="rounded-lg border border-zinc-200 bg-white p-5">
-            <h2 className="text-xl font-black text-zinc-950">Select Payment Method</h2>
+          <div className="rounded-lg border border-hairline bg-white p-5">
+            <h2 className="font-display text-xl font-black text-primary">Select Payment Method</h2>
 
             {/* Method tabs */}
             <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -202,12 +202,12 @@ export default function PaymentPage() {
                 <button
                   key={key}
                   onClick={() => setMethod(key)}
-                  className={`flex flex-col items-center gap-2 rounded-lg border-2 p-3 text-center transition ${
-                    method === key ? 'border-sigfleet bg-red-50' : 'border-zinc-200 hover:border-zinc-300'
+                  className={`flex flex-col items-center gap-2 rounded-md border-2 p-3 text-center transition ${
+                    method === key ? 'border-primary bg-soft-stone' : 'border-hairline hover:border-primary'
                   }`}
                 >
-                  <Icon size={22} className={method === key ? 'text-sigfleet' : 'text-zinc-500'} />
-                  <span className={`text-xs font-black ${method === key ? 'text-sigfleet' : 'text-zinc-600'}`}>{label}</span>
+                  <Icon size={22} className={method === key ? 'text-primary' : 'text-body-muted'} />
+                  <span className={`text-xs font-semibold ${method === key ? 'text-primary' : 'text-body-muted'}`}>{label}</span>
                 </button>
               ))}
             </div>
@@ -216,23 +216,23 @@ export default function PaymentPage() {
             <div className="mt-5">
               {method === 'card' && (
                 <div className="space-y-3">
-                  <p className="text-sm font-black text-zinc-700">Card Details</p>
+                  <p className="text-sm font-semibold text-primary">Card Details</p>
                   <div>
-                    <label className="text-xs font-bold text-zinc-500">Card Number <span className="text-red-500">*</span></label>
+                    <label className="text-xs font-medium text-body-muted">Card Number <span className="text-error">*</span></label>
                     <input
-                      className={`input mt-1 h-11 ${cardErrors.number ? 'border-red-500 bg-red-50' : ''}`}
+                      className={`input mt-1 h-11 ${cardErrors.number ? 'border-error bg-white' : ''}`}
                       value={card.number.replace(/\D/g, '').slice(0, 16).replace(/(.{4})/g, '$1 ').trim()}
                       onChange={(e) => { setCard((c) => ({ ...c, number: e.target.value })); setCardErrors((c) => ({ ...c, number: undefined })) }}
                       placeholder="1234 5678 9012 3456"
                       maxLength={19}
                     />
-                    {cardErrors.number && <p className="mt-1 text-xs font-bold text-red-600">{cardErrors.number}</p>}
+                    {cardErrors.number && <p className="mt-1 text-xs font-semibold text-error">{cardErrors.number}</p>}
                   </div>
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label className="text-xs font-bold text-zinc-500">Expiry (MM/YY) <span className="text-red-500">*</span></label>
+                      <label className="text-xs font-medium text-body-muted">Expiry (MM/YY) <span className="text-error">*</span></label>
                       <input
-                        className={`input mt-1 h-11 ${cardErrors.expiry ? 'border-red-500 bg-red-50' : ''}`}
+                        className={`input mt-1 h-11 ${cardErrors.expiry ? 'border-error bg-white' : ''}`}
                         value={card.expiry}
                         onChange={(e) => {
                           let v = e.target.value.replace(/\D/g, '').slice(0, 4)
@@ -243,49 +243,49 @@ export default function PaymentPage() {
                         placeholder="MM/YY"
                         maxLength={5}
                       />
-                      {cardErrors.expiry && <p className="mt-1 text-xs font-bold text-red-600">{cardErrors.expiry}</p>}
+                      {cardErrors.expiry && <p className="mt-1 text-xs font-semibold text-error">{cardErrors.expiry}</p>}
                     </div>
                     <div>
-                      <label className="text-xs font-bold text-zinc-500">CVV <span className="text-red-500">*</span></label>
+                      <label className="text-xs font-medium text-body-muted">CVV <span className="text-error">*</span></label>
                       <input
-                        className={`input mt-1 h-11 ${cardErrors.cvv ? 'border-red-500 bg-red-50' : ''}`}
+                        className={`input mt-1 h-11 ${cardErrors.cvv ? 'border-error bg-white' : ''}`}
                         type="password"
                         value={card.cvv}
                         onChange={(e) => { setCard((c) => ({ ...c, cvv: e.target.value.replace(/\D/g, '').slice(0, 4) })); setCardErrors((c) => ({ ...c, cvv: undefined })) }}
                         placeholder="•••"
                         maxLength={4}
                       />
-                      {cardErrors.cvv && <p className="mt-1 text-xs font-bold text-red-600">{cardErrors.cvv}</p>}
+                      {cardErrors.cvv && <p className="mt-1 text-xs font-semibold text-error">{cardErrors.cvv}</p>}
                     </div>
                   </div>
                   <div>
-                    <label className="text-xs font-bold text-zinc-500">Cardholder Name <span className="text-red-500">*</span></label>
+                    <label className="text-xs font-bold text-muted">Cardholder Name <span className="text-error">*</span></label>
                     <input
-                      className={`input mt-1 h-11 ${cardErrors.name ? 'border-red-500 bg-red-50' : ''}`}
+                      className={`input mt-1 h-11 ${cardErrors.name ? 'border-error bg-white' : ''}`}
                       value={card.name}
                       onChange={(e) => { setCard((c) => ({ ...c, name: e.target.value })); setCardErrors((c) => ({ ...c, name: undefined })) }}
                       placeholder="Name as on card"
                     />
-                    {cardErrors.name && <p className="mt-1 text-xs font-bold text-red-600">{cardErrors.name}</p>}
+                    {cardErrors.name && <p className="mt-1 text-xs font-bold text-error">{cardErrors.name}</p>}
                   </div>
-                  <p className="text-xs text-zinc-400">🔒 This is a simulated payment — no real card is charged.</p>
+                  <p className="text-xs text-muted">🔒 This is a simulated payment — no real card is charged.</p>
                 </div>
               )}
 
               {method === 'upi' && (
                 <div className="space-y-3">
-                  <p className="text-sm font-black text-zinc-700">UPI Payment</p>
+                  <p className="text-sm font-black text-primary">UPI Payment</p>
                   <div>
-                    <label className="text-xs font-bold text-zinc-500">UPI ID <span className="text-red-500">*</span></label>
+                    <label className="text-xs font-bold text-muted">UPI ID <span className="text-error">*</span></label>
                     <input
-                      className={`input mt-1 h-11 ${upiError ? 'border-red-500 bg-red-50' : ''}`}
+                      className={`input mt-1 h-11 ${upiError ? 'border-error bg-white' : ''}`}
                       value={upiId}
                       onChange={(e) => { setUpiId(e.target.value.trim()); setUpiError('') }}
                       placeholder="yourname@upi  (e.g. 9876543210@paytm)"
                     />
-                    {upiError && <p className="mt-1 text-xs font-bold text-red-600">{upiError}</p>}
+                    {upiError && <p className="mt-1 text-xs font-bold text-error">{upiError}</p>}
                   </div>
-                  <div className="rounded-md bg-zinc-50 p-3 text-xs font-bold text-zinc-500">
+                  <div className="rounded-md bg-soft-stone p-3 text-xs font-bold text-muted">
                     Supported: PhonePe, Google Pay, Paytm, BHIM, and all UPI apps.
                     <br />🔒 Simulated — no real transaction occurs.
                   </div>
@@ -294,11 +294,11 @@ export default function PaymentPage() {
 
               {method === 'netbanking' && (
                 <div className="space-y-3">
-                  <p className="text-sm font-black text-zinc-700">Net Banking</p>
+                  <p className="text-sm font-black text-primary">Net Banking</p>
                   <div>
-                    <label className="text-xs font-bold text-zinc-500">Select Bank <span className="text-red-500">*</span></label>
+                    <label className="text-xs font-bold text-muted">Select Bank <span className="text-error">*</span></label>
                     <select
-                      className={`input mt-1 h-11 ${bankError ? 'border-red-500 bg-red-50' : ''}`}
+                      className={`input mt-1 h-11 ${bankError ? 'border-error bg-white' : ''}`}
                       value={bank}
                       onChange={(e) => { setBank(e.target.value); setBankError('') }}
                     >
@@ -307,9 +307,9 @@ export default function PaymentPage() {
                         <option key={b} value={b}>{b}</option>
                       ))}
                     </select>
-                    {bankError && <p className="mt-1 text-xs font-bold text-red-600">{bankError}</p>}
+                    {bankError && <p className="mt-1 text-xs font-bold text-error">{bankError}</p>}
                   </div>
-                  <div className="rounded-md bg-zinc-50 p-3 text-xs font-bold text-zinc-500">
+                  <div className="rounded-md bg-soft-stone p-3 text-xs font-bold text-muted">
                     You will be redirected to your bank's secure portal to complete payment.
                     <br />🔒 Simulated — no real transaction occurs.
                   </div>
@@ -318,22 +318,22 @@ export default function PaymentPage() {
 
               {method === 'wallet' && (
                 <div className="space-y-3">
-                  <div className={`rounded-md p-4 ${walletOk ? 'bg-emerald-50 border border-emerald-200' : 'bg-amber-50 border border-amber-200'}`}>
+                  <div className={`rounded-md p-4 ${walletOk ? 'border border-hairline bg-pale-green' : 'border border-hairline bg-soft-stone'}`}>
                     <div className="flex items-center justify-between">
                       <div>
-                        <p className="font-black text-zinc-950">SigFleet Wallet</p>
-                        <p className="text-sm font-bold text-zinc-600">Balance: ₹{formatMoney(walletBalance)}</p>
+                        <p className="font-black text-primary">Wheelio Wallet</p>
+                        <p className="text-sm font-bold text-body-muted">Balance: ₹{formatMoney(walletBalance)}</p>
                       </div>
                       {walletOk ? (
-                        <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-black text-emerald-700">✓ Sufficient</span>
+                        <span className="rounded-full bg-pale-green px-3 py-1 text-xs font-black text-deep-green">✓ Sufficient</span>
                       ) : (
-                        <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-black text-amber-700">Insufficient</span>
+                        <span className="rounded-full bg-soft-stone px-3 py-1 text-xs font-black text-primary">Insufficient</span>
                       )}
                     </div>
                     {!walletOk && (
                       <div className="mt-3">
-                        <p className="text-sm font-bold text-amber-800">Need ₹{formatMoney(deficit)} more.</p>
-                        <button onClick={() => setAddOpen(true)} className="mt-2 rounded-md bg-amber-600 px-4 py-2 text-sm font-black text-white">
+                        <p className="text-sm font-bold text-body-muted">Need ₹{formatMoney(deficit)} more.</p>
+                        <button onClick={() => setAddOpen(true)} className="mt-2 rounded-full bg-primary px-4 py-2 text-sm font-black text-white">
                           Add ₹{formatMoney(deficit)} to Wallet
                         </button>
                       </div>
@@ -346,7 +346,7 @@ export default function PaymentPage() {
             <button
               disabled={method === 'wallet' && !walletOk}
               onClick={validateAndPay}
-              className="mt-6 w-full rounded-md bg-sigfleet px-5 py-3 font-black text-white disabled:bg-zinc-300 disabled:cursor-not-allowed"
+              className="mt-6 w-full rounded-full bg-primary px-5 py-3 font-black text-white disabled:cursor-not-allowed disabled:bg-muted"
             >
               Pay ₹{formatMoney(total)}
             </button>
@@ -360,9 +360,9 @@ export default function PaymentPage() {
           <Dialog.Overlay className="fixed inset-0 z-50 bg-black/50" />
           <Dialog.Content
             aria-describedby="payment-dialog-desc"
-            className="fixed left-1/2 top-1/2 z-50 w-[calc(100%-32px)] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-lg bg-white p-6 shadow-2xl"
+            className="fixed left-1/2 top-1/2 z-50 w-[calc(100%-32px)] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-lg border border-hairline bg-white p-6"
           >
-            <Dialog.Title className="text-2xl font-black text-zinc-950">
+            <Dialog.Title className="font-display text-2xl font-black text-primary">
               {dialogState === 'success' ? 'Payment Successful!' : 'Confirm Payment'}
             </Dialog.Title>
             <Dialog.Description id="payment-dialog-desc" className="sr-only">
@@ -370,19 +370,19 @@ export default function PaymentPage() {
             </Dialog.Description>
 
             {dialogState === 'confirm' && (
-              <div className="mt-4 space-y-2 text-sm font-bold text-zinc-700">
-                <div className="rounded-md bg-zinc-50 p-4 space-y-1">
-                  <p>Amount: <span className="text-sigfleet text-lg">₹{formatMoney(total)}</span></p>
+              <div className="mt-4 space-y-2 text-sm font-bold text-primary">
+                <div className="rounded-md border border-hairline bg-soft-stone p-4 space-y-1">
+                  <p>Amount: <span className="text-primary text-lg">₹{formatMoney(total)}</span></p>
                   <p>Booking: {booking.booking_ref}</p>
                   <p>Vehicle: {booking.car?.title}</p>
                   <p>Method: {METHODS.find((m) => m.key === method)?.label}</p>
                   {method === 'upi' && <p>UPI ID: {upiId}</p>}
                   {method === 'netbanking' && <p>Bank: {bank}</p>}
                 </div>
-                <p className="text-xs text-zinc-400">🔒 Safe demo environment — no real money is charged.</p>
+                <p className="text-xs text-muted">🔒 Safe demo environment — no real money is charged.</p>
                 <div className="mt-5 flex justify-end gap-3">
-                  <button onClick={() => setDialogOpen(false)} className="rounded-md border border-zinc-300 px-4 py-2 font-black">Cancel</button>
-                  <button onClick={confirmPay} className="rounded-md bg-sigfleet px-4 py-2 font-black text-white">
+                  <button onClick={() => setDialogOpen(false)} className="rounded-full border border-hairline px-4 py-2 font-black text-primary">Cancel</button>
+                  <button onClick={confirmPay} className="rounded-full bg-primary px-4 py-2 font-black text-white">
                     Confirm & Pay ₹{formatMoney(total)}
                   </button>
                 </div>
@@ -392,24 +392,24 @@ export default function PaymentPage() {
             {dialogState === 'processing' && (
               <div className="grid min-h-40 place-items-center">
                 <div className="text-center">
-                  <Loader2 className="mx-auto animate-spin text-sigfleet" size={40} />
-                  <p className="mt-3 font-black text-zinc-700">Processing payment...</p>
-                  <p className="mt-1 text-sm text-zinc-500">Please do not close this window.</p>
+                  <Loader2 className="mx-auto animate-spin text-primary" size={40} />
+                  <p className="mt-3 font-black text-primary">Processing payment...</p>
+                  <p className="mt-1 text-sm text-muted">Please do not close this window.</p>
                 </div>
               </div>
             )}
 
             {dialogState === 'success' && (
               <div className="mt-4 text-center">
-                <CheckCircle2 className="mx-auto text-emerald-600" size={56} />
-                <h3 className="mt-3 text-xl font-black text-zinc-950">Payment Successful!</h3>
-                <p className="mt-2 font-bold text-zinc-700">₹{formatMoney(total)} paid</p>
+                <CheckCircle2 className="mx-auto text-deep-green" size={56} />
+                <h3 className="mt-3 text-xl font-black text-primary">Payment Successful!</h3>
+                <p className="mt-2 font-bold text-body-muted">₹{formatMoney(total)} paid</p>
                 {result?.transaction_id && (
-                  <p className="mt-1 text-sm font-bold text-zinc-500">Txn ID: {result.transaction_id}</p>
+                  <p className="mt-1 text-sm font-bold text-muted">Txn ID: {result.transaction_id}</p>
                 )}
                 <button
                   onClick={() => navigate(`/booking/success?ref=${result?.booking_ref || booking.booking_ref}`)}
-                  className="mt-5 rounded-md bg-sigfleet px-5 py-3 font-black text-white"
+                  className="mt-5 rounded-full bg-primary px-5 py-3 font-black text-white"
                 >
                   View Booking Confirmation
                 </button>
@@ -425,12 +425,12 @@ export default function PaymentPage() {
           <Dialog.Overlay className="fixed inset-0 z-50 bg-black/40" />
           <Dialog.Content
             aria-describedby="add-money-desc"
-            className="fixed left-1/2 top-1/2 z-50 w-[calc(100%-32px)] max-w-sm -translate-x-1/2 -translate-y-1/2 rounded-lg bg-white p-5"
+            className="fixed left-1/2 top-1/2 z-50 w-[calc(100%-32px)] max-w-sm -translate-x-1/2 -translate-y-1/2 rounded-lg border border-hairline bg-white p-5"
           >
-            <Dialog.Title className="text-xl font-black text-zinc-950">Add Money to Wallet</Dialog.Title>
+            <Dialog.Title className="font-display text-xl font-black text-primary">Add Money to Wallet</Dialog.Title>
             <Dialog.Description id="add-money-desc" className="sr-only">Enter the amount to add to your wallet.</Dialog.Description>
-            <label className="mt-4 block text-sm font-bold text-zinc-700">
-              Amount (₹) <span className="text-red-500">*</span>
+            <label className="mt-4 block text-sm font-bold text-primary">
+              Amount (₹) <span className="text-error">*</span>
               <input
                 className="input mt-1 h-11"
                 type="number"
@@ -441,7 +441,7 @@ export default function PaymentPage() {
             </label>
             <button
               onClick={addMoney}
-              className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-md bg-sigfleet px-4 py-3 font-black text-white"
+              className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-4 py-3 font-black text-white"
             >
               <Plus size={17} /> Add ₹{formatMoney(addAmount)} to Wallet
             </button>

@@ -18,7 +18,7 @@ import {
   Star,
 } from 'lucide-react'
 import { useAuthStore } from '../../context/AuthContext'
-import SigFleetLogo from './SigFleetLogo'
+import WheelioLogo from './SigFleetLogo'
 import toast from 'react-hot-toast'
 
 // Links definition per role
@@ -64,7 +64,6 @@ function initials(name = 'User') {
 export default function Sidebar({ onCloseMobile }) {
   const { user, logout } = useAuthStore()
   const navigate = useNavigate()
-  const location = useLocation()
 
   const role = user?.role || 'customer'
   const links = ROLE_LINKS[role] || ROLE_LINKS.customer
@@ -78,43 +77,40 @@ export default function Sidebar({ onCloseMobile }) {
   }
 
   return (
-    <aside className="flex h-full w-full flex-col bg-zinc-950 text-white">
-      {/* Brand Logo Header */}
-      <div className="flex h-16 items-center border-b border-zinc-800/80 px-5">
+    <aside className="flex h-full w-full flex-col border-r border-[#d9d9dd] bg-white text-[#212121]">
+      <div className="flex h-16 items-center border-b border-[#d9d9dd] px-5">
         <Link
           to="/"
           onClick={onCloseMobile}
           className="block cursor-pointer transition hover:opacity-80"
         >
-          <SigFleetLogo textClassName="text-white" />
-          <p className="text-[10px] font-black uppercase tracking-widest text-[#E31837] mt-0.5 ml-11">{subtitle}</p>
+          <WheelioLogo textClassName="text-[#212121]" />
+          <p className="mt-0.5 ml-11 text-[10px] font-mono uppercase tracking-[0.24em] text-[#003c33]">{subtitle}</p>
         </Link>
       </div>
 
-      {/* User profile summary card inside sidebar — click to go to profile */}
       <NavLink
         to={role === 'customer' ? '/customer/profile' : role === 'vehicle_manager' ? '/manager/profile' : '/admin/dashboard'}
         onClick={onCloseMobile}
-        className="m-4 block rounded-lg bg-zinc-900/60 border border-zinc-800/60 p-4 hover:bg-zinc-900 transition"
+        className="m-4 block rounded-[16px] border border-[#d9d9dd] bg-[#f7f7f4] p-4 transition hover:bg-white"
       >
         <div className="flex items-center gap-3 min-w-0">
-          <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#E31837] text-sm font-black text-white shadow-md">
+          <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#17171c] text-sm font-black text-white">
             {user?.profile_picture
               ? <img src={user.profile_picture} alt="" className="h-10 w-10 rounded-full object-cover" />
               : initials(user?.full_name)
             }
           </div>
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-black text-white">{user?.full_name || 'SigFleet User'}</p>
-            <span className="mt-0.5 inline-flex rounded-full bg-zinc-800 px-2 py-0.5 text-[10px] font-bold text-zinc-400 capitalize">
+            <p className="truncate text-sm font-medium text-[#212121]">{user?.full_name || 'Wheelio User'}</p>
+            <span className="mt-0.5 inline-flex rounded-full border border-[#d9d9dd] bg-white px-2 py-0.5 text-[10px] font-mono capitalize text-[#616161]">
               {role.replace('_', ' ')}
             </span>
           </div>
         </div>
       </NavLink>
 
-      {/* Sidebar navigation links */}
-      <nav className="flex-1 space-y-1 px-3 overflow-y-auto">
+      <nav className="flex-1 space-y-1 overflow-y-auto px-3">
         {links.map((item) => {
           const Icon = item.icon
 
@@ -124,13 +120,7 @@ export default function Sidebar({ onCloseMobile }) {
               to={item.to}
               end={item.end}
               onClick={onCloseMobile}
-              className={({ isActive }) =>
-                `flex h-11 items-center gap-3 rounded-md px-3 text-sm font-black transition-all duration-200 ${
-                  isActive
-                    ? 'bg-[#E31837] text-white shadow-md shadow-[#E31837]/15'
-                    : 'text-zinc-400 hover:bg-zinc-900 hover:text-white'
-                }`
-              }
+              className={({ isActive }) => `flex h-11 items-center gap-3 rounded-md px-3 text-sm font-medium transition ${isActive ? 'bg-[#17171c] text-white' : 'text-[#616161] hover:bg-[#f7f7f4] hover:text-[#17171c]'}`}
             >
               <Icon size={18} className="shrink-0" />
               <span className="truncate">{item.label}</span>
@@ -139,17 +129,12 @@ export default function Sidebar({ onCloseMobile }) {
         })}
       </nav>
 
-      {/* Support & Logout Footer */}
-      <div className="border-t border-zinc-800/80 p-4 space-y-1">
+      <div className="space-y-1 border-t border-[#d9d9dd] p-4">
         {role === 'customer' && (
           <NavLink
             to="/customer/support"
             onClick={onCloseMobile}
-            className={({ isActive }) =>
-              `flex h-11 items-center gap-3 rounded-md px-3 text-sm font-black transition-all ${
-                isActive ? 'bg-zinc-900 text-white' : 'text-zinc-400 hover:bg-zinc-900 hover:text-white'
-              }`
-            }
+            className={({ isActive }) => `flex h-11 items-center gap-3 rounded-md px-3 text-sm font-medium transition ${isActive ? 'bg-[#17171c] text-white' : 'text-[#616161] hover:bg-[#f7f7f4] hover:text-[#17171c]'}`}
           >
             <Headphones size={18} />
             <span>Help & Support</span>
@@ -157,12 +142,12 @@ export default function Sidebar({ onCloseMobile }) {
         )}
         <button
           onClick={handleLogout}
-          className="flex h-11 w-full items-center gap-3 rounded-md px-3 text-sm font-black text-red-400 hover:bg-red-500/10 hover:text-red-300 transition-all"
+          className="flex h-11 w-full items-center gap-3 rounded-md px-3 text-sm font-medium text-error transition hover:bg-[#fff5f5]"
         >
           <LogOut size={18} />
           <span>Sign Out</span>
         </button>
-        <p className="mt-2 text-center text-[10px] font-bold text-zinc-600">SigFleet Console · v1.0</p>
+        <p className="mt-2 text-center text-[10px] font-mono text-[#93939f]">Wheelio Console · v1.0</p>
       </div>
     </aside>
   )

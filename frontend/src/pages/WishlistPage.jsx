@@ -43,17 +43,17 @@ export default function WishlistPage() {
   const wishlistContent = (
     <section className="mx-auto max-w-7xl">
       <div className="mb-6">
-        <p className="text-sm font-black uppercase text-sigfleet">Saved vehicles</p>
-        <h1 className="text-3xl font-black text-zinc-950">Wishlist</h1>
+        <p className="font-mono-label text-primary">Saved vehicles</p>
+        <h1 className="font-display text-3xl font-black text-ink">Wishlist</h1>
       </div>
 
       {loading ? (
-        <div className="grid h-64 place-items-center"><Loader2 className="animate-spin text-sigfleet" /></div>
+        <div className="grid h-64 place-items-center"><Loader2 className="animate-spin text-primary" /></div>
       ) : vehicles.length === 0 ? (
-        <div className="grid min-h-[420px] place-items-center rounded-lg border border-dashed border-zinc-300 bg-white p-8 text-center">
+        <div className="grid min-h-[420px] place-items-center rounded-lg border border-dashed border-hairline bg-white p-8 text-center">
           <div>
-            <div className="mx-auto grid h-20 w-20 place-items-center rounded-full bg-red-50 text-sigfleet"><Heart size={34} /></div>
-            <h2 className="mt-5 text-2xl font-black text-zinc-950">No saved vehicles yet. Start exploring!</h2>
+            <div className="mx-auto grid h-20 w-20 place-items-center rounded-full bg-soft-stone text-primary"><Heart size={34} /></div>
+            <h2 className="mt-5 text-2xl font-black text-ink">No saved vehicles yet. Start exploring!</h2>
           </div>
         </div>
       ) : (
@@ -77,7 +77,7 @@ export default function WishlistPage() {
   }
 
   return (
-    <main className="min-h-screen bg-zinc-50 px-4 py-8">
+    <main className="min-h-screen bg-white px-4 py-8">
       {wishlistContent}
     </main>
   )
