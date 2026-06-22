@@ -15,7 +15,7 @@ ENV/
 env/
 env.bak/
 venv.bak/
-backend/.ve
+backend/.venv/
 # Python packaging
 build/
 dist/
